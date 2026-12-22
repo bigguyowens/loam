@@ -185,6 +185,10 @@ the same transaction, and item prices sent by the browser are treated as untrust
 The demo sells plants because the project is called Loam. Nothing in the code assumes
 that.
 
+**Start here:** the [architecture notes](https://loam-architecture.treemud.dev) cover the
+request lifecycle, the 32-table schema, the three rules the money paths depend on, and a
+table telling you which file to open for a given change.
+
 **Want an AI agent to do it?** [docs/BUILD-WITH-AI.md](docs/BUILD-WITH-AI.md) has a
 fill-in-the-blanks brief to paste into Claude Code, Cursor, or Codex. It covers the
 catalogue, copy, colours, and shipping rules in one pass, and names the two things to
