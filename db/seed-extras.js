@@ -39,6 +39,44 @@ async function run(pool, ADMIN_EMAIL, ADMIN_PASS, bcrypt) {
   }
   console.log("  faq");
 
+  // ---- blog ----------------------------------------------------------------
+  const blogCats = [
+    ["Growing Guides", "growing-guides", "#2f4733"],
+    ["Seasonal",       "seasonal",       "#8a4b2a"],
+    ["From the Nursery","from-the-nursery","#4a3a28"],
+  ];
+  const catIds = {};
+  for (const [name, slug, color] of blogCats) {
+    const r = await pool.query(
+      `INSERT INTO blog_categories (name, slug, color) VALUES ($1,$2,$3) RETURNING id`,
+      [name, slug, color]
+    );
+    catIds[slug] = r.rows[0].id;
+  }
+
+  const posts = [
+    ["Why your fiddle leaf fig keeps dropping leaves", "fiddle-leaf-fig-dropping-leaves", "growing-guides",
+     "Nine times out of ten it is not a mystery disease. It is a draft, a move, or a watering schedule the plant cannot predict.",
+     "Fiddle leaf figs have a reputation for being dramatic, and they have earned it. But the drama is usually a response to one of three things, and none of them require a plant pathologist.\n\n**Drafts.** A fig sitting near a door, a vent, or a leaky window gets a cold shock every time the air moves. The plant responds by shedding the leaves closest to the source. Move it four feet and watch what happens.\n\n**Relocation.** Figs acclimate slowly and resent being moved. Expect leaf drop for two to three weeks after any change in position. This is not a problem to solve, it is a cost to accept. Choose the spot once.\n\n**Inconsistent watering.** Not too much or too little, but unpredictable. A fig watered deeply every ten days will outperform one watered a splash at a time whenever someone remembers."],
+    ["What peat-free actually means", "what-peat-free-means", "growing-guides",
+     "Peat bogs store more carbon per acre than rainforest and take thousands of years to form. Here is what we use instead.",
+     "Every potting mix we sell is peat free, and we get asked why often enough that it is worth writing down.\n\nPeat is excellent growing medium. It holds water, it is sterile, it is consistent. It is also harvested from bogs that took between two and ten thousand years to form, and that store enormous amounts of carbon while they are intact.\n\nWe build our mixes on coco coir instead, with bark fines for structure and perlite for drainage. Coir is a coconut processing byproduct, it behaves similarly to peat once buffered, and it is genuinely renewable.\n\nThe honest caveat: coir holds nutrients differently than peat and can run short on calcium and magnesium. Our mixes are amended for it. If you are blending your own, account for it."],
+    ["Fall is the right time to plant, not spring", "fall-planting", "seasonal",
+     "Spring feels like planting season. For perennials, shrubs, and trees, autumn is usually the better bet.",
+     "Garden centres are busiest in May, which is a shame, because for most woody plants and perennials autumn is the better planting window.\n\nThe soil is still warm from summer, so roots keep growing even as the top of the plant goes dormant. Rain is more reliable. And the plant has months to establish before it is asked to do anything demanding.\n\nA shrub planted in October spends the winter putting down roots. The same shrub planted in April has six weeks before summer heat arrives, and spends its first year just trying to keep up.\n\nThe exception is anything marginally hardy in your zone. Those go in spring, so they have a full season before their first winter."],
+    ["How we pack a plant", "how-we-pack-a-plant", "from-the-nursery",
+     "A plant in a box is a plant in the dark, upside down, for three days. Here is what we do about it.",
+     "Shipping a living thing through a parcel network is a strange problem. The box will be dropped, inverted, and left on a truck. The plant has to come out the other end intact.\n\nThe soil surface gets a layer of sphagnum, then a paper collar taped to the pot rim. This keeps the root ball in the pot when the box turns over, which it will.\n\nThe pot sits in a cradle cut from corrugate, braced against the box walls so nothing slides. Foliage gets a paper sleeve, loose enough not to crush, tight enough not to whip around.\n\nWe do not use plastic padding. It traps humidity against the leaves and three days of that causes more damage than the knocks would have."],
+  ];
+  for (const [title, slug, catSlug, excerpt, body] of posts) {
+    await pool.query(
+      `INSERT INTO blog_posts (title, slug, excerpt, body, category_id, author_name, published, published_at, created_at)
+       VALUES ($1,$2,$3,$4,$5,'Loam',true,NOW(),NOW())`,
+      [title, slug, excerpt, body, catIds[catSlug]]
+    );
+  }
+  console.log("  blog (" + blogCats.length + " categories, " + posts.length + " posts)");
+
   // ---- promotions ----------------------------------------------------------
   for (const [code, pct, desc] of [
     ["WELCOME10", 10, "10% off your first order"],

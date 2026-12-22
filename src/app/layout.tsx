@@ -25,6 +25,10 @@ export const metadata: Metadata = {
   description: "A self-hosted ecommerce starter built on Next.js and Postgres.",
 };
 
+// The site chrome - theme colours, fonts, navigation, promo bar - is read from
+// the database on every request, so nothing can be prerendered at build time.
+export const dynamic = "force-dynamic";
+
 function buildGoogleFontsUrl(headingFont: string, bodyFont: string): string | null {
   const families: string[] = [];
   const hf = HEADING_FONTS.find(f => f.value === headingFont);
