@@ -36,7 +36,14 @@ async function run() {
   console.log("\nLoam setup\n  target: " + target + "\n");
 
   // 1. schema
-  const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
+  //
+  // pg_dump 17 emits psql meta-commands (\restrict, \unrestrict). psql
+  // understands them; this driver does not, and fails with
+  // `syntax error at or near "\"`. Strip them so a schema.sql regenerated
+  // with pg_dump still applies cleanly here.
+  const schema = fs
+    .readFileSync(path.join(__dirname, "schema.sql"), "utf8")
+    .replace(/^[ \t]*\\[a-z]+.*$/gim, "");
   const existing = await pool.query(
     "SELECT count(*)::int AS c FROM information_schema.tables WHERE table_schema='public'"
   );

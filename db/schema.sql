@@ -8,8 +8,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict WsMYCcVj5FxfoNOiXKOjjODwyn2bJ5KV09ZlSn41POTSMR7VYPYKxqXNZWaD5H3
-
 -- Dumped from database version 17.12 (48557119)
 -- Dumped by pg_dump version 18.2
 
@@ -1773,4 +1771,3 @@ ALTER TABLE ONLY public.wishlists
 -- PostgreSQL database dump complete
 --
 
-\unrestrict WsMYCcVj5FxfoNOiXKOjjODwyn2bJ5KV09ZlSn41POTSMR7VYPYKxqXNZWaD5H3
