@@ -37,17 +37,29 @@ export function DemoBar({ repoUrl }: { repoUrl: string }) {
     root.style.setProperty("--font-body", `'${skin.bodyFont}', system-ui, sans-serif`);
   }, []);
 
-  // Restore the visitor's own previous choice.
+  // Restore the visitor's own previous choice. A ?skin= / ?palette= query
+  // wins over it, so a particular look can be linked to directly — handy for
+  // sharing, and it lets a headless browser capture each skin.
   useEffect(() => {
+    let s = DEFAULT_SKIN;
+    let p: string | null = null;
     try {
-      const s = localStorage.getItem(LS_SKIN) ?? DEFAULT_SKIN;
-      const p = localStorage.getItem(LS_PALETTE);
-      setSkinId(s);
-      setPaletteId(p);
-      apply(s, p);
-    } catch {
-      apply(DEFAULT_SKIN, null);
+      s = localStorage.getItem(LS_SKIN) ?? DEFAULT_SKIN;
+      p = localStorage.getItem(LS_PALETTE);
+    } catch { /* storage unavailable; fall through to defaults */ }
+
+    const q = new URLSearchParams(window.location.search);
+    const qSkin = q.get("skin");
+    const qPalette = q.get("palette");
+    if (qSkin && SKINS.some(x => x.id === qSkin)) {
+      s = qSkin;
+      p = qPalette;
+      try { localStorage.setItem(LS_SKIN, s); if (p) localStorage.setItem(LS_PALETTE, p); } catch {}
     }
+
+    setSkinId(s);
+    setPaletteId(p);
+    apply(s, p);
     setReady(true);
   }, [apply]);
 
