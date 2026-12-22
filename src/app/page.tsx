@@ -5,6 +5,12 @@ import { query } from "@/lib/db";
 import { getNavCategories } from "@/lib/nav";
 import type { Product } from "@/lib/products";
 
+const money = (n: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+
+/* Catalogue numbers, seed-catalog style: No. 001, No. 002 ... */
+const catNo = (i: number) => "No. " + String(i + 1).padStart(3, "0");
+
 export default async function HomePage() {
   const CATEGORIES = await getNavCategories();
   const [cms, featuredProducts, countRows] = await Promise.all([
@@ -13,176 +19,216 @@ export default async function HomePage() {
       `SELECT id, name, slug, price, currency, image, brand, sku, unit, rating,
               rating_count AS "ratingCount", inventory, featured,
               category, subcategory, description, tags, gallery
-       FROM products WHERE featured = true ORDER BY rating_count DESC LIMIT 8`
+       FROM products WHERE featured = true ORDER BY rating_count DESC LIMIT 6`
     ),
     query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM products`),
   ]);
   const productCount = countRows[0]?.c ?? 0;
 
-  const hero       = cms.hero?.content         as any;
-  const promoBar   = cms.promo_bar?.content     as any;
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const hero       = cms.hero?.content           as any;
   const featDeals  = cms.featured_deals?.content as any;
-  const valueProps = cms.value_props?.content   as any;
+  const valueProps = cms.value_props?.content    as any;
+  /* eslint-enable @typescript-eslint/no-explicit-any */
 
-  const heroEnabled  = cms.hero?.enabled      ?? true;
-  const promoEnabled = cms.promo_bar?.enabled ?? true;
+  const heroEnabled  = cms.hero?.enabled           ?? true;
   const dealsEnabled = cms.featured_deals?.enabled ?? true;
   const valueEnabled = cms.value_props?.enabled    ?? true;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8fafc" }}>
+    <div style={{ background: "var(--paper)", color: "var(--ink)" }}>
 
-      {/* ── Promo Bar ─────────────────────────────────────── */}
-      {promoEnabled && promoBar && (
-        <div style={{ background: promoBar.bg, color: promoBar.color, textAlign: "center", padding: "10px 16px", fontSize: 14, fontWeight: 600, letterSpacing: "0.01em" }}>
-          {promoBar.text}
-        </div>
-      )}
-
-      {/* ── Hero ──────────────────────────────────────────── */}
+      {/* ── Masthead ───────────────────────────────────────────────────── */}
       {heroEnabled && hero && (
-        <div style={{
-          background: hero.bg, minHeight: 400,
-          display: "flex", alignItems: "center",
-          position: "relative", overflow: "hidden",
-        }}>
-          <div style={{ position: "absolute", inset: 0, opacity: 0.04, backgroundImage: "repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)", backgroundSize: "20px 20px" }} />
-          <div className="hero-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "56px 24px", position: "relative", zIndex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center", width: "100%" }}>
-            {/* Left: text */}
-            <div>
-              {hero.tag && (
-                <div style={{ display: "inline-block", background: hero.accent, color: "white", fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", padding: "4px 12px", borderRadius: 4, marginBottom: 18 }}>
-                  {hero.tag}
+        <header className="grain" style={{ borderBottom: "var(--hair) solid var(--rule-firm)" }}>
+          <div className="wrap" style={{ paddingBlock: "var(--band)" }}>
+
+            <div className="home-masthead">
+              {/* Left: the statement */}
+              <div>
+                {hero.tag && (
+                  <p className="label" style={{ marginBottom: 28 }}>
+                    <span style={{ color: "var(--color-accent)" }}>❋</span>{" "}
+                    {hero.tag}
+                  </p>
+                )}
+                <h1 className="display" style={{ fontSize: "var(--step-5)" }}>
+                  {hero.headline}
+                </h1>
+                <p style={{
+                  fontSize: "var(--step-1)", lineHeight: 1.55, color: "var(--ink-body)",
+                  maxWidth: "36ch", margin: "28px 0 0",
+                }}>
+                  {hero.subtext}
+                </p>
+
+                <div style={{ display: "flex", gap: 28, alignItems: "center", marginTop: 40, flexWrap: "wrap" }}>
+                  <Link href={hero.cta_link} style={{
+                    background: "var(--color-primary)", color: "var(--paper)",
+                    padding: "16px 34px", textDecoration: "none",
+                    fontSize: "var(--step--1)", fontWeight: 700,
+                    textTransform: "uppercase", letterSpacing: "var(--tracking-label)",
+                  }}>
+                    {hero.cta_text}
+                  </Link>
+                  <Link href="/categories" className="underlink label" style={{ color: "var(--ink)" }}>
+                    Browse all {CATEGORIES.length} categories →
+                  </Link>
                 </div>
-              )}
-              <h1 className="hero-headline" style={{ color: "white", fontSize: "clamp(26px, 4vw, 48px)", fontWeight: 900, lineHeight: 1.1, margin: "0 0 16px", letterSpacing: "-0.02em" }}>
-                {hero.headline}
-              </h1>
-              <p className="hero-subtext" style={{ color: "rgba(255,255,255,0.7)", fontSize: 17, lineHeight: 1.6, margin: "0 0 28px", maxWidth: 480 }}>
-                {hero.subtext}
-              </p>
-              <div className="hero-cta-row" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <Link href={hero.cta_link} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: hero.accent, color: "white", padding: "13px 28px", borderRadius: 6, textDecoration: "none", fontWeight: 800, fontSize: 14, boxShadow: "0 4px 20px rgba(0,0,0,0.25)" }}>
-                  {hero.cta_text} →
-                </Link>
-                <Link href="/categories" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.1)", color: "white", padding: "13px 24px", borderRadius: 6, textDecoration: "none", fontWeight: 700, fontSize: 14, border: "1px solid rgba(255,255,255,0.2)" }}>
-                  Browse Categories
-                </Link>
               </div>
-              <div className="hero-trust-badges" style={{ display: "flex", gap: 20, marginTop: 28 }}>
-                {[`${productCount} Products`, `${CATEGORIES.length} Categories`, "Fast Shipping"].map(t => (
-                  <div key={t} style={{ color: "rgba(255,255,255,0.5)", fontSize: 12, fontWeight: 600 }}>✓ {t}</div>
-                ))}
-              </div>
-            </div>
-            {/* Right: category preview */}
-            <div className="hero-category-preview" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-              {CATEGORIES.slice(0, 4).map(cat => (
-                <Link key={cat.slug} href={`/categories/${cat.slug}`} style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "20px 16px", textDecoration: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 28 }}>{cat.icon}</span>
-                  <span style={{ color: "rgba(255,255,255,0.85)", fontSize: 12, fontWeight: 700, textAlign: "center" }}>{cat.label}</span>
-                </Link>
-              ))}
+
+              {/* Right: the index */}
+              <aside>
+                <p className="label" style={{ paddingBottom: 12, borderBottom: "var(--hair) solid var(--rule-firm)" }}>
+                  Index
+                </p>
+                <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                  {CATEGORIES.map((cat, i) => (
+                    <li key={cat.slug} style={{ borderBottom: "var(--hair) solid var(--rule)" }}>
+                      <Link href={`/categories/${cat.slug}`} style={{
+                        display: "grid", gridTemplateColumns: "3.5rem 1fr auto",
+                        alignItems: "baseline", gap: 12,
+                        padding: "15px 0", textDecoration: "none", color: "var(--ink)",
+                      }}>
+                        <span className="label" style={{ color: "var(--ink-faint)" }}>{catNo(i)}</span>
+                        <span style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-1)" }}>
+                          {cat.label}
+                        </span>
+                        <span className="label" style={{ color: "var(--ink-faint)" }}>
+                          {cat.subs.length}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+                <p className="label" style={{ marginTop: 16, color: "var(--ink-faint)" }}>
+                  {productCount} items in catalogue
+                </p>
+              </aside>
             </div>
           </div>
-        </div>
+        </header>
       )}
 
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 16px" }}>
-
-        {/* ── Shop by Category ──────────────────────────── */}
-        <section style={{ padding: "40px 0 32px" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-            <div>
-              <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Shop by Category</h2>
-              <p style={{ color: "#64748b", fontSize: 13, margin: "3px 0 0" }}>Everything you need, organized your way</p>
-            </div>
-            <Link href="/categories" style={{ fontSize: 13, color: "#f97316", textDecoration: "none", fontWeight: 700 }}>View All →</Link>
+      {/* ── Plates: featured products ──────────────────────────────────── */}
+      {featuredProducts.length > 0 && (
+        <section className="wrap" style={{ paddingBlock: "var(--band)" }}>
+          <div style={{
+            display: "flex", alignItems: "baseline", justifyContent: "space-between",
+            gap: 16, paddingBottom: 18, borderBottom: "var(--hair) solid var(--rule-ink, var(--ink))",
+            borderBottomColor: "var(--ink)", flexWrap: "wrap",
+          }}>
+            <h2 className="display" style={{ fontSize: "var(--step-3)" }}>Selected plates</h2>
+            <Link href="/products" className="underlink label" style={{ color: "var(--ink)" }}>
+              The whole catalogue →
+            </Link>
           </div>
-          <div className="category-grid" style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 10 }}>
-            {CATEGORIES.map(cat => (
-              <Link key={cat.slug} href={`/categories/${cat.slug}`} style={{ background: "white", border: "1px solid #e2e8f0", borderRadius: 10, padding: "18px 10px", textDecoration: "none", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
-                <span style={{ fontSize: 28 }}>{cat.icon}</span>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#1e293b", lineHeight: 1.3 }}>{cat.label}</span>
-              </Link>
+
+          <div className="home-plates">
+            {featuredProducts.map((p, i) => (
+              <article key={p.id} className="plate home-plate">
+                <Link href={`/products/${p.slug}`} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
+                  <div style={{
+                    position: "relative", aspectRatio: "1 / 1",
+                    borderBottom: "var(--hair) solid var(--rule)",
+                    background: "var(--paper-sunk)",
+                  }}>
+                    <ProductImage src={p.image} alt={p.name} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                    <span className="label" style={{
+                      position: "absolute", top: 12, left: 12,
+                      color: "var(--ink-muted)",
+                    }}>
+                      {catNo(i)}
+                    </span>
+                  </div>
+
+                  <div style={{ padding: "18px 20px 20px" }}>
+                    <p className="label" style={{ marginBottom: 8 }}>{p.category}</p>
+                    <h3 style={{
+                      fontFamily: "var(--font-heading)", fontSize: "var(--step-2)",
+                      lineHeight: 1.1, margin: "0 0 10px", letterSpacing: "var(--tracking-tight)",
+                    }}>
+                      {p.name}
+                    </h3>
+                    <p style={{
+                      fontSize: "var(--step--1)", lineHeight: 1.5, color: "var(--ink-body)",
+                      margin: "0 0 16px",
+                      display: "-webkit-box", WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical" as const, overflow: "hidden",
+                    }}>
+                      {p.description}
+                    </p>
+                    <div style={{
+                      display: "flex", alignItems: "baseline", justifyContent: "space-between",
+                      paddingTop: 14, borderTop: "var(--hair) solid var(--rule)",
+                    }}>
+                      <span style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-1)" }}>
+                        {money(Number(p.price))}
+                      </span>
+                      <span className="label" style={{ color: "var(--ink-faint)" }}>{p.unit}</span>
+                    </div>
+                  </div>
+                </Link>
+              </article>
             ))}
           </div>
         </section>
+      )}
 
-        {/* ── Featured Deals ──────────────────────────── */}
-        {dealsEnabled && featDeals && (
-          <section style={{ padding: "0 0 40px" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-              <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>{featDeals.title}</h2>
-              <Link href="/products" style={{ fontSize: 13, color: "#f97316", textDecoration: "none", fontWeight: 700 }}>Shop All Deals →</Link>
-            </div>
-            <div className="deals-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
-              {featDeals.deals?.map((deal: any, i: number) => (
-                <Link key={i} href={deal.link} style={{ background: deal.bg, borderRadius: 12, padding: "28px 20px", textDecoration: "none", display: "flex", flexDirection: "column", gap: 10, minHeight: 150, position: "relative", overflow: "hidden", boxShadow: "0 4px 16px rgba(0,0,0,0.15)" }}>
-                  <div style={{ position: "absolute", top: -20, right: -20, width: 100, height: 100, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
-                  <span style={{ display: "inline-block", background: "rgba(255,255,255,0.2)", color: deal.color, fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", padding: "3px 8px", borderRadius: 4, width: "fit-content" }}>{deal.badge}</span>
-                  <span style={{ color: deal.color, fontSize: 18, fontWeight: 800, lineHeight: 1.2 }}>{deal.label}</span>
-                  <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, fontWeight: 600, marginTop: "auto" }}>Shop Now →</span>
+      {/* ── Departments ────────────────────────────────────────────────── */}
+      {dealsEnabled && featDeals?.deals?.length > 0 && (
+        <section style={{ borderTop: "var(--hair) solid var(--rule-firm)", background: "var(--paper-sunk)" }}>
+          <div className="wrap" style={{ paddingBlock: "var(--band)" }}>
+            <h2 className="display" style={{ fontSize: "var(--step-3)", marginBottom: 32 }}>
+              {featDeals.title}
+            </h2>
+            <div className="home-depts">
+              {featDeals.deals.map((d: { label: string; badge: string; link: string }, i: number) => (
+                <Link key={d.link} href={d.link} className="home-dept" style={{
+                  textDecoration: "none", color: "var(--ink)",
+                  borderTop: "2px solid var(--ink)",
+                  paddingTop: 18, display: "block",
+                }}>
+                  <p className="label" style={{ color: "var(--ink-faint)", marginBottom: 14 }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 style={{
+                    fontFamily: "var(--font-heading)", fontSize: "var(--step-2)",
+                    lineHeight: 1.1, margin: "0 0 10px",
+                  }}>
+                    {d.label}
+                  </h3>
+                  <p className="label" style={{ color: "var(--color-accent)" }}>{d.badge}</p>
                 </Link>
               ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {/* ── Featured Products ─────────────────────── */}
-        {featuredProducts.length > 0 && (
-          <section style={{ padding: "0 0 40px" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-              <div>
-                <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Featured Products</h2>
-                <p style={{ color: "#64748b", fontSize: 13, margin: "3px 0 0" }}>Hand-picked top sellers</p>
-              </div>
-              <Link href="/products?featured=true" style={{ fontSize: 13, color: "#f97316", textDecoration: "none", fontWeight: 700 }}>View All →</Link>
-            </div>
-            <div className="featured-products-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
-              {featuredProducts.map(product => {
-                const price = new Intl.NumberFormat("en-US", { style: "currency", currency: product.currency }).format(product.price);
-                return (
-                  <Link key={product.id} href={`/products/${product.slug}`} style={{ textDecoration: "none" }}>
-                    <article style={{ background: "white", borderRadius: 10, border: "1px solid #e2e8f0", overflow: "hidden", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
-                      <div style={{ position: "relative", aspectRatio: "4/3", background: "#f8fafc" }}>
-                        <ProductImage src={product.image} alt={product.name} fill style={{ objectFit: "cover" }} sizes="25vw" />
-                        <span style={{ position: "absolute", top: 8, left: 8, background: "#f97316", color: "white", fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 4, textTransform: "uppercase" }}>
-                          Featured
-                        </span>
-                      </div>
-                      <div style={{ padding: "12px 14px" }}>
-                        <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#94a3b8", margin: "0 0 3px" }}>{product.brand}</p>
-                        <p style={{ fontSize: 12, fontWeight: 700, color: "#0f172a", margin: "0 0 6px", lineHeight: 1.3, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{product.name}</p>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                          <span style={{ fontSize: 16, fontWeight: 800, color: "#0f172a" }}>{price}</span>
-                          <span style={{ fontSize: 11, color: "#94a3b8" }}>/ {product.unit}</span>
-                        </div>
-                      </div>
-                    </article>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {/* ── Value Props ──────────────────────────── */}
-        {valueEnabled && valueProps && (
-          <section style={{ padding: "0 0 48px" }}>
-            <div className="value-props-grid" style={{ background: "white", borderRadius: 12, border: "1px solid #e2e8f0", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
-              {valueProps.props?.map((prop: any, i: number) => (
-                <div key={i} className="value-prop-item" style={{ padding: "24px 20px", textAlign: "center", borderRight: i < valueProps.props.length - 1 ? "1px solid #e2e8f0" : "none" }}>
-                  <span style={{ fontSize: 28, display: "block", marginBottom: 10 }}>{prop.icon}</span>
-                  <p style={{ fontWeight: 800, fontSize: 14, margin: "0 0 5px", color: "#0f172a" }}>{prop.title}</p>
-                  <p style={{ color: "#64748b", fontSize: 12, margin: 0, lineHeight: 1.4 }}>{prop.text}</p>
+      {/* ── Colophon ───────────────────────────────────────────────────── */}
+      {valueEnabled && valueProps?.props?.length > 0 && (
+        <section style={{ borderTop: "var(--hair) solid var(--rule-firm)" }}>
+          <div className="wrap" style={{ paddingBlock: "var(--band)" }}>
+            <div className="home-colophon">
+              {valueProps.props.map((v: { icon: string; title: string; text: string }) => (
+                <div key={v.title}>
+                  <p style={{ fontSize: 22, margin: "0 0 14px", lineHeight: 1 }}>{v.icon}</p>
+                  <h3 style={{
+                    fontFamily: "var(--font-heading)", fontSize: "var(--step-1)",
+                    margin: "0 0 8px", lineHeight: 1.2,
+                  }}>
+                    {v.title}
+                  </h3>
+                  <p style={{ fontSize: "var(--step--1)", lineHeight: 1.6, color: "var(--ink-body)", margin: 0 }}>
+                    {v.text}
+                  </p>
                 </div>
               ))}
             </div>
-          </section>
-        )}
-
-      </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

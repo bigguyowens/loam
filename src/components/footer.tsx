@@ -3,44 +3,54 @@ import type { NavCategory } from "@/lib/nav";
 
 const STATIC_LINKS: Record<string, { label: string; href: string }[]> = {
   "Company": [
-    { label: "About",            href: "/about"     },
-    { label: "Contact",          href: "/contact"   },
-    { label: "Journal",          href: "/blog"      },
-    { label: "Locations",        href: "/locations" },
-    { label: "Privacy",          href: "/privacy"   },
+    { label: "About",     href: "/about"     },
+    { label: "Contact",   href: "/contact"   },
+    { label: "Journal",   href: "/blog"      },
+    { label: "Locations", href: "/locations" },
+    { label: "Privacy",   href: "/privacy"   },
   ],
   "Support": [
-    { label: "Order History",    href: "/account/orders" },
-    { label: "Returns",          href: "/returns"        },
-    { label: "FAQs",             href: "/faq"            },
+    { label: "Order history", href: "/account/orders" },
+    { label: "Returns",       href: "/returns"        },
+    { label: "FAQs",          href: "/faq"            },
   ],
 };
 
 export function Footer({ categories = [] }: { categories?: NavCategory[] }) {
-  const shopLinks = categories.slice(0, 6).map(c => ({
-    label: c.label,
-    href: `/categories/${c.slug}`,
+  const shop = categories.slice(0, 6).map(c => ({
+    label: c.label, href: `/categories/${c.slug}`,
   }));
 
   const columns: [string, { label: string; href: string }[]][] = [
-    ...(shopLinks.length ? [["Shop", shopLinks] as [string, typeof shopLinks]] : []),
+    ...(shop.length ? [["Catalogue", shop] as [string, typeof shop]] : []),
     ...Object.entries(STATIC_LINKS),
   ];
 
   return (
-    <footer style={{ background: "var(--color-primary)", color: "#fff" }}>
-      <div className="mx-auto max-w-7xl px-4 py-12">
-        <div className="footer-grid grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer style={{
+      background: "var(--paper)",
+      color: "var(--ink)",
+      borderTop: "2px solid var(--ink)",
+    }}>
+      <div className="wrap" style={{ paddingBlock: "clamp(2.5rem, 6vw, 4.5rem)" }}>
+        <div className="ftr-grid">
 
-          {/* Brand column */}
-          <div className="footer-brand space-y-3">
-            <div className="text-xl font-bold tracking-tight">
+          {/* Colophon */}
+          <div>
+            <p style={{
+              fontFamily: "var(--font-heading)", fontSize: "1.75rem",
+              letterSpacing: "var(--tracking-tight)", margin: "0 0 14px", lineHeight: 1,
+            }}>
               Lo<span style={{ color: "var(--color-accent)" }}>a</span>m
-            </div>
-            <p className="text-sm text-white/60 max-w-xs">
-              Things that grow, and what they grow in. Grown and packed by people who garden.
             </p>
-            <p className="text-xs text-white/40 uppercase tracking-widest">
+            <p style={{
+              fontSize: "var(--step--1)", lineHeight: 1.6,
+              color: "var(--ink-body)", maxWidth: "30ch", margin: "0 0 18px",
+            }}>
+              Things that grow, and what they grow in. Grown and packed by
+              people who garden.
+            </p>
+            <p className="label" style={{ color: "var(--ink-faint)" }}>
               Next.js · PostgreSQL · Self-hosted
             </p>
           </div>
@@ -48,11 +58,17 @@ export function Footer({ categories = [] }: { categories?: NavCategory[] }) {
           {/* Link columns */}
           {columns.map(([heading, links]) => (
             <div key={heading}>
-              <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/50">{heading}</p>
-              <ul className="space-y-2">
+              <p className="label" style={{
+                paddingBottom: 10, marginBottom: 14,
+                borderBottom: "var(--hair) solid var(--rule-firm)",
+              }}>
+                {heading}
+              </p>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 9 }}>
                 {links.map(link => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
+                    <Link href={link.href} className="underlink"
+                      style={{ fontSize: "var(--step--1)", color: "var(--ink-body)" }}>
                       {link.label}
                     </Link>
                   </li>
@@ -62,11 +78,18 @@ export function Footer({ categories = [] }: { categories?: NavCategory[] }) {
           ))}
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
-          <span>© {new Date().getFullYear()} Loam. A demo store.</span>
-          <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-white/70">Privacy</Link>
-          </div>
+        <div style={{
+          marginTop: "clamp(2rem, 5vw, 3.5rem)", paddingTop: 18,
+          borderTop: "var(--hair) solid var(--rule)",
+          display: "flex", flexWrap: "wrap", gap: 12,
+          alignItems: "center", justifyContent: "space-between",
+        }}>
+          <span className="label" style={{ color: "var(--ink-faint)" }}>
+            © {new Date().getFullYear()} Loam — a demo store
+          </span>
+          <Link href="/privacy" className="underlink label" style={{ color: "var(--ink-faint)" }}>
+            Privacy
+          </Link>
         </div>
       </div>
     </footer>

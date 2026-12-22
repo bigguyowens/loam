@@ -79,40 +79,38 @@ export function HeaderSearch() {
   }
 
   return (
-    <div ref={wrapperRef} style={{ position: "relative", flex: 1, maxWidth: 560 }}>
-      <form onSubmit={handleSubmit} style={{ display: "flex", alignItems: "center", gap: 0 }}>
-        <div style={{
-          display: "flex", flex: 1, alignItems: "center",
-          background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)",
-          borderRadius: 6, overflow: "hidden",
-        }}>
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
-            style={{ marginLeft: 12, flexShrink: 0, color: "rgba(255,255,255,0.5)" }}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-          </svg>
-          <input
-            type="search"
-            value={term}
-            onChange={e => handleChange(e.target.value)}
-            onFocus={() => term.length >= 2 && setOpen(true)}
-            placeholder="Search products or categories..."
-            style={{
-              flex: 1, background: "transparent", border: "none", outline: "none",
-              padding: "8px 12px", fontSize: 13, color: "white",
-            }}
-          />
-          {loading && (
-            <div style={{ marginRight: 10, width: 14, height: 14, border: "2px solid rgba(255,255,255,0.3)", borderTopColor: "white", borderRadius: "50%", animation: "spin 0.6s linear infinite" }} />
-          )}
-        </div>
-        <button
-          type="submit"
+    <div ref={wrapperRef} style={{ position: "relative", flex: 1, maxWidth: 520 }}>
+      <form onSubmit={handleSubmit} style={{
+        display: "flex", alignItems: "center", gap: 10,
+        borderBottom: "var(--hair) solid var(--rule-firm)", paddingBottom: 6,
+      }}>
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}
+          style={{ flexShrink: 0, color: "var(--ink-faint)" }}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+        </svg>
+        <input
+          type="search"
+          value={term}
+          onChange={e => handleChange(e.target.value)}
+          onFocus={() => term.length >= 2 && setOpen(true)}
+          placeholder="Search the catalogue"
           style={{
-            padding: "8px 16px", background: "var(--color-accent)", color: "white",
-            border: "none", borderRadius: "0 6px 6px 0", fontWeight: 700, fontSize: 13,
-            cursor: "pointer", marginLeft: -1, flexShrink: 0,
+            flex: 1, background: "transparent", border: "none", outline: "none",
+            padding: 0, fontSize: "var(--step--1)", color: "var(--ink)",
+            fontFamily: "inherit",
           }}
-        >
+        />
+        {loading && (
+          <div style={{
+            width: 12, height: 12, border: "1.5px solid var(--rule-firm)",
+            borderTopColor: "var(--ink)", borderRadius: "50%",
+            animation: "spin 0.6s linear infinite", flexShrink: 0,
+          }} />
+        )}
+        <button type="submit" className="label" style={{
+          background: "none", border: 0, cursor: "pointer", padding: 0,
+          color: "var(--ink-muted)", flexShrink: 0,
+        }}>
           Go
         </button>
       </form>
@@ -120,9 +118,10 @@ export function HeaderSearch() {
       {/* Quick results dropdown */}
       {open && results.length > 0 && (
         <div style={{
-          position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0,
-          background: "white", borderRadius: 8, boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
-          border: "1px solid #e5e7eb", zIndex: 1000, overflow: "hidden",
+          position: "absolute", top: "100%", left: 0, right: 0,
+          background: "var(--paper-raised)",
+          border: "var(--hair) solid var(--ink)", borderTop: 0,
+          zIndex: 1000, overflow: "hidden",
         }}>
           {results.map((r) => (
             <Link
@@ -130,21 +129,21 @@ export function HeaderSearch() {
               href={r.slug}
               onClick={() => { setOpen(false); setTerm(""); }}
               style={{
-                display: "flex", alignItems: "center", gap: 10,
-                padding: "9px 14px", textDecoration: "none", color: "#111",
-                borderBottom: "1px solid #f3f4f6", transition: "background 0.1s",
+                display: "flex", alignItems: "center", gap: 12,
+                padding: "10px 14px", textDecoration: "none", color: "var(--ink)",
+                borderBottom: "var(--hair) solid var(--rule)", transition: "background 0.1s",
               }}
-              onMouseEnter={e => (e.currentTarget.style.background = "#fff7ed")}
+              onMouseEnter={e => (e.currentTarget.style.background = "var(--paper-sunk)")}
               onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
             >
               {r.image && (
-                <div style={{ position: "relative", width: 36, height: 36, borderRadius: 4, overflow: "hidden", flexShrink: 0, background: "#f3f4f6" }}>
+                <div style={{ position: "relative", width: 36, height: 36, overflow: "hidden", flexShrink: 0, background: "var(--paper-sunk)", border: "var(--hair) solid var(--rule)" }}>
                   <Image src={r.image} alt={r.name} fill style={{ objectFit: "cover" }} sizes="36px" />
                 </div>
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontSize: 13, fontWeight: 600, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.name}</p>
-                <p style={{ fontSize: 11, color: r.type === "category" ? "var(--color-accent)" : "#6b7280", margin: 0 }}>
+                <p style={{ fontFamily: "var(--font-heading)", fontSize: 15, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.name}</p>
+                <p className="label" style={{ color: r.type === "category" ? "var(--color-accent)" : "var(--ink-faint)", margin: 0 }}>
                   {r.meta}
                 </p>
               </div>
@@ -154,10 +153,11 @@ export function HeaderSearch() {
             href={`/search?q=${encodeURIComponent(term)}`}
             onClick={() => setOpen(false)}
             style={{
-              display: "block", padding: "9px 14px", fontSize: 12, fontWeight: 600,
-              color: "var(--color-accent)", textDecoration: "none", textAlign: "center",
-              background: "#f9fafb",
+              display: "block", padding: "11px 14px",
+              textDecoration: "none", textAlign: "center",
+              background: "var(--paper-sunk)", color: "var(--ink)",
             }}
+            className="label"
           >
             See all results for &ldquo;{term}&rdquo; →
           </Link>

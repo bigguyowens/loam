@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "swiper/css";
 @import "swiper/css/pagination";
+@import "../styles/tokens.css";
+@import "../styles/home.css";
+@import "../styles/chrome.css";
 
 html { scroll-behavior: smooth; }
 
