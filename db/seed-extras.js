@@ -97,7 +97,14 @@ async function run(pool, ADMIN_EMAIL, ADMIN_PASS, bcrypt) {
      ON CONFLICT (email) DO UPDATE SET password=$2, role='admin'`,
     [ADMIN_EMAIL, hash]
   );
-  console.log("  admin account: " + ADMIN_EMAIL + " / " + ADMIN_PASS);
+  // Only echo the password when it is the published default, which is no
+  // secret anyway. A value supplied via SEED_ADMIN_PASSWORD is a real
+  // credential and must not end up in a terminal scrollback or a CI log.
+  if (process.env.SEED_ADMIN_PASSWORD) {
+    console.log("  admin account: " + ADMIN_EMAIL + " (password as supplied in SEED_ADMIN_PASSWORD)");
+  } else {
+    console.log("  admin account: " + ADMIN_EMAIL + " / " + ADMIN_PASS + "  <- change this before going public");
+  }
 }
 
 module.exports = { run };
