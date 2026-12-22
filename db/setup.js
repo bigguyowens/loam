@@ -57,6 +57,13 @@ async function run() {
   // 3. demo content
   await pool.end();
   await require("./seed-content").run();
+
+  // 4. nurseries shown on /locations
+  await new Promise((resolve, reject) => {
+    const { fork } = require("child_process");
+    fork(require.resolve("./seed-locations.js"), { stdio: "inherit" })
+      .on("exit", code => (code === 0 ? resolve() : reject(new Error("seed-locations failed"))));
+  });
 }
 
 run()

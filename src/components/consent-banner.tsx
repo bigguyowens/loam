@@ -53,7 +53,7 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
     <>
       {/* Backdrop blur on mobile */}
       <div style={{
-        position: "fixed", inset: 0, background: "rgba(0,0,0,0.25)",
+        position: "fixed", inset: 0, background: "var(--ink-faint)",
         zIndex: 999, display: "none",
       }} />
 
@@ -69,22 +69,21 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
           transform: "translateX(-50%)",
           zIndex: 1000,
           width: "min(680px, calc(100vw - 32px))",
-          background: "#0f172a",
-          borderRadius: 14,
+          background: "var(--ink)",
+          borderRadius: 0,
           padding: "20px 24px",
-          boxShadow: "0 8px 40px rgba(0,0,0,0.35)",
           display: "flex",
           alignItems: "flex-start",
           gap: 16,
-          border: "1px solid rgba(255,255,255,0.08)",
+          border: "1px solid var(--rule)",
           animation: "slideUp 0.3s ease-out",
         }}
       >
         {/* Icon */}
         <div style={{
-          width: 38, height: 38, borderRadius: 8,
-          background: "rgba(249,115,22,0.15)",
-          border: "1px solid rgba(249,115,22,0.3)",
+          width: 38, height: 38, borderRadius: 0,
+          background: "color-mix(in srgb, var(--color-accent) 15%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--color-accent) 30%, transparent)",
           display: "flex", alignItems: "center", justifyContent: "center",
           fontSize: 18, flexShrink: 0, marginTop: 1,
         }}>
@@ -93,13 +92,13 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
 
         {/* Content */}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ margin: "0 0 4px", fontWeight: 700, fontSize: 14, color: "#f1f5f9" }}>
+          <p style={{ margin: "0 0 4px", fontWeight: 700, fontSize: 14, color: "var(--paper-sunk)" }}>
             Your privacy matters to us
           </p>
-          <p style={{ margin: "0 0 14px", fontSize: 13, color: "#94a3b8", lineHeight: 1.6 }}>
+          <p style={{ margin: "0 0 14px", fontSize: 13, color: "var(--ink-faint)", lineHeight: 1.6 }}>
             We use cookies and store usage data to process orders, personalize your experience, and improve our platform.
             We never sell your data.{" "}
-            <Link href="/privacy" style={{ color: "#f97316", textDecoration: "underline", fontWeight: 600 }}>
+            <Link href="/privacy" style={{ color: "var(--color-accent)", textDecoration: "underline", fontWeight: 600 }}>
               Read our Privacy &amp; Security Policy
             </Link>
           </p>
@@ -107,8 +106,8 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
             <button
               onClick={handleAccept}
               style={{
-                background: "#f97316", color: "#fff",
-                border: "none", borderRadius: 8,
+                background: "var(--color-accent)", color: "var(--paper)",
+                border: "none", borderRadius: 0,
                 padding: "9px 20px", fontSize: 13, fontWeight: 700,
                 cursor: "pointer", letterSpacing: "0.01em",
                 transition: "opacity 0.15s",
@@ -121,14 +120,14 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
             <button
               onClick={handleDecline}
               style={{
-                background: "rgba(255,255,255,0.06)", color: "#94a3b8",
-                border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8,
+                background: "var(--rule)", color: "var(--ink-faint)",
+                border: "1px solid var(--rule)", borderRadius: 0,
                 padding: "9px 16px", fontSize: 13, fontWeight: 600,
                 cursor: "pointer",
                 transition: "background 0.15s",
               }}
-              onMouseOver={e => (e.currentTarget.style.background = "rgba(255,255,255,0.1)")}
-              onMouseOut={e => (e.currentTarget.style.background = "rgba(255,255,255,0.06)")}
+              onMouseOver={e => (e.currentTarget.style.background = "var(--rule)")}
+              onMouseOut={e => (e.currentTarget.style.background = "var(--rule)")}
             >
               Decline
             </button>
@@ -140,7 +139,7 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
           onClick={handleDecline}
           aria-label="Dismiss"
           style={{
-            background: "none", border: "none", color: "#475569",
+            background: "none", border: "none", color: "var(--ink-body)",
             fontSize: 18, cursor: "pointer", flexShrink: 0,
             padding: "2px 4px", lineHeight: 1,
           }}

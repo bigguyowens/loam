@@ -21,15 +21,15 @@ export function AccountSidebar({ user }: { user: SessionUser }) {
 
   return (
     <aside style={{ width: 240, flexShrink: 0 }}>
-      <div style={{ background: "white", borderRadius: 8, border: "1px solid var(--color-border)", overflow: "hidden", position: "sticky", top: 24 }}>
+      <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden", position: "sticky", top: 24 }}>
 
         {/* Avatar + name */}
         <div style={{ padding: "20px 16px", borderBottom: "1px solid var(--color-border)" }}>
           <div style={{
-            width: 48, height: 48, borderRadius: "50%",
+            width: 48, height: 48, borderRadius: 0,
             background: "var(--color-accent)",
             display: "flex", alignItems: "center", justifyContent: "center",
-            color: "white", fontWeight: 700, fontSize: 18, marginBottom: 10,
+            color: "var(--paper)", fontWeight: 700, fontSize: 18, marginBottom: 10,
           }}>
             {user.firstName[0]}{user.lastName[0]}
           </div>
@@ -54,7 +54,7 @@ export function AccountSidebar({ user }: { user: SessionUser }) {
                 display: "flex", alignItems: "center", gap: 10,
                 padding: "11px 16px", fontSize: 14, textDecoration: "none",
                 borderBottom: "1px solid var(--color-border)",
-                background: active ? "#fffbeb" : "transparent",
+                background: active ? "var(--warn-bg)" : "transparent",
                 color: active ? "var(--color-accent)" : isToolLink ? "var(--color-muted)" : "var(--color-foreground)",
                 fontWeight: active ? 700 : isToolLink ? 500 : 400,
                 borderLeft: active ? "3px solid var(--color-accent)" : "3px solid transparent",
@@ -71,7 +71,7 @@ export function AccountSidebar({ user }: { user: SessionUser }) {
         <div style={{ padding: "12px 16px", borderTop: "1px solid var(--color-border)" }}>
           <form action={logoutAction}>
             <button type="submit" style={{
-              width: "100%", padding: "8px 0", borderRadius: 6,
+              width: "100%", padding: "8px 0", borderRadius: 0,
               border: "1px solid var(--color-border)", background: "transparent",
               color: "var(--color-muted)", fontSize: 13, fontWeight: 600, cursor: "pointer",
             }}>

@@ -28,7 +28,7 @@ export function AddToCartButton({
       disabled={isOutOfStock}
       className={`cursor-pointer ${className ?? ""}`.trim()}
       style={{
-        background: "var(--color-accent)",
+        background: "var(--color-primary)",
         color: "var(--paper)",
         ...style,
         // Disabled and confirmed states win over any caller styling.

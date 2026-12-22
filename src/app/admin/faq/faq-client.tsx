@@ -12,10 +12,10 @@ type Props = { initialCategories: FaqCategoryWithItems[] };
 const surface   = { background: "var(--ad-surface)",  border: "1px solid var(--ad-border)",  borderRadius: 8 };
 const surface2  = { background: "var(--ad-surface2)", border: "1px solid var(--ad-border)",  borderRadius: 6 };
 const mutedText = { color: "var(--ad-muted)", fontSize: 12, fontWeight: 600 as const, textTransform: "uppercase" as const, letterSpacing: "0.06em" };
-const orangeBtn = { background: "#f97316", color: "#fff", border: "none", borderRadius: 6, padding: "8px 16px", fontWeight: 700, fontSize: 13, cursor: "pointer" };
-const ghostBtn  = { background: "transparent", border: "1px solid var(--ad-border)", color: "var(--ad-text2)", borderRadius: 6, padding: "7px 14px", fontWeight: 600, fontSize: 13, cursor: "pointer" };
-const dangerBtn = { background: "transparent", border: "1px solid #fca5a5", color: "#ef4444", borderRadius: 6, padding: "5px 10px", fontWeight: 600, fontSize: 12, cursor: "pointer" };
-const inputStyle = { width: "100%", padding: "9px 12px", borderRadius: 6, fontSize: 14, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", boxSizing: "border-box" as const, outline: "none" };
+const orangeBtn = { background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "8px 16px", fontWeight: 700, fontSize: 13, cursor: "pointer" };
+const ghostBtn  = { background: "transparent", border: "1px solid var(--ad-border)", color: "var(--ad-text2)", borderRadius: 0, padding: "7px 14px", fontWeight: 600, fontSize: 13, cursor: "pointer" };
+const dangerBtn = { background: "transparent", border: "1px solid var(--bad)", color: "var(--bad)", borderRadius: 0, padding: "5px 10px", fontWeight: 600, fontSize: 12, cursor: "pointer" };
+const inputStyle = { width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", boxSizing: "border-box" as const, outline: "none" };
 const textareaStyle = { ...inputStyle, minHeight: 90, resize: "vertical" as const, fontFamily: "inherit", lineHeight: 1.6 };
 
 function ItemDrawer({ item, categories, onClose }: {
@@ -68,7 +68,7 @@ function ItemDrawer({ item, categories, onClose }: {
         </div>
 
         <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-          <input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} style={{ width: 16, height: 16, accentColor: "#f97316" }} />
+          <input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} style={{ width: 16, height: 16, accentColor: "var(--color-accent)" }} />
           <span style={{ fontSize: 14, color: "var(--ad-text2)", fontWeight: 600 }}>Published (visible on FAQ page)</span>
         </label>
 
@@ -144,14 +144,14 @@ function CategorySection({ cat, allCategories, onEdit }: {
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                   <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ad-text)" }}>{item.question}</span>
                   {!item.published && (
-                    <span style={{ fontSize: 11, fontWeight: 700, background: "#fef3c7", color: "#92400e", borderRadius: 4, padding: "2px 6px" }}>Draft</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, background: "var(--warn-bg)", color: "var(--warn)", borderRadius: 0, padding: "2px 6px" }}>Draft</span>
                   )}
                 </div>
                 <p style={{ fontSize: 13, color: "var(--ad-muted)", margin: 0, lineHeight: 1.6 }}>{item.answer.length > 120 ? item.answer.slice(0, 120) + "…" : item.answer}</p>
               </div>
               <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
                 <button onClick={() => togglePublished(item)} title={item.published ? "Unpublish" : "Publish"}
-                  style={{ ...ghostBtn, padding: "5px 10px", fontSize: 12, color: item.published ? "#16a34a" : "var(--ad-muted)" }}>
+                  style={{ ...ghostBtn, padding: "5px 10px", fontSize: 12, color: item.published ? "var(--ok)" : "var(--ad-muted)" }}>
                   {item.published ? "✓ Live" : "○ Draft"}
                 </button>
                 <button onClick={() => onEdit(item)} style={{ ...ghostBtn, padding: "5px 10px", fontSize: 12 }}>Edit</button>
@@ -190,7 +190,7 @@ export function FaqAdminClient({ initialCategories }: Props) {
     <div>
       {/* Top bar */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-        <a href="/faq" target="_blank" rel="noopener" style={{ fontSize: 13, color: "#f97316", textDecoration: "none", fontWeight: 600 }}>
+        <a href="/faq" target="_blank" rel="noopener" style={{ fontSize: 13, color: "var(--color-accent)", textDecoration: "none", fontWeight: 600 }}>
           View FAQ Page ↗
         </a>
         <button onClick={() => setShowNewCat(v => !v)} style={orangeBtn}>

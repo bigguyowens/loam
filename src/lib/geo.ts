@@ -50,7 +50,7 @@ export interface DistributionCenter {
 export const DISTRIBUTION_CENTERS: DistributionCenter[] = [
   {
     id: 1, name: "Southeast Hub", city: "Atlanta", state: "GA", zip: "30301",
-    address: "1200 Industrial Pkwy NW", phone: "(404) 555-0100",
+    address: "1200 Greenhouse Row NW", phone: "(404) 555-0100",
     lat: 33.7490, lon: -84.3880,
     hours: "Mon–Fri 7am–6pm · Sat 8am–4pm",
     services: ["Will Call", "Bulk Freight", "Forklift Loading", "Returns"],
@@ -78,14 +78,14 @@ export const DISTRIBUTION_CENTERS: DistributionCenter[] = [
   },
   {
     id: 5, name: "Northeast Hub", city: "Philadelphia", state: "PA", zip: "19112",
-    address: "750 Warehouse Row", phone: "(215) 555-0500",
+    address: "750 Nursery Row", phone: "(215) 555-0500",
     lat: 39.9526, lon: -75.1652,
     hours: "Mon–Fri 7am–6pm · Sat 8am–4pm",
     services: ["Will Call", "Bulk Freight", "Forklift Loading", "Returns"],
   },
   {
     id: 6, name: "Southwest Hub", city: "Phoenix", state: "AZ", zip: "85043",
-    address: "1800 Desert Industrial Dr", phone: "(602) 555-0600",
+    address: "1800 Desert Bloom Dr", phone: "(602) 555-0600",
     lat: 33.4484, lon: -112.0740,
     hours: "Mon–Fri 7am–6pm · Sat 8am–2pm",
     services: ["Will Call", "Bulk Freight", "Forklift Loading"],

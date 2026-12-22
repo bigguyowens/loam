@@ -24,7 +24,7 @@ export function FilterSidebar({ categories, selectedCategory, selectedPrice, bas
   const unique = Array.from(new Set(categories)).sort();
 
   return (
-    <aside className="rounded bg-white border sticky top-28 h-fit" style={{ borderColor: "var(--color-border)" }}>
+    <aside className="rounded bg-[var(--paper)] border sticky top-28 h-fit" style={{ borderColor: "var(--color-border)" }}>
       {/* Category section */}
       <div className="border-b px-4 py-3" style={{ borderColor: "var(--color-border)" }}>
         <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted)] mb-3">Category</p>
@@ -32,7 +32,7 @@ export function FilterSidebar({ categories, selectedCategory, selectedPrice, bas
           <Link
             href={buildHref(basePath, initialParams, { category: undefined })}
             onClick={onNavigate}
-            className={`rounded px-2 py-1.5 transition-colors ${!selectedCategory ? "bg-[var(--color-primary)] text-white font-semibold" : "text-[var(--color-foreground)] hover:bg-gray-100"}`}
+            className={`rounded px-2 py-1.5 transition-colors ${!selectedCategory ? "bg-[var(--color-primary)] text-[var(--paper)] font-semibold" : "text-[var(--color-foreground)] hover:bg-[var(--paper-sunk)]"}`}
           >
             All Categories
           </Link>
@@ -41,7 +41,7 @@ export function FilterSidebar({ categories, selectedCategory, selectedPrice, bas
               key={cat}
               href={buildHref(basePath, initialParams, { category: cat })}
               onClick={onNavigate}
-              className={`rounded px-2 py-1.5 transition-colors ${selectedCategory === cat ? "bg-[var(--color-primary)] text-white font-semibold" : "text-[var(--color-foreground)] hover:bg-gray-100"}`}
+              className={`rounded px-2 py-1.5 transition-colors ${selectedCategory === cat ? "bg-[var(--color-primary)] text-[var(--paper)] font-semibold" : "text-[var(--color-foreground)] hover:bg-[var(--paper-sunk)]"}`}
             >
               {cat}
             </Link>
@@ -60,8 +60,8 @@ export function FilterSidebar({ categories, selectedCategory, selectedPrice, bas
               onClick={onNavigate}
               className={`rounded px-2 py-1.5 transition-colors ${
                 (selectedPrice === option.value) || (!selectedPrice && option.value === "")
-                  ? "bg-[var(--color-primary)] text-white font-semibold"
-                  : "text-[var(--color-foreground)] hover:bg-gray-100"
+                  ? "bg-[var(--color-primary)] text-[var(--paper)] font-semibold"
+                  : "text-[var(--color-foreground)] hover:bg-[var(--paper-sunk)]"
               }`}
             >
               {option.label}

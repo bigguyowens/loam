@@ -7,10 +7,10 @@ import { updateSubmissionStatus } from "@/app/actions/contact";
 import { sendContactReply } from "@/app/actions/send-reply";
 
 const STATUS_META: Record<string, { label: string; bg: string; color: string }> = {
-  new:      { label: "New",      bg: "#dbeafe", color: "#1e40af" },
-  read:     { label: "Read",     bg: "#f3f4f6", color: "var(--ad-text2)" },
-  replied:  { label: "Replied",  bg: "#dcfce7", color: "#15803d" },
-  archived: { label: "Archived", bg: "#fef9c3", color: "#854d0e" },
+  new:      { label: "New",      bg: "var(--info-bg)", color: "var(--info)" },
+  read:     { label: "Read",     bg: "var(--rule)", color: "var(--ad-text2)" },
+  replied:  { label: "Replied",  bg: "var(--ok-bg)", color: "var(--ok)" },
+  archived: { label: "Archived", bg: "var(--warn-bg)", color: "var(--warn)" },
 };
 
 const ALL_STATUSES = ["new", "read", "replied", "archived"] as const;
@@ -18,7 +18,7 @@ const ALL_STATUSES = ["new", "read", "replied", "archived"] as const;
 function StatusBadge({ status }: { status: string }) {
   const m = STATUS_META[status] ?? STATUS_META.new;
   return (
-    <span style={{ padding: "3px 10px", borderRadius: 9999, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: m.bg, color: m.color }}>
+    <span style={{ padding: "3px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: m.bg, color: m.color }}>
       {m.label}
     </span>
   );
@@ -40,7 +40,7 @@ function ReplyForm({ sub, onSent }: { sub: ContactSubmission; onSent: () => void
   }
 
   return (
-    <div style={{ background: "var(--ad-surface2)", borderRadius: 8, border: "1px solid var(--ad-border)", padding: "16px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
+    <div style={{ background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "16px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
       <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ad-muted)", margin: 0 }}>
         Reply to {sub.name} &lt;{sub.email}&gt;
       </p>
@@ -51,7 +51,7 @@ function ReplyForm({ sub, onSent }: { sub: ContactSubmission; onSent: () => void
         <input
           value={subject}
           onChange={e => setSubject(e.target.value)}
-          style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid #d1d5db", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" }}
+          style={{ width: "100%", padding: "8px 12px", borderRadius: 0, border: "1px solid var(--rule-firm)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" }}
         />
       </div>
 
@@ -62,26 +62,26 @@ function ReplyForm({ sub, onSent }: { sub: ContactSubmission; onSent: () => void
           value={body}
           onChange={e => setBody(e.target.value)}
           rows={8}
-          style={{ width: "100%", padding: "10px 12px", borderRadius: 6, border: "1px solid #d1d5db", fontSize: 13, fontFamily: "inherit", resize: "vertical", lineHeight: 1.6, boxSizing: "border-box" }}
+          style={{ width: "100%", padding: "10px 12px", borderRadius: 0, border: "1px solid var(--rule-firm)", fontSize: 13, fontFamily: "inherit", resize: "vertical", lineHeight: 1.6, boxSizing: "border-box" }}
         />
       </div>
 
       {/* Result feedback */}
       {result && (
-        <p style={{ fontSize: 13, fontWeight: 600, color: result.ok ? "#15803d" : "#ef4444", margin: 0 }}>
+        <p style={{ fontSize: 13, fontWeight: 600, color: result.ok ? "var(--ok)" : "var(--bad)", margin: 0 }}>
           {result.ok ? "✓ Email sent — submission marked as Replied." : `Error: ${result.error}`}
         </p>
       )}
 
       {/* Actions */}
       <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
-        <button onClick={onSent} disabled={sending} style={{ padding: "8px 18px", borderRadius: 6, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)" }}>
+        <button onClick={onSent} disabled={sending} style={{ padding: "8px 18px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)" }}>
           Cancel
         </button>
         <button
           onClick={handleSend}
           disabled={sending || !subject.trim() || !body.trim()}
-          style={{ padding: "8px 22px", borderRadius: 6, border: "none", background: sending ? "#94a3b8" : "var(--color-accent)", color: "white", fontSize: 13, fontWeight: 700, cursor: sending ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: 6 }}
+          style={{ padding: "8px 22px", borderRadius: 0, border: "none", background: sending ? "var(--ink-faint)" : "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: sending ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: 6 }}
         >
           {sending ? (
             <>
@@ -135,7 +135,7 @@ export function ContactAdminClient({ submissions }: { submissions: ContactSubmis
           const active = filterStatus === s;
           const meta = s === "all" ? null : STATUS_META[s];
           return (
-            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding: "6px 14px", borderRadius: 20, border: "1px solid", fontSize: 12, fontWeight: 700, cursor: "pointer", background: active ? (meta?.bg ?? "#0f172a") : "white", color: active ? (meta?.color ?? "white") : "#64748b", borderColor: active ? (meta?.bg ?? "#0f172a") : "#e2e8f0" }}>
+            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding: "6px 14px", borderRadius: 0, border: "1px solid", fontSize: 12, fontWeight: 700, cursor: "pointer", background: active ? (meta?.bg ?? "var(--ink)") : "white", color: active ? (meta?.color ?? "white") : "var(--ink-muted)", borderColor: active ? (meta?.bg ?? "var(--ink)") : "var(--rule)" }}>
               {s === "all" ? "All" : STATUS_META[s].label} ({counts[s as keyof typeof counts]})
             </button>
           );
@@ -144,7 +144,7 @@ export function ContactAdminClient({ submissions }: { submissions: ContactSubmis
 
       {/* Submissions */}
       {filtered.length === 0 ? (
-        <div style={{ background: "var(--ad-surface)", borderRadius: 8, border: "1px solid var(--ad-border)", padding: "64px 24px", textAlign: "center", color: "var(--ad-muted2)", fontSize: 14 }}>
+        <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "64px 24px", textAlign: "center", color: "var(--ad-muted2)", fontSize: 14 }}>
           No submissions{filterStatus !== "all" ? ` with status "${filterStatus}"` : ""}.
         </div>
       ) : (
@@ -153,11 +153,11 @@ export function ContactAdminClient({ submissions }: { submissions: ContactSubmis
             const isOpen   = expanded === sub.id;
             const isReply  = replyOpen === sub.id;
             return (
-              <div key={sub.id} style={{ background: "var(--ad-surface)", borderRadius: 8, border: `1px solid ${sub.status === "new" ? "#bfdbfe" : "#e2e8f0"}`, overflow: "hidden", boxShadow: sub.status === "new" ? "0 0 0 1px #bfdbfe" : "none" }}>
+              <div key={sub.id} style={{ background: "var(--ad-surface)", borderRadius: 0, border: `1px solid ${sub.status === "new" ? "var(--info-bg)" : "var(--rule)"}`, overflow: "hidden", boxShadow: sub.status === "new" ? "0 0 0 1px var(--info-bg)" : "none" }}>
 
                 {/* Row header */}
                 <button onClick={() => { setExpanded(isOpen ? null : sub.id); setReplyOpen(null); }} style={{ width: "100%", background: "none", border: "none", cursor: "pointer", padding: "14px 20px", display: "flex", alignItems: "center", gap: 14, textAlign: "left" }}>
-                  <svg width="14" height="14" fill="none" viewBox="0 0 10 6" stroke="#94a3b8" strokeWidth={2} style={{ flexShrink: 0, transition: "transform 0.2s", transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
+                  <svg width="14" height="14" fill="none" viewBox="0 0 10 6" stroke="var(--ink-faint)" strokeWidth={2} style={{ flexShrink: 0, transition: "transform 0.2s", transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M1 1l4 4 4-4" />
                   </svg>
                   <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
@@ -191,7 +191,7 @@ export function ContactAdminClient({ submissions }: { submissions: ContactSubmis
                     {/* Message */}
                     <div>
                       <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ad-muted2)", margin: "0 0 6px" }}>Message</p>
-                      <div style={{ background: "var(--ad-surface2)", borderRadius: 6, padding: "14px 16px", fontSize: 14, color: "var(--ad-text2)", lineHeight: 1.7, whiteSpace: "pre-wrap", border: "1px solid var(--ad-border)" }}>
+                      <div style={{ background: "var(--ad-surface2)", borderRadius: 0, padding: "14px 16px", fontSize: 14, color: "var(--ad-text2)", lineHeight: 1.7, whiteSpace: "pre-wrap", border: "1px solid var(--ad-border)" }}>
                         {sub.message}
                       </div>
                     </div>
@@ -200,7 +200,7 @@ export function ContactAdminClient({ submissions }: { submissions: ContactSubmis
                     <div>
                       <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ad-muted2)", margin: "0 0 6px" }}>Internal Notes</p>
                       <textarea defaultValue={sub.notes ?? ""} onChange={e => setNotes(n => ({ ...n, [sub.id]: e.target.value }))} placeholder="Add internal notes..." rows={2}
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--ad-border)", fontSize: 13, resize: "vertical", fontFamily: "inherit", boxSizing: "border-box" }} />
+                        style={{ width: "100%", padding: "8px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, resize: "vertical", fontFamily: "inherit", boxSizing: "border-box" }} />
                     </div>
 
                     {/* Reply form */}
@@ -215,14 +215,14 @@ export function ContactAdminClient({ submissions }: { submissions: ContactSubmis
                         const m = STATUS_META[s];
                         return (
                           <button key={s} disabled={isPending} onClick={() => handleStatus(sub.id, s)}
-                            style={{ padding: "6px 14px", borderRadius: 6, border: `1px solid ${m.bg}`, background: m.bg, color: m.color, fontSize: 12, fontWeight: 700, cursor: "pointer", opacity: isPending ? 0.6 : 1 }}>
+                            style={{ padding: "6px 14px", borderRadius: 0, border: `1px solid ${m.bg}`, background: m.bg, color: m.color, fontSize: 12, fontWeight: 700, cursor: "pointer", opacity: isPending ? 0.6 : 1 }}>
                             Mark {m.label}
                           </button>
                         );
                       })}
                       {!isReply && (
                         <button onClick={() => setReplyOpen(sub.id)}
-                          style={{ marginLeft: "auto", padding: "7px 18px", borderRadius: 6, background: "var(--color-accent)", color: "white", fontSize: 12, fontWeight: 700, border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
+                          style={{ marginLeft: "auto", padding: "7px 18px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", fontSize: 12, fontWeight: 700, border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
                           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
                           </svg>

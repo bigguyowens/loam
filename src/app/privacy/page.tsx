@@ -12,10 +12,10 @@ export const metadata = {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 800, color: "#0f172a", margin: "0 0 12px", paddingBottom: 10, borderBottom: "2px solid #f97316" }}>
+      <h2 style={{ fontSize: 20, fontWeight: 800, color: "var(--ink)", margin: "0 0 12px", paddingBottom: 10, borderBottom: "2px solid var(--color-accent)" }}>
         {title}
       </h2>
-      <div style={{ color: "#374151", lineHeight: 1.8, fontSize: 15 }}>{children}</div>
+      <div style={{ color: "var(--ink-body)", lineHeight: 1.8, fontSize: 15 }}>{children}</div>
     </section>
   );
 }
@@ -23,7 +23,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function SubSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 20 }}>
-      <h3 style={{ fontSize: 16, fontWeight: 700, color: "#0f172a", margin: "0 0 8px" }}>{title}</h3>
+      <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--ink)", margin: "0 0 8px" }}>{title}</h3>
       <div>{children}</div>
     </div>
   );
@@ -41,13 +41,13 @@ function Ul({ items }: { items: string[] }) {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main style={{ background: "#f8fafc", minHeight: "100vh" }}>
+    <main style={{ background: "var(--paper-raised)", minHeight: "100vh" }}>
 
       {/* Hero */}
-      <div style={{ background: "#0f172a", padding: "56px 24px 48px", textAlign: "center" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#f97316", margin: "0 0 12px" }}>Legal</p>
-        <h1 style={{ fontSize: 36, fontWeight: 900, color: "#fff", margin: "0 0 12px" }}>Privacy &amp; Security Policy</h1>
-        <p style={{ color: "#94a3b8", fontSize: 15, margin: 0 }}>
+      <div style={{ background: "var(--ink)", padding: "56px 24px 48px", textAlign: "center" }}>
+        <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--color-accent)", margin: "0 0 12px" }}>Legal</p>
+        <h1 style={{ fontSize: 36, fontWeight: 900, color: "var(--paper)", margin: "0 0 12px" }}>Privacy &amp; Security Policy</h1>
+        <p style={{ color: "var(--ink-faint)", fontSize: 15, margin: 0 }}>
           Version {PRIVACY_POLICY_VERSION} &nbsp;&middot;&nbsp; Last updated {LAST_UPDATED}
         </p>
       </div>
@@ -55,8 +55,8 @@ export default function PrivacyPolicyPage() {
       <div style={{ maxWidth: 820, margin: "0 auto", padding: "48px 24px 80px" }}>
 
         {/* Intro callout */}
-        <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "24px 28px", marginBottom: 40, borderLeft: "4px solid #f97316" }}>
-          <p style={{ margin: 0, fontSize: 15, color: "#374151", lineHeight: 1.8 }}>
+        <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: "24px 28px", marginBottom: 40, borderLeft: "4px solid var(--color-accent)" }}>
+          <p style={{ margin: 0, fontSize: 15, color: "var(--ink-body)", lineHeight: 1.8 }}>
             {COMPANY} (&ldquo;Loam,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting the privacy
             and security of your personal and business information. This policy describes how we collect, use, store, and
             protect data when you use our platform, and outlines your rights as a customer. By using our services, you
@@ -163,10 +163,10 @@ export default function PrivacyPolicyPage() {
 
         <Section title="5. Cookies &amp; Tracking">
           <SubSection title="Essential Cookies">
-            <p>We use a session cookie (<code style={{ background: "#f1f5f9", padding: "1px 5px", borderRadius: 4, fontSize: 13 }}>bs_token</code>) to maintain your logged-in state. This cookie is <strong>strictly necessary</strong> for the platform to function and cannot be disabled while you are signed in.</p>
+            <p>We use a session cookie (<code style={{ background: "var(--paper-sunk)", padding: "1px 5px", borderRadius: 0, fontSize: 13 }}>bs_token</code>) to maintain your logged-in state. This cookie is <strong>strictly necessary</strong> for the platform to function and cannot be disabled while you are signed in.</p>
           </SubSection>
           <SubSection title="Preference Storage">
-            <p>We store your admin theme preference (<code style={{ background: "#f1f5f9", padding: "1px 5px", borderRadius: 4, fontSize: 13 }}>admin-theme</code>) in localStorage to preserve your light/dark mode choice across sessions.</p>
+            <p>We store your admin theme preference (<code style={{ background: "var(--paper-sunk)", padding: "1px 5px", borderRadius: 0, fontSize: 13 }}>admin-theme</code>) in localStorage to preserve your light/dark mode choice across sessions.</p>
           </SubSection>
           <SubSection title="Analytics">
             <p>We do not use third-party analytics platforms (e.g., Google Analytics). All usage data is stored in our own database and not shared with advertising networks.</p>
@@ -200,13 +200,13 @@ export default function PrivacyPolicyPage() {
           ]} />
           <p style={{ marginTop: 12 }}>
             To exercise any of these rights, contact us at{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "#f97316", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
+            <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--color-accent)", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
             We will respond within 30 days.
           </p>
         </Section>
 
         <Section title="8. Children's Privacy">
-          <p>Loam is a B2B platform intended for businesses and professionals. We do not knowingly collect personal information from individuals under the age of 18. If you believe a minor has provided us with information, contact us at <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "#f97316", fontWeight: 600 }}>{CONTACT_EMAIL}</a> immediately.</p>
+          <p>Loam is a B2B platform intended for businesses and professionals. We do not knowingly collect personal information from individuals under the age of 18. If you believe a minor has provided us with information, contact us at <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--color-accent)", fontWeight: 600 }}>{CONTACT_EMAIL}</a> immediately.</p>
         </Section>
 
         <Section title="9. International Users">
@@ -224,22 +224,22 @@ export default function PrivacyPolicyPage() {
         </Section>
 
         {/* Contact box */}
-        <div style={{ background: "#0f172a", borderRadius: 12, padding: "28px 32px", color: "#e2e8f0" }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "#fff", margin: "0 0 8px" }}>Contact Our Privacy Team</h2>
-          <p style={{ margin: "0 0 20px", color: "#94a3b8", fontSize: 14, lineHeight: 1.7 }}>
+        <div style={{ background: "var(--ink)", borderRadius: 0, padding: "28px 32px", color: "var(--rule)" }}>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--paper)", margin: "0 0 8px" }}>Contact Our Privacy Team</h2>
+          <p style={{ margin: "0 0 20px", color: "var(--ink-faint)", fontSize: 14, lineHeight: 1.7 }}>
             For privacy requests, data inquiries, or security concerns:
           </p>
           <div style={{ display: "flex", gap: 40, flexWrap: "wrap" }}>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#64748b", margin: "0 0 4px" }}>Email</p>
-              <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "#f97316", fontWeight: 600, textDecoration: "none", fontSize: 15 }}>{CONTACT_EMAIL}</a>
+              <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-muted)", margin: "0 0 4px" }}>Email</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--color-accent)", fontWeight: 600, textDecoration: "none", fontSize: 15 }}>{CONTACT_EMAIL}</a>
             </div>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#64748b", margin: "0 0 4px" }}>Company</p>
+              <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-muted)", margin: "0 0 4px" }}>Company</p>
               <p style={{ margin: 0, fontWeight: 600, fontSize: 15 }}>{COMPANY}</p>
             </div>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#64748b", margin: "0 0 4px" }}>Policy Version</p>
+              <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-muted)", margin: "0 0 4px" }}>Policy Version</p>
               <p style={{ margin: 0, fontWeight: 600, fontSize: 15 }}>{PRIVACY_POLICY_VERSION} &middot; {LAST_UPDATED}</p>
             </div>
           </div>

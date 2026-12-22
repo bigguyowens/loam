@@ -35,7 +35,7 @@ export async function getHeaderCMS(): Promise<HeaderCMS> {
   const map = Object.fromEntries(rows.map(r => [r.key, r.content]));
   return {
     promo_bar:    (map.promo_bar    as PromoBar)    ?? { text: `Free shipping over $${FREE_SHIPPING_THRESHOLD}`, link: "" },
-    announcement: (map.announcement as Announcement) ?? { enabled: false, text: "", link: "", bgColor: "#f97316", textColor: "#ffffff" },
+    announcement: (map.announcement as Announcement) ?? { enabled: false, text: "", link: "", bgColor: "var(--color-accent)", textColor: "var(--paper)" },
   };
 }
 

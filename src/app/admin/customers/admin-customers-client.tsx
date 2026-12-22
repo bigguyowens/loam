@@ -13,8 +13,8 @@ type User = {
 type Tab = "all" | "customer" | "admin";
 
 const ROLE_META: Record<string, { label: string; bg: string; color: string; avatarBg: string }> = {
-  admin:    { label: "Admin",    bg: "#fff7ed", color: "#f97316", avatarBg: "#f97316" },
-  customer: { label: "Customer", bg: "#f1f5f9", color: "#475569", avatarBg: "#3b82f6" },
+  admin:    { label: "Admin",    bg: "var(--paper-sunk)", color: "var(--color-accent)", avatarBg: "var(--color-accent)" },
+  customer: { label: "Customer", bg: "var(--paper-sunk)", color: "var(--ink-body)", avatarBg: "var(--info)" },
 };
 
 const ROLES_FOR_CHANGE: Record<string, string[]> = {
@@ -48,14 +48,14 @@ export function AdminCustomersClient({ users }: { users: User[] }) {
           <button key={t.key} onClick={() => setTab(t.key)} style={{
             padding: "10px 16px", fontWeight: 700, fontSize: 13, cursor: "pointer",
             background: "none", border: "none", whiteSpace: "nowrap",
-            borderBottom: tab === t.key ? "2px solid #f97316" : "2px solid transparent",
-            color: tab === t.key ? "#f97316" : "var(--ad-muted)",
+            borderBottom: tab === t.key ? "2px solid var(--color-accent)" : "2px solid transparent",
+            color: tab === t.key ? "var(--color-accent)" : "var(--ad-muted)",
             display: "flex", alignItems: "center", gap: 6,
           }}>
             {t.label}
-            <span style={{ fontSize: 11, fontWeight: 700, padding: "1px 7px", borderRadius: 999,
-              background: tab === t.key ? "#fff7ed" : "var(--ad-surface2)",
-              color: tab === t.key ? "#f97316" : "var(--ad-muted2)" }}>
+            <span style={{ fontSize: 11, fontWeight: 700, padding: "1px 7px", borderRadius: 0,
+              background: tab === t.key ? "var(--paper-sunk)" : "var(--ad-surface2)",
+              color: tab === t.key ? "var(--color-accent)" : "var(--ad-muted2)" }}>
               {t.count}
             </span>
           </button>
@@ -68,14 +68,14 @@ export function AdminCustomersClient({ users }: { users: User[] }) {
           color: "var(--ad-muted2)", fontSize: 14 }}>🔍</span>
         <input value={search} onChange={e => setSearch(e.target.value)}
           placeholder="Search by name or email..."
-          style={{ width: "100%", padding: "8px 12px 8px 32px", borderRadius: 6, fontSize: 13,
+          style={{ width: "100%", padding: "8px 12px 8px 32px", borderRadius: 0, fontSize: 13,
             border: "1px solid var(--ad-border)", background: "var(--ad-surface)",
             color: "var(--ad-text)", outline: "none", boxSizing: "border-box" as const }} />
       </div>
 
       {/* Table */}
-      <div style={{ background: "var(--ad-surface)", borderRadius: 10,
-        boxShadow: "0 1px 4px rgba(0,0,0,0.06)", overflow: "hidden" }}>
+      <div style={{ background: "var(--ad-surface)", borderRadius: 0,
+        overflow: "hidden" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
             <tr style={{ background: "var(--ad-surface2)" }}>
@@ -120,9 +120,9 @@ function UserRow({ user }: { user: User }) {
       {/* User */}
       <td style={{ padding: "12px 16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 32, height: 32, borderRadius: "50%", background: meta.avatarBg,
+          <div style={{ width: 32, height: 32, borderRadius: 0, background: meta.avatarBg,
             display: "flex", alignItems: "center", justifyContent: "center",
-            color: "white", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>
+            color: "var(--paper)", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>
             {user.first_name[0]}{user.last_name[0]}
           </div>
           <span style={{ fontWeight: 600, color: "var(--ad-text)" }}>
@@ -140,10 +140,10 @@ function UserRow({ user }: { user: User }) {
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             {roleOptions.map(r => (
               <button key={r} onClick={() => changeRole(r)} style={{
-                padding: "4px 10px", borderRadius: 4, fontSize: 11, fontWeight: 700,
-                cursor: "pointer", border: `1px solid ${r === role ? "#f97316" : "var(--ad-border)"}`,
-                background: r === role ? "#fff7ed" : "var(--ad-surface)",
-                color: r === role ? "#f97316" : "var(--ad-text2)", textTransform: "capitalize",
+                padding: "4px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700,
+                cursor: "pointer", border: `1px solid ${r === role ? "var(--color-accent)" : "var(--ad-border)"}`,
+                background: r === role ? "var(--paper-sunk)" : "var(--ad-surface)",
+                color: r === role ? "var(--color-accent)" : "var(--ad-text2)", textTransform: "capitalize",
               }}>{r.replace("_", " ")}</button>
             ))}
             <button onClick={() => setChanging(false)} style={{ fontSize: 11, color: "var(--ad-muted)",
@@ -151,7 +151,7 @@ function UserRow({ user }: { user: User }) {
           </div>
         ) : (
           <button onClick={() => setChanging(true)} title="Click to change role"
-            style={{ padding: "3px 10px", borderRadius: 9999, fontSize: 11, fontWeight: 700,
+            style={{ padding: "3px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700,
               textTransform: "uppercase", background: meta.bg, color: meta.color,
               border: "none", cursor: "pointer" }}>
             {meta.label}
@@ -178,7 +178,7 @@ function UserRow({ user }: { user: User }) {
       <td style={{ padding: "12px 16px" }}>
         <div style={{ display: "flex", gap: 8 }}>
           <Link href={`/admin/customers/${user.id}`}
-            style={{ color: "#f97316", textDecoration: "none", fontSize: 12, fontWeight: 600 }}>
+            style={{ color: "var(--color-accent)", textDecoration: "none", fontSize: 12, fontWeight: 600 }}>
             View →
           </Link>
         </div>

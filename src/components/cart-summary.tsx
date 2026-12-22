@@ -41,7 +41,7 @@ export function CartSummary() {
   function removePromo() { setPromo(null); setError(""); setCode(""); }
 
   return (
-    <div className="rounded bg-white border" style={{ borderColor: "var(--color-border)" }}>
+    <div className="rounded bg-[var(--paper)] border" style={{ borderColor: "var(--color-border)" }}>
       <div className="border-b px-5 py-4" style={{ borderColor: "var(--color-border)" }}>
         <div className="flex justify-between text-sm">
           <span className="font-bold uppercase tracking-widest text-[var(--color-muted)] text-[10px]">Order Summary</span>
@@ -52,35 +52,35 @@ export function CartSummary() {
       {/* Promo code input */}
       <div className="px-5 pt-4 pb-2">
         {promo ? (
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 6, padding: "8px 12px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--ok-bg)", border: "1px solid var(--ok-bg)", borderRadius: 0, padding: "8px 12px" }}>
             <div>
-              <p style={{ fontSize: 12, fontWeight: 700, color: "#15803d", margin: 0 }}>
+              <p style={{ fontSize: 12, fontWeight: 700, color: "var(--ok)", margin: 0 }}>
                 🎉 {promo.code} — {promo.discount_percent}% off
               </p>
-              {promo.description && <p style={{ fontSize: 11, color: "#16a34a", margin: "2px 0 0" }}>{promo.description}</p>}
+              {promo.description && <p style={{ fontSize: 11, color: "var(--ok)", margin: "2px 0 0" }}>{promo.description}</p>}
             </div>
-            <button onClick={removePromo} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 16, padding: "0 0 0 8px", lineHeight: 1 }}>✕</button>
+            <button onClick={removePromo} style={{ background: "none", border: "none", color: "var(--ink-faint)", cursor: "pointer", fontSize: 16, padding: "0 0 0 8px", lineHeight: 1 }}>✕</button>
           </div>
         ) : (
           <div>
-            <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "#94a3b8", marginBottom: 6 }}>Promo Code</p>
+            <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--ink-faint)", marginBottom: 6 }}>Promo Code</p>
             <div style={{ display: "flex", gap: 6 }}>
               <input
                 value={code}
                 onChange={e => { setCode(e.target.value.toUpperCase()); setError(""); }}
                 onKeyDown={e => e.key === "Enter" && applyCode()}
                 placeholder="Enter code"
-                style={{ flex: 1, padding: "8px 10px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 13, fontFamily: "inherit", textTransform: "uppercase", letterSpacing: "0.05em", outline: "none" }}
+                style={{ flex: 1, padding: "8px 10px", border: "1px solid var(--rule)", borderRadius: 0, fontSize: 13, fontFamily: "inherit", textTransform: "uppercase", letterSpacing: "0.05em", outline: "none" }}
               />
               <button
                 onClick={applyCode}
                 disabled={loading || !code.trim()}
-                style={{ padding: "8px 14px", borderRadius: 6, border: "none", background: code.trim() ? "var(--color-accent)" : "#e2e8f0", color: code.trim() ? "white" : "#94a3b8", fontSize: 12, fontWeight: 700, cursor: code.trim() ? "pointer" : "default", transition: "all 0.15s", whiteSpace: "nowrap" }}
+                style={{ padding: "8px 14px", borderRadius: 0, border: "none", background: code.trim() ? "var(--color-accent)" : "var(--rule)", color: code.trim() ? "white" : "var(--ink-faint)", fontSize: 12, fontWeight: 700, cursor: code.trim() ? "pointer" : "default", transition: "all 0.15s", whiteSpace: "nowrap" }}
               >
                 {loading ? "…" : "Apply"}
               </button>
             </div>
-            {error && <p style={{ fontSize: 12, color: "#ef4444", margin: "5px 0 0", fontWeight: 600 }}>{error}</p>}
+            {error && <p style={{ fontSize: 12, color: "var(--bad)", margin: "5px 0 0", fontWeight: 600 }}>{error}</p>}
           </div>
         )}
       </div>
@@ -89,7 +89,7 @@ export function CartSummary() {
       <div className="px-5 py-4 space-y-2 text-sm">
         <div className="flex justify-between text-[var(--color-muted)]"><span>Subtotal</span><span>{fmt(subtotal)}</span></div>
         {discount > 0 && (
-          <div className="flex justify-between" style={{ color: "#16a34a", fontWeight: 700 }}>
+          <div className="flex justify-between" style={{ color: "var(--ok)", fontWeight: 700 }}>
             <span>Discount ({promo?.discount_percent}%)</span>
             <span>−{fmt(discount)}</span>
           </div>
@@ -105,7 +105,7 @@ export function CartSummary() {
       <div className="px-5 pb-5 space-y-2">
         <Link
           href="/checkout"
-          className="block w-full rounded py-3 text-center text-sm font-bold text-white"
+          className="block w-full rounded py-3 text-center text-sm font-bold text-[var(--paper)]"
           style={{ background: items.length > 0 ? "var(--color-accent)" : "var(--color-muted)", pointerEvents: items.length === 0 ? "none" : "auto" } as React.CSSProperties}
         >
           Proceed to Checkout

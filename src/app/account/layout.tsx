@@ -15,8 +15,8 @@ export default async function AccountLayout({ children }: { children: React.Reac
       {/* Shared header */}
       <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px" }}>
-          <h1 style={{ color: "white", fontSize: 22, fontWeight: 700, margin: 0 }}>My Account</h1>
-          <p style={{ color: "rgba(255,255,255,0.6)", fontSize: 14, margin: "4px 0 0" }}>
+          <h1 style={{ color: "var(--paper)", fontSize: 22, fontWeight: 700, margin: 0 }}>My Account</h1>
+          <p style={{ color: "var(--ink-muted)", fontSize: 14, margin: "4px 0 0" }}>
             Welcome back, {user.firstName}!
           </p>
         </div>
@@ -33,8 +33,8 @@ export default async function AccountLayout({ children }: { children: React.Reac
           { label: "Profile",    href: "/account/profile" },
         ].map(item => (
           <a key={item.href} href={item.href} style={{
-            flexShrink: 0, padding: "7px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600,
-            background: "white", border: "1px solid var(--color-border)",
+            flexShrink: 0, padding: "7px 14px", borderRadius: 0, fontSize: 13, fontWeight: 600,
+            background: "var(--paper)", border: "1px solid var(--color-border)",
             color: "var(--color-foreground)", textDecoration: "none", whiteSpace: "nowrap",
           }}>{item.label}</a>
         ))}

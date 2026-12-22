@@ -16,7 +16,7 @@ export function HeroCarousel({ products }: HeroCarouselProps) {
   }
 
   return (
-    <section className="bg-[var(--color-primary)] text-white">
+    <section className="bg-[var(--color-primary)] text-[var(--paper)]">
       <div className="mx-auto max-w-6xl px-6 py-12 lg:px-0">
         <Swiper
           modules={[Autoplay, Pagination]}
@@ -30,16 +30,16 @@ export function HeroCarousel({ products }: HeroCarouselProps) {
             <SwiperSlide key={product.id}>
               <article className="grid gap-10 lg:grid-cols-2 lg:items-center">
                 <div className="space-y-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.4em] text-white/70">
+                  <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[var(--paper)]/70">
                     Featured drop
                   </p>
                   <h1 className="text-5xl font-semibold leading-tight">
                     {product.name}
                   </h1>
-                  <p className="text-lg text-white/80">
+                  <p className="text-lg text-[var(--paper)]/80">
                     {product.description}
                   </p>
-                  <div className="flex flex-wrap gap-4 text-sm text-white/70">
+                  <div className="flex flex-wrap gap-4 text-sm text-[var(--paper)]/70">
                     <span className="uppercase tracking-[0.3em]">
                       {product.brand}
                     </span>
@@ -48,19 +48,19 @@ export function HeroCarousel({ products }: HeroCarouselProps) {
                   <div className="flex flex-wrap gap-4">
                     <Link
                       href={`/products/${product.slug}`}
-                      className="rounded-lg bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+                      className="rounded-lg bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--paper)] transition hover:opacity-90"
                     >
                       Shop now
                     </Link>
                     <Link
                       href="/products"
-                      className="rounded-lg border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-white"
+                      className="rounded-lg border border-[var(--paper)]/30 px-6 py-3 text-sm font-semibold text-[var(--paper)] transition hover:border-[var(--paper)]"
                     >
                       Explore catalog
                     </Link>
                   </div>
                 </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-white">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[var(--paper)]">
                   <Image
                     src={product.image}
                     alt={product.name}

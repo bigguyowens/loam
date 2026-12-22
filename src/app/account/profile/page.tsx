@@ -16,11 +16,11 @@ export default async function ProfilePage() {
       </div>
 
       {/* Avatar / identity summary */}
-      <div style={{ background: "white", borderRadius: 8, border: "1px solid var(--color-border)", padding: "24px", display: "flex", alignItems: "center", gap: 16 }}>
+      <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "24px", display: "flex", alignItems: "center", gap: 16 }}>
         <div style={{
-          width: 64, height: 64, borderRadius: "50%", background: "var(--color-accent)",
+          width: 64, height: 64, borderRadius: 0, background: "var(--color-accent)",
           display: "flex", alignItems: "center", justifyContent: "center",
-          color: "white", fontWeight: 700, fontSize: 22, flexShrink: 0,
+          color: "var(--paper)", fontWeight: 700, fontSize: 22, flexShrink: 0,
         }}>
           {session.firstName[0]}{session.lastName[0]}
         </div>

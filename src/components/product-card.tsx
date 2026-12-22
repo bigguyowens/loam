@@ -7,30 +7,13 @@ import { QuantitySelector } from "@/components/quantity-selector";
 import { WishlistButton } from "@/components/wishlist-button";
 import { ProductImage } from "@/components/product-image";
 import type { Product } from "@/lib/products";
+import { RatingMarks } from "@/components/rating-marks";
 
 type ProductCardProps = {
   product: Product;
   compareItems?: Set<string>;
   onToggleCompare?: (id: string) => void;
 };
-
-/** Rating as a specimen mark: filled squares, not stars. */
-function RatingMarks({ rating, count }: { rating: number; count: number }) {
-  return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-      <span style={{ display: "inline-flex", gap: 2 }} aria-label={`${rating} out of 5`}>
-        {[1, 2, 3, 4, 5].map(n => (
-          <span key={n} style={{
-            width: 6, height: 6,
-            background: rating >= n ? "var(--color-accent)" : "transparent",
-            border: `1px solid ${rating >= n ? "var(--color-accent)" : "var(--rule-firm)"}`,
-          }} />
-        ))}
-      </span>
-      <span className="label" style={{ color: "var(--ink-faint)" }}>{count.toLocaleString()}</span>
-    </span>
-  );
-}
 
 export function ProductCard({ product, compareItems, onToggleCompare }: ProductCardProps) {
   const priceLabel = new Intl.NumberFormat("en-US", { style: "currency", currency: product.currency }).format(product.price);

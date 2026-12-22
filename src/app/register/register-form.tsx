@@ -6,7 +6,7 @@ import { registerAction } from "@/app/actions/auth";
 const initialState: { error?: string } = {};
 
 const inputStyle = {
-  padding: "9px 12px", borderRadius: 6,
+  padding: "9px 12px", borderRadius: 0,
   border: "1px solid var(--color-border)", fontSize: 14, outline: "none", width: "100%",
 };
 
@@ -18,7 +18,7 @@ export function RegisterForm() {
       <h1 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 4px", color: "var(--color-foreground)" }}>Create account</h1>
 
       {state?.error && (
-        <div style={{ background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 6, padding: "10px 14px", fontSize: 13, color: "#dc2626" }}>
+        <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad-bg)", borderRadius: 0, padding: "10px 14px", fontSize: 13, color: "var(--bad)" }}>
           {state.error}
         </div>
       )}
@@ -63,9 +63,9 @@ export function RegisterForm() {
         type="submit"
         disabled={pending}
         style={{
-          marginTop: 4, padding: "10px 0", borderRadius: 6, border: "none",
-          background: pending ? "#9ca3af" : "var(--color-accent)",
-          color: "white", fontWeight: 700, fontSize: 15, cursor: pending ? "not-allowed" : "pointer",
+          marginTop: 4, padding: "10px 0", borderRadius: 0, border: "none",
+          background: pending ? "var(--ink-faint)" : "var(--color-accent)",
+          color: "var(--paper)", fontWeight: 700, fontSize: 15, cursor: pending ? "not-allowed" : "pointer",
         }}
       >
         {pending ? "Creating account…" : "Create Account"}

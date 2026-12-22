@@ -13,7 +13,9 @@ function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number) {
 function distMiles(km: number) { return (km * 0.621371).toFixed(0); }
 
 export function LocationsClient({ centers }: Props) {
-  const [selected, setSelected]     = useState<DistributionCenter>(centers[0]);
+  // `centers` is empty on a fresh install until locations are added in the
+  // admin, so nothing here may assume a first element exists.
+  const [selected, setSelected]     = useState<DistributionCenter | undefined>(centers[0]);
   const [userGeo, setUserGeo]       = useState<{ lat: number; lon: number; city: string; region: string } | null>(null);
   const [sorted, setSorted]         = useState<DistributionCenter[]>(centers);
   const mapRef                      = useRef<HTMLDivElement>(null);
@@ -83,10 +85,23 @@ export function LocationsClient({ centers }: Props) {
 
   // Pan map to selected center
   useEffect(() => {
-    if (!leafletRef.current) return;
+    if (!leafletRef.current || !selected) return;
     const map = leafletRef.current.map as { setView: (v: [number, number], z: number, opts?: unknown) => void };
     map.setView([selected.lat, selected.lon], 8, { animate: true });
   }, [selected]);
+
+  if (!centers.length) {
+    return (
+      <div className="wrap" style={{ paddingBlock: "clamp(3rem, 8vw, 6rem)", textAlign: "center" }}>
+        <p style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-2)", margin: "0 0 10px" }}>
+          No locations listed yet
+        </p>
+        <p style={{ fontSize: "var(--step--1)", color: "var(--ink-muted)", margin: 0 }}>
+          Add them under Locations in the admin and they will appear here, on a map.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 20px 72px" }}>
@@ -95,49 +110,49 @@ export function LocationsClient({ centers }: Props) {
         {/* Left: location cards */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {userGeo && (
-            <div style={{ padding: "10px 14px", borderRadius: 8, background: "#eff6ff", border: "1px solid #bfdbfe", fontSize: 13, color: "#1e40af", fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ padding: "10px 14px", borderRadius: 0, background: "var(--info-bg)", border: "1px solid var(--info-bg)", fontSize: 13, color: "var(--info)", fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
               📍 Nearest to {userGeo.city}, {userGeo.region}
             </div>
           )}
           {sorted.map((c, i) => {
             const dist = userGeo ? haversineKm(userGeo.lat, userGeo.lon, c.lat, c.lon) : null;
-            const isActive = selected.id === c.id;
+            const isActive = selected?.id === c.id;
             return (
               <button
                 key={c.id}
                 onClick={() => setSelected(c)}
                 style={{
                   all: "unset", cursor: "pointer", display: "block",
-                  background: isActive ? "#fff7ed" : "#fff",
-                  border: `2px solid ${isActive ? "#f97316" : "#e2e8f0"}`,
-                  borderRadius: 10, padding: "16px 18px",
+                  background: isActive ? "var(--paper-sunk)" : "var(--paper)",
+                  border: `2px solid ${isActive ? "var(--color-accent)" : "var(--rule)"}`,
+                  borderRadius: 0, padding: "16px 18px",
                   textAlign: "left", transition: "all 0.15s",
-                  boxShadow: isActive ? "0 2px 12px rgba(249,115,22,0.15)" : "0 1px 4px rgba(0,0,0,0.05)",
+                  boxShadow: isActive ? "0 2px 12px color-mix(in srgb, var(--color-accent) 15%, transparent)" : "0 1px 4px var(--paper-sunk)",
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
                   <div>
                     {i === 0 && userGeo && (
-                      <span style={{ fontSize: 10, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#f97316", display: "block", marginBottom: 3 }}>
+                      <span style={{ fontSize: 10, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-accent)", display: "block", marginBottom: 3 }}>
                         ★ Nearest
                       </span>
                     )}
-                    <p style={{ fontSize: 14, fontWeight: 800, margin: 0, color: "#0f172a" }}>{c.name}</p>
-                    <p style={{ fontSize: 13, color: "#64748b", margin: "2px 0 0", fontWeight: 500 }}>
+                    <p style={{ fontSize: 14, fontWeight: 800, margin: 0, color: "var(--ink)" }}>{c.name}</p>
+                    <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: "2px 0 0", fontWeight: 500 }}>
                       {c.city}, {c.state}
                     </p>
                   </div>
                   {dist !== null && (
-                    <span style={{ fontSize: 12, fontWeight: 700, color: isActive ? "#f97316" : "#94a3b8", flexShrink: 0, marginLeft: 8 }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: isActive ? "var(--color-accent)" : "var(--ink-faint)", flexShrink: 0, marginLeft: 8 }}>
                       {distMiles(dist)} mi
                     </span>
                   )}
                 </div>
-                <p style={{ fontSize: 12, color: "#64748b", margin: "0 0 8px" }}>{c.address}</p>
-                <p style={{ fontSize: 12, color: "#94a3b8", margin: "0 0 10px" }}>{c.hours}</p>
+                <p style={{ fontSize: 12, color: "var(--ink-muted)", margin: "0 0 8px" }}>{c.address}</p>
+                <p style={{ fontSize: 12, color: "var(--ink-faint)", margin: "0 0 10px" }}>{c.hours}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                   {c.services.map(s => (
-                    <span key={s} style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", padding: "2px 7px", borderRadius: 4, background: isActive ? "rgba(249,115,22,0.1)" : "#f1f5f9", color: isActive ? "#c2410c" : "#64748b" }}>
+                    <span key={s} style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", padding: "2px 7px", borderRadius: 0, background: isActive ? "color-mix(in srgb, var(--color-accent) 10%, transparent)" : "var(--paper-sunk)", color: isActive ? "var(--color-accent)" : "var(--ink-muted)" }}>
                       {s}
                     </span>
                   ))}
@@ -152,35 +167,35 @@ export function LocationsClient({ centers }: Props) {
           {/* Leaflet map */}
           <div
             ref={mapRef}
-            style={{ width: "100%", height: 420, borderRadius: 12, border: "1px solid #e2e8f0", overflow: "hidden", background: "#f1f5f9" }}
+            style={{ width: "100%", height: 420, borderRadius: 0, border: "1px solid var(--rule)", overflow: "hidden", background: "var(--paper-sunk)" }}
           />
 
           {/* Selected center detail */}
-          <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 12, padding: "20px 24px" }}>
+          <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: "20px 24px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
               <div>
-                <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#f97316", margin: "0 0 4px" }}>Selected Location</p>
-                <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0, color: "#0f172a" }}>{selected.name}</h2>
+                <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--color-accent)", margin: "0 0 4px" }}>Selected Location</p>
+                <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0, color: "var(--ink)" }}>{selected?.name}</h2>
               </div>
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selected.address}, ${selected.city}, ${selected.state} ${selected.zip}`)}`}
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selected?.address}, ${selected?.city}, ${selected?.state} ${selected?.zip}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: 13, fontWeight: 700, color: "#f97316", textDecoration: "none", background: "#fff7ed", border: "1px solid #fed7aa", borderRadius: 8, padding: "8px 14px", flexShrink: 0 }}
+                style={{ fontSize: 13, fontWeight: 700, color: "var(--color-accent)", textDecoration: "none", background: "var(--paper-sunk)", border: "1px solid var(--paper-sunk)", borderRadius: 0, padding: "8px 14px", flexShrink: 0 }}
               >
                 Get Directions ↗
               </a>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
               {[
-                { label: "Address",  value: `${selected.address}, ${selected.city}, ${selected.state} ${selected.zip}` },
-                { label: "Phone",    value: selected.phone },
-                { label: "Hours",    value: selected.hours },
-                { label: "Services", value: selected.services.join(" · ") },
+                { label: "Address",  value: `${selected?.address}, ${selected?.city}, ${selected?.state} ${selected?.zip}` },
+                { label: "Phone",    value: selected?.phone },
+                { label: "Hours",    value: selected?.hours },
+                { label: "Services", value: selected?.services.join(" · ") },
               ].map(r => (
                 <div key={r.label}>
-                  <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "#94a3b8", margin: "0 0 4px" }}>{r.label}</p>
-                  <p style={{ fontSize: 13, fontWeight: 600, color: "#0f172a", margin: 0, lineHeight: 1.5 }}>{r.value}</p>
+                  <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--ink-faint)", margin: "0 0 4px" }}>{r.label}</p>
+                  <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", margin: 0, lineHeight: 1.5 }}>{r.value}</p>
                 </div>
               ))}
             </div>

@@ -6,11 +6,11 @@ export default async function CategoriesPage() {
 
   return (
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
-      <div className="border-b bg-white" style={{ borderColor: "var(--color-border)" }}>
+      <div className="border-b bg-[var(--paper)]" style={{ borderColor: "var(--color-border)" }}>
         <div className="mx-auto max-w-7xl px-4 py-8">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-muted)] mb-1">Departments</p>
           <h1 className="text-3xl font-bold text-[var(--color-foreground)]">All Categories</h1>
-          <p className="text-sm text-[var(--color-muted)] mt-1">Browse our full catalog of industrial construction supplies.</p>
+          <p className="text-sm text-[var(--color-muted)] mt-1">Browse the full catalogue of plants, pots and tostruction supplies.</p>
         </div>
       </div>
 
@@ -22,7 +22,7 @@ export default async function CategoriesPage() {
             ))}
           </div>
         ) : (
-          <div className="rounded bg-white border border-[var(--color-border)] p-12 text-center text-[var(--color-muted)]">
+          <div className="rounded bg-[var(--paper)] border border-[var(--color-border)] p-12 text-center text-[var(--color-muted)]">
             <p className="text-lg font-semibold mb-2">No categories found</p>
             <p className="text-sm">Make sure the database is seeded correctly.</p>
           </div>

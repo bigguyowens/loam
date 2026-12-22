@@ -45,7 +45,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         )}
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-5">
           {/* Breadcrumb */}
-          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)", marginBottom: 8, flexWrap: "wrap" }}>
             <Link href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</Link>
             <span>/</span>
             <Link href="/categories" style={{ color: "inherit", textDecoration: "none" }}>All Categories</Link>
@@ -54,17 +54,17 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <>
                 <Link href={`/categories/${slug}`} style={{ color: "inherit", textDecoration: "none" }}>{category.name}</Link>
                 <span>/</span>
-                <span style={{ color: "rgba(255,255,255,0.8)" }}>{subcategoryName}</span>
+                <span style={{ color: "var(--ink-body)" }}>{subcategoryName}</span>
               </>
             ) : (
-              <span style={{ color: "rgba(255,255,255,0.8)" }}>{category.name}</span>
+              <span style={{ color: "var(--ink-body)" }}>{category.name}</span>
             )}
           </div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: "white", margin: 0 }}>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--paper)", margin: 0 }}>
             {subcategoryName ?? category.name}
           </h1>
           {!subcategoryName && category.description && (
-            <p style={{ color: "rgba(255,255,255,0.6)", marginTop: 4, fontSize: 13, maxWidth: 520 }}>{category.description}</p>
+            <p style={{ color: "var(--ink-muted)", marginTop: 4, fontSize: 13, maxWidth: 520 }}>{category.description}</p>
           )}
         </div>
       </div>

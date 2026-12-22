@@ -12,7 +12,7 @@ export type KpiTrend = {
   rev_cur: number; rev_prev: number;
   ord_cur: number; ord_prev: number;
   cust_total: number; cust_new: number;
-  open_quotes: number; pending_apps: number;
+  open_quotes: number;
   views_30: number; promo_savings: number;
 };
 
@@ -38,11 +38,10 @@ export async function getAnalytics() {
         (SELECT COUNT(*)::int FROM users WHERE role = 'customer') AS cust_total,
         (SELECT COUNT(*)::int FROM users WHERE role = 'customer' AND created_at >= NOW() - INTERVAL '30 days') AS cust_new,
         (SELECT COUNT(*)::int FROM quotes WHERE status IN ('draft','sent')) AS open_quotes,
-        (SELECT COUNT(*)::int FROM job_applications WHERE status = 'new') AS pending_apps,
         (SELECT COUNT(*)::int FROM product_views WHERE viewed_at >= NOW() - INTERVAL '30 days') AS views_30,
         COALESCE(SUM(CASE WHEN status != 'cancelled' THEN discount_amount END), 0)::float AS promo_savings
       FROM orders
-    `), [{ rev_cur:0, rev_prev:0, ord_cur:0, ord_prev:0, cust_total:0, cust_new:0, open_quotes:0, pending_apps:0, views_30:0, promo_savings:0 }]),
+    `), [{ rev_cur:0, rev_prev:0, ord_cur:0, ord_prev:0, cust_total:0, cust_new:0, open_quotes:0, views_30:0, promo_savings:0 }]),
 
     safe(query<DailyRevenue>(`
       SELECT TO_CHAR(DATE(created_at AT TIME ZONE 'UTC'), 'Mon DD') AS day,

@@ -30,21 +30,20 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
       `}</style>
       <div style={{
         position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 300,
-        background: "#0f172a", borderTop: "3px solid #f97316",
-        boxShadow: "0 -8px 32px rgba(0,0,0,0.35)",
+        background: "var(--ink)", borderTop: "3px solid var(--color-accent)",
         animation: "compareSlideUp 0.25s cubic-bezier(0.4,0,0.2,1)",
         padding: "14px 24px",
         display: "flex", alignItems: "center", gap: 16,
       }}>
         {/* Label */}
         <div style={{ flexShrink: 0 }}>
-          <p style={{ color: "white", fontSize: 13, fontWeight: 800, margin: 0 }}>Compare</p>
-          <p style={{ color: "#94a3b8", fontSize: 11, margin: "2px 0 0" }}>
+          <p style={{ color: "var(--paper)", fontSize: 13, fontWeight: 800, margin: 0 }}>Compare</p>
+          <p style={{ color: "var(--ink-faint)", fontSize: 11, margin: "2px 0 0" }}>
             {items.length} of {MAX} selected
           </p>
         </div>
 
-        <div style={{ width: 1, height: 48, background: "rgba(255,255,255,0.1)", flexShrink: 0 }} />
+        <div style={{ width: 1, height: 48, background: "var(--rule)", flexShrink: 0 }} />
 
         {/* Product slots */}
         <div style={{ display: "flex", gap: 10, flex: 1, alignItems: "center" }}>
@@ -52,20 +51,20 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
             item ? (
               <div key={item.id} style={{
                 display: "flex", alignItems: "center", gap: 8,
-                background: "rgba(255,255,255,0.07)", borderRadius: 8,
-                padding: "6px 10px", border: "1px solid rgba(249,115,22,0.3)",
+                background: "var(--rule)", borderRadius: 0,
+                padding: "6px 10px", border: "1px solid color-mix(in srgb, var(--color-accent) 30%, transparent)",
                 minWidth: 0, flex: "0 0 auto", maxWidth: 200,
               }}>
-                <div style={{ position: "relative", width: 40, height: 40, flexShrink: 0, borderRadius: 6, overflow: "hidden", background: "#1e293b" }}>
+                <div style={{ position: "relative", width: 40, height: 40, flexShrink: 0, borderRadius: 0, overflow: "hidden", background: "var(--ink)" }}>
                   <ProductImage src={item.image} alt={item.name} fill style={{ objectFit: "contain" }} />
                 </div>
-                <span style={{ fontSize: 12, fontWeight: 600, color: "white", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>
+                <span style={{ fontSize: 12, fontWeight: 600, color: "var(--paper)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>
                   {item.name}
                 </span>
                 <button
                   onClick={() => onRemove(item.id)}
                   title="Remove"
-                  style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", fontSize: 16, lineHeight: 1, flexShrink: 0, padding: "0 2px" }}
+                  style={{ background: "none", border: "none", color: "var(--ink-muted)", cursor: "pointer", fontSize: 16, lineHeight: 1, flexShrink: 0, padding: "0 2px" }}
                 >
                   ✕
                 </button>
@@ -73,11 +72,11 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
             ) : (
               <div key={`empty-${i}`} style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
-                background: "rgba(255,255,255,0.03)", borderRadius: 8,
-                padding: "6px 16px", border: "1px dashed rgba(255,255,255,0.12)",
+                background: "var(--rule)", borderRadius: 0,
+                padding: "6px 16px", border: "1px dashed var(--rule)",
                 flex: "0 0 auto", height: 52, minWidth: 120,
               }}>
-                <span style={{ fontSize: 12, color: "#475569" }}>+ Add product</span>
+                <span style={{ fontSize: 12, color: "var(--ink-body)" }}>+ Add product</span>
               </div>
             )
           ))}
@@ -87,7 +86,7 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
         <div style={{ display: "flex", gap: 10, flexShrink: 0 }}>
           <button
             onClick={onClear}
-            style={{ background: "none", border: "1px solid rgba(255,255,255,0.2)", borderRadius: 7, padding: "9px 16px", fontSize: 13, fontWeight: 600, color: "#94a3b8", cursor: "pointer" }}
+            style={{ background: "none", border: "1px solid var(--rule-firm)", borderRadius: 0, padding: "9px 16px", fontSize: 13, fontWeight: 600, color: "var(--ink-faint)", cursor: "pointer" }}
           >
             Clear
           </button>
@@ -96,9 +95,9 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
             disabled={!canCompare}
             title={!canCompare ? "Select at least 2 products to compare" : ""}
             style={{
-              background: canCompare ? "#f97316" : "#334155",
-              border: "none", borderRadius: 7, padding: "9px 22px",
-              fontSize: 13, fontWeight: 800, color: canCompare ? "white" : "#64748b",
+              background: canCompare ? "var(--color-accent)" : "var(--ink-body)",
+              border: "none", borderRadius: 0, padding: "9px 22px",
+              fontSize: 13, fontWeight: 800, color: canCompare ? "white" : "var(--ink-muted)",
               cursor: canCompare ? "pointer" : "not-allowed",
               transition: "all 0.15s",
             }}

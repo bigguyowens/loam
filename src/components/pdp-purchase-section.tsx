@@ -9,22 +9,35 @@ export function PdpPurchaseSection({ product, maxQuantity }: { product: Product;
   const [quantity, setQuantity] = useState(1);
 
   return (
-    <div className="space-y-4 rounded bg-gray-50 border p-4" style={{ borderColor: "var(--color-border)" }}>
-      <div className="flex items-center gap-3">
+    <div style={{
+      border: "var(--hair) solid var(--rule-firm)",
+      background: "var(--paper-raised)",
+      padding: 18,
+    }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
         <QuantitySelector value={quantity} onChange={setQuantity} max={maxQuantity} />
-        <span className="text-xs text-[var(--color-muted)]">/ {product.unit}</span>
+        <span className="label" style={{ color: "var(--ink-faint)" }}>{product.unit}</span>
       </div>
+
       <AddToCartButton
         product={product}
         quantity={quantity}
-        className="w-full rounded py-3 text-sm font-bold text-white"
-        style={{ background: "var(--color-accent)" } as React.CSSProperties}
+        style={{
+          width: "100%", padding: "15px 0", border: 0, cursor: "pointer",
+          fontSize: "var(--step--1)", fontWeight: 700,
+          textTransform: "uppercase", letterSpacing: "var(--tracking-label)",
+        } as React.CSSProperties}
       />
+
       {maxQuantity <= 10 && maxQuantity > 0 && (
-        <p className="text-xs font-semibold text-yellow-700">⚠ Only {maxQuantity} units remaining</p>
+        <p className="label" style={{ color: "var(--warn)", marginTop: 12 }}>
+          Only {maxQuantity} left
+        </p>
       )}
       {maxQuantity === 0 && (
-        <p className="text-xs font-semibold text-red-600">Out of Stock</p>
+        <p className="label" style={{ color: "var(--bad)", marginTop: 12 }}>
+          Out of stock
+        </p>
       )}
     </div>
   );

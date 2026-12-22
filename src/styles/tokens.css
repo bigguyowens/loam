@@ -39,6 +39,15 @@
   --tracking-label: 0.18em;
   --tracking-tight: -0.025em;
 
+  /* Semantic states. Earthy rather than the usual saturated UI set, so a
+     status badge sits on paper without shouting. Each pair is a dark ink
+     for text and a pale wash for its ground - keep them paired. */
+  --ok:        #3f6f44;   --ok-bg:    #e8efe4;
+  --warn:      #8a6a22;   --warn-bg:  #f5eed9;
+  --bad:       #9c3b2e;   --bad-bg:   #f4e3df;
+  --info:      #3b5a79;   --info-bg:  #e4ebf2;
+  --neutral:   #6b6358;   --neutral-bg: #eeeae1;
+
   /* Geometry - letterpress has no rounded corners */
   --radius: 0px;
   --hair:   1px;

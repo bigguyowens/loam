@@ -89,7 +89,7 @@ export async function GET(req: NextRequest) {
     targetUserId:      customer.id,
     targetName:        `${customer.first_name} ${customer.last_name}`,
     logId,
-    returnUrl:         `/crm/customers/${customer.id}`,
+    returnUrl:         `/admin/customers/${customer.id}`,
   });
 
   const res = NextResponse.redirect(new URL("/account", req.url));

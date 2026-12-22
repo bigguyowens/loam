@@ -6,9 +6,9 @@ export function CategoryCard({ category }: { category: Category }) {
   return (
     <Link
       href={`/categories/${category.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded bg-white border border-[var(--color-border)] hover:shadow-lg transition-shadow"
+      className="group relative flex flex-col overflow-hidden rounded bg-[var(--paper)] border border-[var(--color-border)] hover:shadow-lg transition-shadow"
     >
-      <div className="relative aspect-video overflow-hidden bg-gray-100">
+      <div className="relative aspect-video overflow-hidden bg-[var(--paper-sunk)]">
         {category.image ? (
           <Image
             src={category.image}
@@ -20,9 +20,9 @@ export function CategoryCard({ category }: { category: Category }) {
         ) : null}
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,34,68,0.7) 0%, transparent 60%)" }} />
         <div className="absolute bottom-0 left-0 right-0 p-4">
-          <h3 className="text-base font-bold text-white leading-tight">{category.name}</h3>
+          <h3 className="text-base font-bold text-[var(--paper)] leading-tight">{category.name}</h3>
           {category.productCount !== undefined && (
-            <p className="text-xs text-white/70 mt-0.5">{category.productCount} products</p>
+            <p className="text-xs text-[var(--paper)]/70 mt-0.5">{category.productCount} products</p>
           )}
         </div>
       </div>

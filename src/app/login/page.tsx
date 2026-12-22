@@ -22,11 +22,11 @@ export default function LoginPage() {
         </div>
 
         {/* Card */}
-        <div style={{ background: "white", borderRadius: 10, border: "1px solid var(--color-border)", padding: "32px 28px", boxShadow: "0 4px 24px rgba(0,0,0,0.07)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "32px 28px", boxShadow: "0 4px 24px var(--paper-sunk)" }}>
           <form action={formAction} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
 
             {state?.error && (
-              <div style={{ background: "#fef2f2", border: "1px solid #fca5a5", borderRadius: 6, padding: "10px 14px", color: "#dc2626", fontSize: 13 }}>
+              <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "10px 14px", color: "var(--bad)", fontSize: 13 }}>
                 {state.error}
               </div>
             )}
@@ -42,7 +42,7 @@ export default function LoginPage() {
                 autoComplete="email"
                 placeholder="you@example.com"
                 style={{
-                  width: "100%", padding: "9px 12px", borderRadius: 6, fontSize: 14,
+                  width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14,
                   border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box",
                 }}
               />
@@ -63,7 +63,7 @@ export default function LoginPage() {
                 autoComplete="current-password"
                 placeholder="••••••••"
                 style={{
-                  width: "100%", padding: "9px 12px", borderRadius: 6, fontSize: 14,
+                  width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14,
                   border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box",
                 }}
               />
@@ -73,9 +73,9 @@ export default function LoginPage() {
               type="submit"
               disabled={pending}
               style={{
-                width: "100%", padding: "10px 0", borderRadius: 6, border: "none",
-                background: pending ? "#9ca3af" : "var(--color-accent)",
-                color: "white", fontWeight: 700, fontSize: 15, cursor: pending ? "not-allowed" : "pointer",
+                width: "100%", padding: "10px 0", borderRadius: 0, border: "none",
+                background: pending ? "var(--ink-faint)" : "var(--color-accent)",
+                color: "var(--paper)", fontWeight: 700, fontSize: 15, cursor: pending ? "not-allowed" : "pointer",
                 transition: "opacity 0.15s",
               }}
             >

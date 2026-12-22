@@ -42,14 +42,14 @@ export function AdminThemeWrapper({ children }: { children: React.ReactNode }) {
           aria-label="Toggle menu"
           style={{
             position: "fixed", top: 14, left: 14, zIndex: 1100,
-            background: "#0d0d0d", border: "none", borderRadius: 6,
+            background: "var(--ink)", border: "none", borderRadius: 0,
             padding: "8px 10px", cursor: "pointer",
             flexDirection: "column", gap: 4, alignItems: "center",
           }}
         >
-          <span style={{ display: "block", width: 18, height: 2, background: "#f5c700", borderRadius: 1 }} />
-          <span style={{ display: "block", width: 18, height: 2, background: "#f5c700", borderRadius: 1 }} />
-          <span style={{ display: "block", width: 18, height: 2, background: "#f5c700", borderRadius: 1 }} />
+          <span style={{ display: "block", width: 18, height: 2, background: "var(--color-accent)", borderRadius: 1 }} />
+          <span style={{ display: "block", width: 18, height: 2, background: "var(--color-accent)", borderRadius: 1 }} />
+          <span style={{ display: "block", width: 18, height: 2, background: "var(--color-accent)", borderRadius: 1 }} />
         </button>
 
         {children}

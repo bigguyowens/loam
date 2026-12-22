@@ -2,8 +2,8 @@ import { query } from "@/lib/db";
 import { LocationsClient } from "./locations-client";
 
 export const metadata = {
-  title: "Distribution Centers | Loam",
-  description: "Find the nearest Loam distribution center for will-call pickup, bulk freight, and same-day metro delivery.",
+  title: "Nurseries | Loam",
+  description: "Visit a Loam nursery for pickup, potting help, and plants too big to ship.",
 };
 
 async function getCenters() {
@@ -19,42 +19,61 @@ async function getCenters() {
 }
 
 export default async function LocationsPage() {
-  const centers = await getCenters();
+  const [centers, countRows] = await Promise.all([
+    getCenters(),
+    query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM products`),
+  ]);
+  const productCount = countRows[0]?.c ?? 0;
+  const states = new Set(centers.map(c => c.state)).size;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8fafc" }}>
-      {/* Hero */}
-      <div style={{ background: "#0f172a", padding: "56px 24px 48px", textAlign: "center" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#f97316", margin: "0 0 12px" }}>
-          Nationwide Coverage
-        </p>
-        <h1 style={{ fontSize: 36, fontWeight: 900, color: "#fff", margin: "0 0 12px" }}>
-          Distribution Centers
-        </h1>
-        <p style={{ color: "#94a3b8", fontSize: 16, margin: "0 auto", maxWidth: 480 }}>
-          {centers.length} hubs across the US. Will-call pickup, bulk freight,
-          and fast delivery to your job site.
-        </p>
-      </div>
+    <div style={{ minHeight: "100vh", background: "var(--paper)", color: "var(--ink)" }}>
 
-      {/* Stats bar */}
-      <div style={{ background: "#f97316" }}>
-        <div style={{ maxWidth: 960, margin: "0 auto", padding: "16px 24px", display: "flex", justifyContent: "space-around", flexWrap: "wrap", gap: 12 }}>
-          {[
-            { value: String(centers.length), label: "Distribution Hubs" },
-            { value: "48",                   label: "States Served" },
-            { value: "1–2",                  label: "Day Delivery (Most US)" },
-            { value: "527+",                 label: "Products In Stock" },
-          ].map(s => (
-            <div key={s.label} style={{ textAlign: "center", color: "#fff" }}>
-              <p style={{ fontSize: 28, fontWeight: 900, margin: 0, lineHeight: 1 }}>{s.value}</p>
-              <p style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", opacity: 0.85, margin: "4px 0 0" }}>{s.label}</p>
-            </div>
-          ))}
+      {/* Head */}
+      <header className="grain" style={{ borderBottom: "var(--hair) solid var(--rule-firm)" }}>
+        <div className="wrap" style={{ paddingBlock: "clamp(2rem, 5vw, 3.5rem)" }}>
+          <p className="label" style={{ marginBottom: 14 }}>Come and see us</p>
+          <h1 className="display" style={{ fontSize: "var(--step-4)", marginBottom: 16 }}>
+            Our nurseries
+          </h1>
+          <p style={{
+            fontSize: "var(--step-0)", lineHeight: 1.6,
+            color: "var(--ink-body)", maxWidth: "46ch", margin: 0,
+          }}>
+            Pickup, potting help, and the specimens too large or too fragile to
+            post. Everything in the catalogue is grown at one of these.
+          </p>
         </div>
-      </div>
+      </header>
 
-      {/* Map + Cards */}
+      {/* Figures */}
+      {centers.length > 0 && (
+        <section style={{ borderBottom: "var(--hair) solid var(--rule-firm)" }}>
+          <div className="wrap" style={{
+            display: "flex", gap: "clamp(1.5rem, 6vw, 4rem)",
+            paddingBlock: 22, flexWrap: "wrap",
+          }}>
+            {[
+              { value: String(centers.length), label: centers.length === 1 ? "Nursery" : "Nurseries" },
+              { value: String(states),         label: states === 1 ? "State" : "States" },
+              { value: String(productCount),   label: "Varieties grown" },
+            ].map(s => (
+              <div key={s.label}>
+                <p style={{
+                  fontFamily: "var(--font-heading)", fontSize: "var(--step-3)",
+                  margin: 0, lineHeight: 1,
+                }}>
+                  {s.value}
+                </p>
+                <p className="label" style={{ color: "var(--ink-faint)", marginTop: 6 }}>
+                  {s.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <LocationsClient centers={centers} />
     </div>
   );

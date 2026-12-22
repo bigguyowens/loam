@@ -40,9 +40,9 @@ export function ShippingEstimate() {
 
   if (loading) {
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 8, background: "#f8fafc", border: "1px solid #e2e8f0", fontSize: 13 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 0, background: "var(--paper-raised)", border: "1px solid var(--rule)", fontSize: 13 }}>
         <span style={{ fontSize: 15 }}>📦</span>
-        <span style={{ color: "#94a3b8" }}>Checking delivery estimate…</span>
+        <span style={{ color: "var(--ink-faint)" }}>Checking delivery estimate…</span>
       </div>
     );
   }
@@ -52,15 +52,15 @@ export function ShippingEstimate() {
   return (
     <div style={{
       display: "flex", alignItems: "center", gap: 10,
-      padding: "10px 14px", borderRadius: 8,
-      background: "#f0fdf4", border: "1px solid #bbf7d0",
+      padding: "10px 14px", borderRadius: 0,
+      background: "var(--ok-bg)", border: "1px solid var(--ok-bg)",
     }}>
       <span style={{ fontSize: 18, flexShrink: 0 }}>🚚</span>
       <div>
-        <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#15803d" }}>
+        <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "var(--ok)" }}>
           Ships to {info.city}, {info.region}
         </p>
-        <p style={{ margin: "2px 0 0", fontSize: 12, color: "#166534" }}>
+        <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--ok)" }}>
           Estimated delivery: <strong>{info.label}</strong>
         </p>
       </div>

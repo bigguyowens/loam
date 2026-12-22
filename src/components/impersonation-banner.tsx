@@ -40,14 +40,13 @@ export function ImpersonationBanner() {
   return (
     <div style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 9999,
-      background: "#f97316",
+      background: "var(--color-accent)",
       display: "flex", alignItems: "center", justifyContent: "space-between",
       padding: "0 20px", height: 44,
-      boxShadow: "0 2px 8px rgba(249,115,22,0.4)",
-    }}>
+      }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <span style={{ fontSize: 16 }}>👁</span>
-        <span style={{ fontSize: 13, fontWeight: 700, color: "#fff" }}>
+        <span style={{ fontSize: 13, fontWeight: 700, color: "var(--paper)" }}>
           Viewing as{" "}
           <strong style={{ textDecoration: "underline" }}>{ctx.targetName}</strong>
           {" "}—{" "}
@@ -57,14 +56,14 @@ export function ImpersonationBanner() {
         </span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <span style={{ fontSize: 12, color: "rgba(255,255,255,0.7)" }}>
+        <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>
           Session expires in 30 minutes
         </span>
         <button
           onClick={handleEnd}
           style={{
-            padding: "6px 16px", background: "#fff", color: "#f97316",
-            border: "none", borderRadius: 6, fontSize: 12, fontWeight: 800,
+            padding: "6px 16px", background: "var(--paper)", color: "var(--color-accent)",
+            border: "none", borderRadius: 0, fontSize: 12, fontWeight: 800,
             cursor: "pointer",
           }}>
           ✕ End Session

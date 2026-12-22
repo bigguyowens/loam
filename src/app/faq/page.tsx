@@ -8,22 +8,22 @@ export default async function FaqPage() {
   const categories = await getFaqPublic();
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8fafc" }}>
+    <div style={{ minHeight: "100vh", background: "var(--paper-raised)" }}>
       {/* Hero */}
-      <div style={{ background: "#0f172a", padding: "56px 24px 48px" }}>
+      <div style={{ background: "var(--ink)", padding: "56px 24px 48px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-          <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#f97316", margin: "0 0 12px" }}>
+          <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--color-accent)", margin: "0 0 12px" }}>
             Help Center
           </p>
-          <h1 style={{ fontSize: 40, fontWeight: 800, color: "white", margin: "0 0 16px", lineHeight: 1.15 }}>
+          <h1 style={{ fontSize: 40, fontWeight: 800, color: "var(--paper)", margin: "0 0 16px", lineHeight: 1.15 }}>
             Frequently Asked Questions
           </h1>
-          <p style={{ fontSize: 17, color: "#94a3b8", margin: "0 0 28px", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 17, color: "var(--ink-faint)", margin: "0 0 28px", lineHeight: 1.6 }}>
             Everything you need to know about orders, shipping, returns, and your account.
           </p>
           <Link href="/contact" style={{
-            display: "inline-block", padding: "11px 28px", background: "#f97316",
-            color: "white", borderRadius: 8, fontWeight: 700, fontSize: 15, textDecoration: "none",
+            display: "inline-block", padding: "11px 28px", background: "var(--color-accent)",
+            color: "var(--paper)", borderRadius: 0, fontWeight: 700, fontSize: 15, textDecoration: "none",
           }}>
             Can't find your answer? Contact Us →
           </Link>
@@ -33,7 +33,7 @@ export default async function FaqPage() {
       {/* Content */}
       <div style={{ maxWidth: 800, margin: "0 auto", padding: "48px 24px 80px" }}>
         {categories.length === 0 ? (
-          <p style={{ color: "#64748b", textAlign: "center", fontSize: 15, marginTop: 48 }}>
+          <p style={{ color: "var(--ink-muted)", textAlign: "center", fontSize: 15, marginTop: 48 }}>
             No FAQ content yet — check back soon.
           </p>
         ) : (
@@ -41,10 +41,10 @@ export default async function FaqPage() {
             cat.items.length > 0 && (
               <div key={cat.id} style={{ marginBottom: 48 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
-                  <div style={{ width: 4, height: 24, background: "#f97316", borderRadius: 2 }} />
-                  <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "#0f172a" }}>{cat.name}</h2>
+                  <div style={{ width: 4, height: 24, background: "var(--color-accent)", borderRadius: 2 }} />
+                  <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "var(--ink)" }}>{cat.name}</h2>
                 </div>
-                <div style={{ background: "white", borderRadius: 10, border: "1px solid #e2e8f0", padding: "4px 24px" }}>
+                <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", padding: "4px 24px" }}>
                   <FaqAccordion items={cat.items} />
                 </div>
               </div>
@@ -53,14 +53,14 @@ export default async function FaqPage() {
         )}
 
         {/* Contact CTA */}
-        <div style={{ background: "white", border: "1px solid #e2e8f0", borderRadius: 12, padding: 32, textAlign: "center", marginTop: 16 }}>
-          <h3 style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 700, color: "#0f172a" }}>Still have questions?</h3>
-          <p style={{ margin: "0 0 20px", color: "#64748b", fontSize: 15 }}>
+        <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: 32, textAlign: "center", marginTop: 16 }}>
+          <h3 style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 700, color: "var(--ink)" }}>Still have questions?</h3>
+          <p style={{ margin: "0 0 20px", color: "var(--ink-muted)", fontSize: 15 }}>
             Our team is available Mon–Fri 7am–6pm. We typically respond within a few hours.
           </p>
           <Link href="/contact" style={{
-            display: "inline-block", padding: "10px 24px", background: "#0f172a",
-            color: "white", borderRadius: 8, fontWeight: 600, fontSize: 14, textDecoration: "none",
+            display: "inline-block", padding: "10px 24px", background: "var(--ink)",
+            color: "var(--paper)", borderRadius: 0, fontWeight: 600, fontSize: 14, textDecoration: "none",
           }}>
             Get in Touch
           </Link>

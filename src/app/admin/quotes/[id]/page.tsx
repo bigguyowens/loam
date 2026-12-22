@@ -5,11 +5,11 @@ import { ProductImage } from "@/components/product-image";
 import { SendQuoteButton } from "./send-button";
 
 const STATUS_STYLE: Record<string, { bg: string; color: string; label: string }> = {
-  draft:    { bg: "#f1f5f9", color: "var(--ad-text2)", label: "Draft"    },
-  sent:     { bg: "#dbeafe", color: "#1e40af", label: "Sent"     },
-  accepted: { bg: "#dcfce7", color: "#15803d", label: "Accepted" },
-  declined: { bg: "#fee2e2", color: "#991b1b", label: "Declined" },
-  expired:  { bg: "#fef9c3", color: "#854d0e", label: "Expired"  },
+  draft:    { bg: "var(--paper-sunk)", color: "var(--ad-text2)", label: "Draft"    },
+  sent:     { bg: "var(--info-bg)", color: "var(--info)", label: "Sent"     },
+  accepted: { bg: "var(--ok-bg)", color: "var(--ok)", label: "Accepted" },
+  declined: { bg: "var(--bad-bg)", color: "var(--bad)", label: "Declined" },
+  expired:  { bg: "var(--warn-bg)", color: "var(--warn)", label: "Expired"  },
 };
 
 const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
@@ -58,7 +58,7 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <Link href="/admin/quotes" style={{ color: "var(--ad-muted2)", textDecoration: "none", fontSize: 13 }}>← Quotes</Link>
           <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>Quote #{quote.id}</h1>
-          <span style={{ padding: "2px 12px", borderRadius: 9999, fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "#fef9c3" : ss.bg, color: isExpired ? "#854d0e" : ss.color }}>
+          <span style={{ padding: "2px 12px", borderRadius: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "var(--warn-bg)" : ss.bg, color: isExpired ? "var(--warn)" : ss.color }}>
             {isExpired ? "Expired" : ss.label}
           </span>
         </div>
@@ -69,7 +69,7 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
             <SendQuoteButton quoteId={quote.id} />
           )}
           {quote.order_id && (
-            <Link href={`/admin/orders/${quote.order_id}`} style={{ padding: "8px 18px", borderRadius: 8, background: "#dcfce7", color: "#15803d", fontWeight: 700, fontSize: 13, textDecoration: "none" }}>
+            <Link href={`/admin/orders/${quote.order_id}`} style={{ padding: "8px 18px", borderRadius: 0, background: "var(--ok-bg)", color: "var(--ok)", fontWeight: 700, fontSize: 13, textDecoration: "none" }}>
               View Order #{quote.order_id} →
             </Link>
           )}
@@ -82,7 +82,7 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
           {/* Line items */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 10, boxShadow: "0 1px 4px rgba(0,0,0,0.06)", overflow: "hidden" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: 0, overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--ad-border2)" }}>
               <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0 }}>Line Items</h2>
             </div>
@@ -102,7 +102,7 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
                     <tr key={item.id} style={{ borderTop: "1px solid var(--ad-border2)" }}>
                       <td style={{ padding: "12px 16px" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                          <div style={{ width: 36, height: 36, borderRadius: 6, overflow: "hidden", border: "1px solid var(--ad-border)", flexShrink: 0, position: "relative", background: "var(--ad-surface2)" }}>
+                          <div style={{ width: 36, height: 36, borderRadius: 0, overflow: "hidden", border: "1px solid var(--ad-border)", flexShrink: 0, position: "relative", background: "var(--ad-surface2)" }}>
                             <ProductImage src={item.product_image} alt={item.product_name} fill sizes="36px" />
                           </div>
                           <div>
@@ -117,7 +117,7 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
                       <td style={{ padding: "12px 16px", fontWeight: 700 }}>{fmt(Number(item.quoted_price) * item.quantity)}</td>
                       <td style={{ padding: "12px 16px" }}>
                         {lineSaving !== 0 && (
-                          <span style={{ fontSize: 11, fontWeight: 700, padding: "2px 7px", borderRadius: 4, background: lineSaving > 0 ? "#dcfce7" : "#fee2e2", color: lineSaving > 0 ? "#15803d" : "#dc2626" }}>
+                          <span style={{ fontSize: 11, fontWeight: 700, padding: "2px 7px", borderRadius: 0, background: lineSaving > 0 ? "var(--ok-bg)" : "var(--bad-bg)", color: lineSaving > 0 ? "var(--ok)" : "var(--bad)" }}>
                             {lineSaving > 0 ? "-" : "+"}{Math.abs(pct).toFixed(0)}%
                           </span>
                         )}
@@ -127,12 +127,12 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
                 })}
               </tbody>
               <tfoot>
-                <tr style={{ borderTop: "2px solid #f1f5f9", background: "var(--ad-surface2)" }}>
+                <tr style={{ borderTop: "2px solid var(--paper-sunk)", background: "var(--ad-surface2)" }}>
                   <td colSpan={3} style={{ padding: "12px 16px" }} />
                   <td style={{ padding: "12px 16px", fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ad-muted2)" }}>Quoted Total</td>
                   <td style={{ padding: "12px 16px", fontWeight: 800, fontSize: 15 }}>{fmt(quotedTotal)}</td>
                   <td style={{ padding: "12px 16px" }}>
-                    {savings > 0 && <span style={{ fontSize: 12, fontWeight: 700, color: "#15803d" }}>Saves {fmt(savings)}</span>}
+                    {savings > 0 && <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ok)" }}>Saves {fmt(savings)}</span>}
                   </td>
                 </tr>
               </tfoot>
@@ -141,7 +141,7 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
 
           {/* Notes */}
           {(quote.notes || quote.internal_notes) && (
-            <div style={{ background: "var(--ad-surface)", borderRadius: 10, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+            <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
               <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Notes</h2>
               {quote.notes && (
                 <div style={{ marginBottom: 12 }}>
@@ -150,9 +150,9 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
                 </div>
               )}
               {quote.internal_notes && (
-                <div style={{ background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 8, padding: "12px 14px" }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "#92400e", margin: "0 0 6px" }}>🔒 Internal Notes</p>
-                  <p style={{ fontSize: 13, color: "#78350f", lineHeight: 1.6, margin: 0, whiteSpace: "pre-wrap" }}>{quote.internal_notes}</p>
+                <div style={{ background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: 0, padding: "12px 14px" }}>
+                  <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--warn)", margin: "0 0 6px" }}>🔒 Internal Notes</p>
+                  <p style={{ fontSize: 13, color: "var(--warn)", lineHeight: 1.6, margin: 0, whiteSpace: "pre-wrap" }}>{quote.internal_notes}</p>
                 </div>
               )}
             </div>
@@ -163,17 +163,17 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
           {/* Customer */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 10, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Customer</h2>
             <p style={{ fontWeight: 700, fontSize: 14, margin: 0 }}>{quote.customer_name}</p>
             <p style={{ color: "var(--ad-muted2)", fontSize: 12, margin: "3px 0 12px" }}>{quote.customer_email}</p>
-            <Link href={`/admin/customers/${quote.customer_id}`} style={{ fontSize: 12, color: "#f97316", fontWeight: 700, textDecoration: "none" }}>
+            <Link href={`/admin/customers/${quote.customer_id}`} style={{ fontSize: 12, color: "var(--color-accent)", fontWeight: 700, textDecoration: "none" }}>
               View customer profile →
             </Link>
           </div>
 
           {/* Meta */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 10, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Details</h2>
             {[
               ["Created",   fmtDate(quote.created_at)],
@@ -181,7 +181,7 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
               ["Created by", quote.created_by_name],
               ["Expires",   quote.expires_at ? fmtDate(quote.expires_at) : "No expiry"],
             ].map(([label, val]) => (
-              <div key={label} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid #f8fafc", fontSize: 13 }}>
+              <div key={label} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid var(--paper-raised)", fontSize: 13 }}>
                 <span style={{ color: "var(--ad-muted2)", fontWeight: 600 }}>{label}</span>
                 <span style={{ fontWeight: 700, color: "var(--ad-text)" }}>{val}</span>
               </div>
@@ -189,14 +189,14 @@ export default async function AdminQuoteDetailPage({ params }: { params: Promise
           </div>
 
           {/* Value summary */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 10, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Value Summary</h2>
             {[
               { label: "List total",    val: fmt(listTotal),   style: {} },
               { label: "Quoted total",  val: fmt(quotedTotal), style: { fontWeight: 800 } },
-              { label: "Customer saves", val: savings >= 0 ? fmt(savings) : `-${fmt(Math.abs(savings))}`, style: { color: savings >= 0 ? "#15803d" : "#dc2626", fontWeight: 700 } },
+              { label: "Customer saves", val: savings >= 0 ? fmt(savings) : `-${fmt(Math.abs(savings))}`, style: { color: savings >= 0 ? "var(--ok)" : "var(--bad)", fontWeight: 700 } },
             ].map(r => (
-              <div key={r.label} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid #f8fafc", fontSize: 13 }}>
+              <div key={r.label} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid var(--paper-raised)", fontSize: 13 }}>
                 <span style={{ color: "var(--ad-muted2)", fontWeight: 600 }}>{r.label}</span>
                 <span style={r.style}>{r.val}</span>
               </div>

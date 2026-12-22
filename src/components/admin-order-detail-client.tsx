@@ -8,11 +8,11 @@ import { shippingFor } from "@/lib/commerce-config";
 
 const STATUSES = ["pending", "processing", "shipped", "completed", "cancelled"];
 const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
-  pending:    { bg: "#fef9c3", color: "#854d0e" },
-  processing: { bg: "#dbeafe", color: "#1e40af" },
-  shipped:    { bg: "#ede9fe", color: "#5b21b6" },
-  completed:  { bg: "#dcfce7", color: "#15803d" },
-  cancelled:  { bg: "#fee2e2", color: "#991b1b" },
+  pending:    { bg: "var(--warn-bg)", color: "var(--warn)" },
+  processing: { bg: "var(--info-bg)", color: "var(--info)" },
+  shipped:    { bg: "var(--info-bg)", color: "var(--info)" },
+  completed:  { bg: "var(--ok-bg)", color: "var(--ok)" },
+  cancelled:  { bg: "var(--bad-bg)", color: "var(--bad)" },
 };
 
 type OrderItem = { name: string; sku: string; image: string; price: number; quantity: number; brand: string; };
@@ -41,8 +41,8 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
   }
 
   const field = (label: string, value: string) => (
-    <div style={{ padding: "10px 0", borderBottom: "1px solid #f1f5f9" }}>
-      <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#94a3b8", margin: "0 0 3px" }}>{label}</p>
+    <div style={{ padding: "10px 0", borderBottom: "1px solid var(--paper-sunk)" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-faint)", margin: "0 0 3px" }}>{label}</p>
       <p style={{ fontSize: 14, fontWeight: 600, margin: 0 }}>{value || "—"}</p>
     </div>
   );
@@ -53,23 +53,23 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
         {/* Status control */}
-        <div style={{ background: "white", borderRadius: 10, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.06)", display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ background: "var(--paper)", borderRadius: 0, padding: 20, display: "flex", alignItems: "center", gap: 16 }}>
           <div style={{ flex: 1 }}>
-            <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", margin: "0 0 4px" }}>Order Status</p>
-            <span style={{ padding: "4px 14px", borderRadius: 9999, fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: style.bg, color: style.color }}>
+            <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", margin: "0 0 4px" }}>Order Status</p>
+            <span style={{ padding: "4px 14px", borderRadius: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: style.bg, color: style.color }}>
               {status}
             </span>
           </div>
           <div>
-            <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", margin: "0 0 4px" }}>Change Status</p>
+            <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", margin: "0 0 4px" }}>Change Status</p>
             <select value={status} onChange={handleStatus} disabled={pending} style={{
-              padding: "7px 12px", borderRadius: 6, border: "1px solid #e2e8f0", fontSize: 13, background: "white", cursor: "pointer", outline: "none"
+              padding: "7px 12px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, background: "var(--paper)", cursor: "pointer", outline: "none"
             }}>
               {STATUSES.map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
             </select>
           </div>
           <div style={{ textAlign: "right" }}>
-            <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", margin: "0 0 4px" }}>Placed</p>
+            <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", margin: "0 0 4px" }}>Placed</p>
             <p style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>
               {new Date(order.created_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
             </p>
@@ -77,39 +77,39 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
         </div>
 
         {/* Timeline */}
-        <div style={{ background: "white", borderRadius: 10, padding: "20px 24px", boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
-          <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#94a3b8", margin: "0 0 20px" }}>Order Timeline</p>
+        <div style={{ background: "var(--paper)", borderRadius: 0, padding: "20px 24px", boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+          <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-faint)", margin: "0 0 20px" }}>Order Timeline</p>
           <OrderStatusTimeline status={status} statusHistory={statusHistory} compact />
         </div>
 
         {/* Line items */}
-        <div style={{ background: "white", borderRadius: 10, boxShadow: "0 1px 4px rgba(0,0,0,0.06)", overflow: "hidden" }}>
-          <div style={{ padding: "14px 20px", borderBottom: "1px solid #f1f5f9" }}>
+        <div style={{ background: "var(--paper)", borderRadius: 0, overflow: "hidden" }}>
+          <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0 }}>Items ({items.length})</h2>
           </div>
           {items.map((item, i) => (
-            <div key={i} style={{ display: "flex", gap: 14, padding: "14px 20px", borderBottom: "1px solid #f8fafc" }}>
-              <div style={{ position: "relative", width: 56, height: 56, borderRadius: 6, overflow: "hidden", border: "1px solid #e2e8f0", flexShrink: 0 }}>
+            <div key={i} style={{ display: "flex", gap: 14, padding: "14px 20px", borderBottom: "1px solid var(--paper-raised)" }}>
+              <div style={{ position: "relative", width: 56, height: 56, borderRadius: 0, overflow: "hidden", border: "1px solid var(--rule)", flexShrink: 0 }}>
                 <Image src={item.image} alt={item.name} fill style={{ objectFit: "cover" }} sizes="56px" />
               </div>
               <div style={{ flex: 1 }}>
                 <p style={{ fontWeight: 600, fontSize: 14, margin: "0 0 2px" }}>{item.name}</p>
-                <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>{item.brand} · SKU: {item.sku}</p>
+                <p style={{ fontSize: 12, color: "var(--ink-faint)", margin: 0 }}>{item.brand} · SKU: {item.sku}</p>
               </div>
               <div style={{ textAlign: "right", flexShrink: 0 }}>
                 <p style={{ fontWeight: 700, fontSize: 14, margin: 0 }}>${(item.price * item.quantity).toFixed(2)}</p>
-                <p style={{ fontSize: 12, color: "#94a3b8", margin: "2px 0 0" }}>${item.price.toFixed(2)} × {item.quantity}</p>
+                <p style={{ fontSize: 12, color: "var(--ink-faint)", margin: "2px 0 0" }}>${item.price.toFixed(2)} × {item.quantity}</p>
               </div>
             </div>
           ))}
           {/* Totals */}
-          <div style={{ padding: "14px 20px", background: "#f8fafc" }}>
+          <div style={{ padding: "14px 20px", background: "var(--paper-raised)" }}>
             {[["Subtotal", subtotal], ["Shipping", shippingCost], ["Tax (7%)", tax]].map(([label, val]) => (
-              <div key={label as string} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#64748b", marginBottom: 6 }}>
+              <div key={label as string} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--ink-muted)", marginBottom: 6 }}>
                 <span>{label as string}</span><span>${(val as number).toFixed(2)}</span>
               </div>
             ))}
-            <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800, fontSize: 15, borderTop: "1px solid #e2e8f0", paddingTop: 10, marginTop: 4 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800, fontSize: 15, borderTop: "1px solid var(--rule)", paddingTop: 10, marginTop: 4 }}>
               <span>Total</span><span>${Number(order.total).toFixed(2)}</span>
             </div>
           </div>
@@ -120,7 +120,7 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
         {/* Customer */}
-        <div style={{ background: "white", borderRadius: 10, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 12px" }}>Customer</h2>
           {order.first_name ? (
             <>
@@ -128,12 +128,12 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
               {field("Email", order.email)}
             </>
           ) : (
-            <p style={{ color: "#94a3b8", fontSize: 13 }}>Guest checkout</p>
+            <p style={{ color: "var(--ink-faint)", fontSize: 13 }}>Guest checkout</p>
           )}
         </div>
 
         {/* Shipping */}
-        <div style={{ background: "white", borderRadius: 10, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 12px" }}>Shipping Address</h2>
           {field("Contact", `${shipping.firstName} ${shipping.lastName}`)}
           {field("Email", shipping.email)}

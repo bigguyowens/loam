@@ -13,7 +13,6 @@ type NavItem =
 
 const NAV: NavItem[] = [
   { type: "link",      label: "Dashboard",     href: "/admin",              icon: "▦"  },
-  { type: "link",      label: "CRM",           href: "/crm",                icon: "🏢" },
   { type: "separator" },
   { type: "link",      label: "Orders",        href: "/admin/orders",       icon: "📦" },
   { type: "link",      label: "Quotes",        href: "/admin/quotes",       icon: "📋" },
@@ -27,8 +26,6 @@ const NAV: NavItem[] = [
   { type: "link",      label: "Promotions",    href: "/admin/promotions",   icon: "🎟️" },
   { type: "link",      label: "Contact Forms", href: "/admin/contact",      icon: "✉️"  },
   { type: "link",      label: "Returns",       href: "/admin/returns",     icon: "↩️"  },
-  { type: "separator", label: "Careers" },
-  { type: "link",      label: "Job Postings",  href: "/admin/careers",      icon: "💼" },
   { type: "separator", label: "Content" },
   { type: "link",      label: "Theme",         href: "/admin/theme",        icon: "🎨" },
   { type: "link",      label: "Homepage",      href: "/admin/homepage",     icon: "🏠" },
@@ -39,7 +36,6 @@ const NAV: NavItem[] = [
   { type: "link",      label: "Locations",     href: "/admin/locations",    icon: "📍" },
   { type: "separator" },
   { type: "link",      label: "Error Logs",    href: "/admin/error-logs",   icon: "🔴" },
-  { type: "link",      label: "Health Score",  href: "/admin/health-score", icon: "❤️" },
 ];
 
 export function AdminSidebar({ session }: { session: SessionUser }) {
@@ -50,15 +46,15 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
     <aside
       className={`admin-sidebar-wrap sidebar-drawer${sidebarOpen ? " open" : ""}`}
       style={{
-        width: 220, flexShrink: 0, background: "#0d0d0d", minHeight: "100vh",
+        width: 220, flexShrink: 0, background: "var(--ink)", minHeight: "100vh",
         display: "flex", flexDirection: "column", position: "sticky", top: 0, height: "100vh",
       }}
     >
       {/* Logo */}
-      <div style={{ padding: "20px 16px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+      <div style={{ padding: "20px 16px", borderBottom: "1px solid var(--rule)" }}>
         <Link href="/admin" style={{ textDecoration: "none" }}>
-          <p style={{ color: "white", fontWeight: 800, fontSize: 16, margin: 0 }}>
-            Lo<span style={{ color: "#f5c700" }}>a</span>m
+          <p style={{ color: "var(--paper)", fontWeight: 800, fontSize: 16, margin: 0 }}>
+            Lo<span style={{ color: "var(--color-accent)" }}>a</span>m
           </p>
           <p style={{ color: "var(--ad-muted)", fontSize: 11, margin: "2px 0 0", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em" }}>
             Admin Panel
@@ -73,10 +69,10 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
             return item.label
               ? (
                 <div key={`sep-${i}`} style={{ padding: "14px 10px 4px" }}>
-                  <span style={{ fontSize: 10, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", color: "#333" }}>{item.label}</span>
+                  <span style={{ fontSize: 10, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--ink-body)" }}>{item.label}</span>
                 </div>
               ) : (
-                <div key={`sep-${i}`} style={{ height: 1, background: "rgba(255,255,255,0.07)", margin: "8px 10px" }} />
+                <div key={`sep-${i}`} style={{ height: 1, background: "var(--rule)", margin: "8px 10px" }} />
               );
           }
           const active = item.href === "/admin"
@@ -85,10 +81,10 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
           return (
             <Link key={item.href} href={item.href} onClick={closeSidebar} style={{
               display: "flex", alignItems: "center", gap: 10,
-              padding: "9px 10px", borderRadius: 6, marginBottom: 1,
+              padding: "9px 10px", borderRadius: 0, marginBottom: 1,
               textDecoration: "none", fontSize: 13, fontWeight: 600,
               background: active ? "rgba(245,199,0,0.15)" : "transparent",
-              color: active ? "#f5c700" : "#94a3b8",
+              color: active ? "var(--color-accent)" : "var(--ink-faint)",
               transition: "all 0.15s",
             }}>
               <span style={{ fontSize: 14 }}>{item.icon}</span>
@@ -99,17 +95,17 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
       </nav>
 
       {/* Footer */}
-      <div style={{ padding: "12px 8px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 6, textDecoration: "none", color: "var(--ad-muted)", fontSize: 12, marginBottom: 4 }}>
+      <div style={{ padding: "12px 8px", borderTop: "1px solid var(--rule)" }}>
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 0, textDecoration: "none", color: "var(--ad-muted)", fontSize: 12, marginBottom: 4 }}>
           ← Back to Site
         </Link>
         <AdminThemeToggle />
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px" }}>
-          <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#f5c700", display: "flex", alignItems: "center", justifyContent: "center", color: "#000", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>
+          <div style={{ width: 28, height: 28, borderRadius: 0, background: "var(--color-accent)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink)", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>
             {session.firstName[0]}{session.lastName[0]}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ color: "#e2e8f0", fontSize: 12, fontWeight: 600, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <p style={{ color: "var(--rule)", fontSize: 12, fontWeight: 600, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {session.firstName} {session.lastName}
             </p>
           </div>

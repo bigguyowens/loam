@@ -2,11 +2,11 @@ import { query } from "@/lib/db";
 import Link from "next/link";
 
 const STATUS_STYLE: Record<string, { bg: string; color: string }> = {
-  draft:    { bg: "#f1f5f9", color: "var(--ad-text2)" },
-  sent:     { bg: "#dbeafe", color: "#1e40af" },
-  accepted: { bg: "#dcfce7", color: "#15803d" },
-  declined: { bg: "#fee2e2", color: "#991b1b" },
-  expired:  { bg: "#fef9c3", color: "#854d0e" },
+  draft:    { bg: "var(--paper-sunk)", color: "var(--ad-text2)" },
+  sent:     { bg: "var(--info-bg)", color: "var(--info)" },
+  accepted: { bg: "var(--ok-bg)", color: "var(--ok)" },
+  declined: { bg: "var(--bad-bg)", color: "var(--bad)" },
+  expired:  { bg: "var(--warn-bg)", color: "var(--warn)" },
 };
 
 type QuoteRow = {
@@ -47,7 +47,7 @@ export default async function AdminQuotesPage() {
           <p style={{ fontSize: 13, color: "var(--ad-muted2)", margin: "4px 0 0" }}>Custom pricing proposals for customers</p>
         </div>
         <Link href="/admin/quotes/new" style={{
-          padding: "9px 18px", borderRadius: 8, background: "#f97316", color: "white",
+          padding: "9px 18px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)",
           fontWeight: 700, fontSize: 14, textDecoration: "none",
         }}>
           + New Quote
@@ -59,11 +59,11 @@ export default async function AdminQuotesPage() {
         {[
           { label: "Total",    value: counts.all,      color: "var(--ad-text)" },
           { label: "Draft",    value: counts.draft,    color: "var(--ad-text2)" },
-          { label: "Sent",     value: counts.sent,     color: "#1e40af" },
-          { label: "Accepted", value: counts.accepted, color: "#15803d" },
-          { label: "Declined", value: counts.declined, color: "#991b1b" },
+          { label: "Sent",     value: counts.sent,     color: "var(--info)" },
+          { label: "Accepted", value: counts.accepted, color: "var(--ok)" },
+          { label: "Declined", value: counts.declined, color: "var(--bad)" },
         ].map(s => (
-          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: 10, padding: "16px 20px", boxShadow: "0 1px 4px rgba(0,0,0,0.06)", textAlign: "center" }}>
+          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "16px 20px", textAlign: "center" }}>
             <p style={{ fontSize: 24, fontWeight: 800, margin: "0 0 4px", color: s.color }}>{s.value}</p>
             <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ad-muted2)", margin: 0 }}>{s.label}</p>
           </div>
@@ -71,11 +71,11 @@ export default async function AdminQuotesPage() {
       </div>
 
       {/* Table */}
-      <div style={{ background: "var(--ad-surface)", borderRadius: 10, boxShadow: "0 1px 4px rgba(0,0,0,0.06)", overflow: "hidden" }}>
+      <div style={{ background: "var(--ad-surface)", borderRadius: 0, overflow: "hidden" }}>
         {quotes.length === 0 ? (
           <div style={{ padding: "60px 20px", textAlign: "center" }}>
             <p style={{ color: "var(--ad-muted2)", fontSize: 15, margin: "0 0 16px" }}>No quotes yet</p>
-            <Link href="/admin/quotes/new" style={{ color: "#f97316", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Create your first quote →</Link>
+            <Link href="/admin/quotes/new" style={{ color: "var(--color-accent)", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Create your first quote →</Link>
           </div>
         ) : (
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -100,7 +100,7 @@ export default async function AdminQuotesPage() {
                     <td style={{ padding: "12px 16px", color: "var(--ad-muted)" }}>{q.item_count}</td>
                     <td style={{ padding: "12px 16px", fontWeight: 700 }}>${Number(q.total_quoted).toFixed(2)}</td>
                     <td style={{ padding: "12px 16px" }}>
-                      <span style={{ padding: "2px 10px", borderRadius: 9999, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "#fef9c3" : ss.bg, color: isExpired ? "#854d0e" : ss.color }}>
+                      <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "var(--warn-bg)" : ss.bg, color: isExpired ? "var(--warn)" : ss.color }}>
                         {isExpired ? "expired" : q.status}
                       </span>
                     </td>
@@ -109,11 +109,11 @@ export default async function AdminQuotesPage() {
                     </td>
                     <td style={{ padding: "12px 16px" }}>
                       {q.order_id
-                        ? <Link href={`/admin/orders/${q.order_id}`} style={{ color: "#f97316", fontWeight: 700, fontSize: 12, textDecoration: "none" }}>#{q.order_id}</Link>
-                        : <span style={{ color: "#cbd5e1", fontSize: 12 }}>—</span>}
+                        ? <Link href={`/admin/orders/${q.order_id}`} style={{ color: "var(--color-accent)", fontWeight: 700, fontSize: 12, textDecoration: "none" }}>#{q.order_id}</Link>
+                        : <span style={{ color: "var(--ink-faint)", fontSize: 12 }}>—</span>}
                     </td>
                     <td style={{ padding: "12px 16px" }}>
-                      <Link href={`/admin/quotes/${q.id}`} style={{ color: "#f97316", textDecoration: "none", fontSize: 12, fontWeight: 700 }}>View →</Link>
+                      <Link href={`/admin/quotes/${q.id}`} style={{ color: "var(--color-accent)", textDecoration: "none", fontSize: 12, fontWeight: 700 }}>View →</Link>
                     </td>
                   </tr>
                 );

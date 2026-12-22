@@ -107,9 +107,9 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
           </div>
 
           {loading ? (
-            <div style={{ padding: "16px", fontSize: 13, color: "#6b7280", textAlign: "center" }}>Loading...</div>
+            <div style={{ padding: "16px", fontSize: 13, color: "var(--ink-muted)", textAlign: "center" }}>Loading...</div>
           ) : lists.length === 0 ? (
-            <div style={{ padding: "12px 14px", fontSize: 13, color: "#6b7280" }}>No lists yet — create one below.</div>
+            <div style={{ padding: "12px 14px", fontSize: 13, color: "var(--ink-muted)" }}>No lists yet — create one below.</div>
           ) : (
             <div style={{ maxHeight: 200, overflowY: "auto" }}>
               {lists.map(list => {
@@ -120,20 +120,20 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
                     onClick={() => toggleList(list.id)}
                     style={{
                       width: "100%", display: "flex", alignItems: "center", gap: 10,
-                      padding: "9px 14px", border: "none", background: checked ? "#fff7ed" : "transparent",
+                      padding: "9px 14px", border: "none", background: checked ? "var(--paper-sunk)" : "transparent",
                       cursor: "pointer", fontSize: 13, textAlign: "left",
-                      borderBottom: "1px solid #f9fafb",
+                      borderBottom: "1px solid var(--paper-raised)",
                     }}
                   >
                     <span style={{
-                      width: 16, height: 16, borderRadius: 3, border: `2px solid ${checked ? "var(--color-accent)" : "#d1d5db"}`,
+                      width: 16, height: 16, borderRadius: 0, border: `2px solid ${checked ? "var(--color-accent)" : "var(--rule-firm)"}`,
                       background: checked ? "var(--color-accent)" : "white",
                       display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                     }}>
                       {checked && <svg width="10" height="10" viewBox="0 0 12 12" fill="white"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth={2} fill="none"/></svg>}
                     </span>
                     <span style={{ flex: 1, fontWeight: checked ? 600 : 400 }}>{list.name}</span>
-                    <span style={{ fontSize: 11, color: "#9ca3af" }}>{list.item_count}</span>
+                    <span style={{ fontSize: 11, color: "var(--ink-faint)" }}>{list.item_count}</span>
                   </button>
                 );
               })}
@@ -141,14 +141,14 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
           )}
 
           {/* Create new list */}
-          <div style={{ padding: "10px 14px", borderTop: "1px solid #f3f4f6", display: "flex", gap: 6 }}>
+          <div style={{ padding: "10px 14px", borderTop: "1px solid var(--rule)", display: "flex", gap: 6 }}>
             <input
               value={newName}
               onChange={e => setNewName(e.target.value)}
               onKeyDown={e => e.key === "Enter" && handleCreate()}
               placeholder="New list name..."
               style={{
-                flex: 1, padding: "6px 10px", borderRadius: 5, border: "1px solid #e5e7eb",
+                flex: 1, padding: "6px 10px", borderRadius: 0, border: "1px solid var(--rule)",
                 fontSize: 12, outline: "none",
               }}
             />
@@ -156,8 +156,8 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
               onClick={handleCreate}
               disabled={creating || !newName.trim()}
               style={{
-                padding: "6px 10px", borderRadius: 5, border: "none",
-                background: "var(--color-accent)", color: "white",
+                padding: "6px 10px", borderRadius: 0, border: "none",
+                background: "var(--color-accent)", color: "var(--paper)",
                 fontSize: 12, fontWeight: 700, cursor: creating ? "not-allowed" : "pointer",
               }}
             >

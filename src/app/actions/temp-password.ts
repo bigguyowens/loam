@@ -38,7 +38,7 @@ export async function issueTempPassword(
   );
 
   revalidatePath(`/admin/customers/${targetUserId}`);
-  revalidatePath(`/crm/customers/${targetUserId}`);
+  revalidatePath(`/admin/customers/${targetUserId}`);
   return { ok: true, tempPassword };
 }
 

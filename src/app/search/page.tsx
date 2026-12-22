@@ -24,11 +24,11 @@ export default async function SearchPage({ searchParams }: Props) {
       {/* Search header */}
       <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "24px 16px" }}>
-          <h1 style={{ color: "white", fontSize: 22, fontWeight: 700, margin: 0 }}>
+          <h1 style={{ color: "var(--paper)", fontSize: 22, fontWeight: 700, margin: 0 }}>
             {term ? "Search Results" : "Search"}
           </h1>
           {term && (
-            <p style={{ marginTop: 8, fontSize: 20, color: "rgba(255,255,255,0.75)", fontWeight: 500 }}>
+            <p style={{ marginTop: 8, fontSize: 20, color: "var(--ink-body)", fontWeight: 500 }}>
               {totalResults > 0
                 ? `${totalResults} result${totalResults === 1 ? "" : "s"} for `
                 : "No results for "}
@@ -52,12 +52,12 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {/* No results */}
         {term && totalResults === 0 && (
-          <div style={{ background: "white", border: "1px solid var(--color-border)", borderRadius: 8, padding: "48px 24px", textAlign: "center" }}>
+          <div style={{ background: "var(--paper)", border: "1px solid var(--color-border)", borderRadius: 0, padding: "48px 24px", textAlign: "center" }}>
             <p style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>No results for &ldquo;{term}&rdquo;</p>
             <p style={{ color: "var(--color-muted)", fontSize: 14, marginBottom: 20 }}>
               Try a different keyword — product name, brand, or category.
             </p>
-            <Link href="/categories" style={{ display: "inline-block", padding: "8px 20px", borderRadius: 6, background: "var(--color-accent)", color: "white", textDecoration: "none", fontWeight: 600, fontSize: 14 }}>
+            <Link href="/categories" style={{ display: "inline-block", padding: "8px 20px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 600, fontSize: 14 }}>
               Browse All Categories
             </Link>
           </div>
@@ -72,9 +72,9 @@ export default async function SearchPage({ searchParams }: Props) {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 12 }}>
               {categories.map((cat) => (
                 <Link key={cat.id} href={`/categories/${cat.slug}`} style={{ textDecoration: "none" }}>
-                  <div style={{ overflow: "hidden", borderRadius: 8, border: "1px solid var(--color-border)", background: "white", display: "flex", alignItems: "center", gap: 12, padding: "12px 14px" }}>
+                  <div style={{ overflow: "hidden", borderRadius: 0, border: "1px solid var(--color-border)", background: "var(--paper)", display: "flex", alignItems: "center", gap: 12, padding: "12px 14px" }}>
                     {cat.image && (
-                      <div style={{ position: "relative", width: 44, height: 44, borderRadius: 6, overflow: "hidden", flexShrink: 0 }}>
+                      <div style={{ position: "relative", width: 44, height: 44, borderRadius: 0, overflow: "hidden", flexShrink: 0 }}>
                         <Image src={cat.image} alt={cat.name} fill style={{ objectFit: "cover" }} sizes="44px" />
                       </div>
                     )}

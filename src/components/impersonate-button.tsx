@@ -30,29 +30,29 @@ export function ImpersonateButton({ userId, userName, compact = false }: {
     return (
       <div>
         {error && (
-          <p style={{ fontSize: 11, color: "#fca5a5", margin: "0 0 4px" }}>⚠ {error}</p>
+          <p style={{ fontSize: 11, color: "var(--bad)", margin: "0 0 4px" }}>⚠ {error}</p>
         )}
         {showConfirm ? (
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 12, color: "#9ca3af" }}>Open as {userName.split(" ")[0]}?</span>
+            <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>Open as {userName.split(" ")[0]}?</span>
             <button onClick={handleImpersonate} disabled={isPending} style={{
-              padding: "5px 12px", borderRadius: 5, border: "none",
-              background: isPending ? "#9ca3af" : "#f97316",
-              color: "#fff", fontSize: 11, fontWeight: 800,
+              padding: "5px 12px", borderRadius: 0, border: "none",
+              background: isPending ? "var(--ink-faint)" : "var(--color-accent)",
+              color: "var(--paper)", fontSize: 11, fontWeight: 800,
               cursor: isPending ? "not-allowed" : "pointer" }}>
               {isPending ? "…" : "👁 Yes"}
             </button>
             <button onClick={() => setShowConfirm(false)} style={{
-              padding: "5px 10px", borderRadius: 5,
-              background: "transparent", border: "1px solid #333",
-              color: "#9ca3af", fontSize: 11, cursor: "pointer" }}>
+              padding: "5px 10px", borderRadius: 0,
+              background: "transparent", border: "1px solid var(--ink-body)",
+              color: "var(--ink-faint)", fontSize: 11, cursor: "pointer" }}>
               Cancel
             </button>
           </div>
         ) : (
           <button onClick={() => setShowConfirm(true)} style={{
-            padding: "7px 14px", borderRadius: 6, border: "1px solid #f97316",
-            background: "transparent", color: "#f97316",
+            padding: "7px 14px", borderRadius: 0, border: "1px solid var(--color-accent)",
+            background: "transparent", color: "var(--color-accent)",
             fontSize: 12, fontWeight: 700, cursor: "pointer",
             display: "flex", alignItems: "center", gap: 5,
             whiteSpace: "nowrap" as const,
@@ -68,43 +68,43 @@ export function ImpersonateButton({ userId, userName, compact = false }: {
   return (
     <div>
       {error && (
-        <p style={{ fontSize: 12, color: "#ef4444", fontWeight: 700,
-          background: "#fee2e2", padding: "6px 10px", borderRadius: 6,
+        <p style={{ fontSize: 12, color: "var(--bad)", fontWeight: 700,
+          background: "var(--bad-bg)", padding: "6px 10px", borderRadius: 0,
           margin: "0 0 8px" }}>
           ⚠ {error}
         </p>
       )}
       {showConfirm ? (
-        <div style={{ background: "#fff7ed", border: "1px solid #fed7aa",
-          borderRadius: 8, padding: "12px 14px" }}>
-          <p style={{ fontSize: 13, fontWeight: 700, color: "#9a3412", margin: "0 0 4px" }}>
+        <div style={{ background: "var(--paper-sunk)", border: "1px solid var(--paper-sunk)",
+          borderRadius: 0, padding: "12px 14px" }}>
+          <p style={{ fontSize: 13, fontWeight: 700, color: "var(--color-accent)", margin: "0 0 4px" }}>
             Open session as {userName}?
           </p>
-          <p style={{ fontSize: 12, color: "#6b7280", margin: "0 0 12px", lineHeight: 1.5 }}>
+          <p style={{ fontSize: 12, color: "var(--ink-muted)", margin: "0 0 12px", lineHeight: 1.5 }}>
             A new tab will open with you authenticated as this customer. The session is
             tracked for audit purposes and expires in 30 minutes.
           </p>
           <div style={{ display: "flex", gap: 8 }}>
             <button onClick={handleImpersonate} disabled={isPending} style={{
-              padding: "7px 16px", borderRadius: 6, border: "none",
-              background: isPending ? "#9ca3af" : "#f97316",
-              color: "#fff", fontSize: 12, fontWeight: 800,
+              padding: "7px 16px", borderRadius: 0, border: "none",
+              background: isPending ? "var(--ink-faint)" : "var(--color-accent)",
+              color: "var(--paper)", fontSize: 12, fontWeight: 800,
               cursor: isPending ? "not-allowed" : "pointer" }}>
               {isPending ? "Opening…" : "👁 Open New Tab"}
             </button>
             <button onClick={() => setShowConfirm(false)} style={{
-              padding: "7px 14px", borderRadius: 6, fontSize: 12, fontWeight: 600,
-              background: "transparent", border: "1px solid var(--crm-border, #e5e5e5)",
-              color: "var(--crm-muted, #6b7280)", cursor: "pointer" }}>
+              padding: "7px 14px", borderRadius: 0, fontSize: 12, fontWeight: 600,
+              background: "transparent", border: "1px solid var(--crm-border, var(--rule))",
+              color: "var(--crm-muted, var(--ink-muted))", cursor: "pointer" }}>
               Cancel
             </button>
           </div>
         </div>
       ) : (
         <button onClick={() => setShowConfirm(true)} style={{
-          width: "100%", padding: "9px 0", borderRadius: 7,
-          background: "transparent", border: "1px dashed #f97316",
-          color: "#f97316", fontSize: 12, fontWeight: 700,
+          width: "100%", padding: "9px 0", borderRadius: 0,
+          background: "transparent", border: "1px dashed var(--color-accent)",
+          color: "var(--color-accent)", fontSize: 12, fontWeight: 700,
           cursor: "pointer", display: "flex", alignItems: "center",
           justifyContent: "center", gap: 6 }}>
           👁 Impersonate Customer

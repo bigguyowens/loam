@@ -5,11 +5,11 @@ import { getMyReturns } from "@/app/actions/returns";
 import type { ReturnStatus } from "@/app/actions/returns";
 
 const STATUS_META: Record<ReturnStatus, { label: string; bg: string; color: string }> = {
-  requested: { label: "Requested", bg: "#dbeafe", color: "#1e40af" },
-  approved:  { label: "Approved",  bg: "#ede9fe", color: "#5b21b6" },
-  received:  { label: "Received",  bg: "#fef9c3", color: "#854d0e" },
-  refunded:  { label: "Refunded",  bg: "#dcfce7", color: "#15803d" },
-  rejected:  { label: "Rejected",  bg: "#fee2e2", color: "#991b1b" },
+  requested: { label: "Requested", bg: "var(--info-bg)", color: "var(--info)" },
+  approved:  { label: "Approved",  bg: "var(--info-bg)", color: "var(--info)" },
+  received:  { label: "Received",  bg: "var(--warn-bg)", color: "var(--warn)" },
+  refunded:  { label: "Refunded",  bg: "var(--ok-bg)", color: "var(--ok)" },
+  rejected:  { label: "Rejected",  bg: "var(--bad-bg)", color: "var(--bad)" },
 };
 
 const fmt = (n: number | null) => n != null ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n) : null;
@@ -28,12 +28,12 @@ export default async function ReturnsPage() {
       </div>
       <div>
         {returns.length === 0 ? (
-          <div style={{ background: "white", borderRadius: 8, border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
+          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
             <p style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>No returns yet</p>
             <p style={{ color: "var(--color-muted)", marginBottom: 20 }}>
               You can request a return from any completed or shipped order.
             </p>
-            <Link href="/account/orders" style={{ padding: "9px 20px", borderRadius: 6, background: "var(--color-accent)", color: "white", textDecoration: "none", fontWeight: 700 }}>
+            <Link href="/account/orders" style={{ padding: "9px 20px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700 }}>
               View Orders
             </Link>
           </div>
@@ -42,11 +42,11 @@ export default async function ReturnsPage() {
             {returns.map(ret => {
               const meta = STATUS_META[ret.status as ReturnStatus] ?? STATUS_META.requested;
               return (
-                <div key={ret.id} style={{ background: "white", borderRadius: 8, border: "1px solid var(--color-border)", padding: "16px 20px", display: "flex", alignItems: "center", gap: 16 }}>
+                <div key={ret.id} style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "16px 20px", display: "flex", alignItems: "center", gap: 16 }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
                       <span style={{ fontWeight: 700, fontSize: 15 }}>Return #{ret.id}</span>
-                      <span style={{ padding: "2px 10px", borderRadius: 9999, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: meta.bg, color: meta.color }}>
+                      <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: meta.bg, color: meta.color }}>
                         {meta.label}
                       </span>
                     </div>
@@ -57,7 +57,7 @@ export default async function ReturnsPage() {
                   </div>
                   <div style={{ textAlign: "right", flexShrink: 0 }}>
                     {ret.refund_amount != null && (
-                      <p style={{ fontWeight: 700, fontSize: 15, margin: 0, color: "#15803d" }}>
+                      <p style={{ fontWeight: 700, fontSize: 15, margin: 0, color: "var(--ok)" }}>
                         {fmt(ret.refund_amount)} refund
                       </p>
                     )}

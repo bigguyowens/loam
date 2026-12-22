@@ -30,11 +30,11 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 function FilterSection({ title, children, defaultOpen = true }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div style={{ borderBottom: "1px solid #e2e8f0" }}>
-      <button onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 0", background: "none", border: "none", cursor: "pointer", fontSize: 13, fontWeight: 700, color: "#0f172a" }}>
+    <div style={{ borderBottom: "1px solid var(--rule)" }}>
+      <button onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 0", background: "none", border: "none", cursor: "pointer", fontSize: 13, fontWeight: 700, color: "var(--ink)" }}>
         {title}
         <svg width="14" height="14" fill="none" viewBox="0 0 10 6" stroke="currentColor" strokeWidth={2.5}
-          style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0deg)", flexShrink: 0, color: "#94a3b8" }}>
+          style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0deg)", flexShrink: 0, color: "var(--ink-faint)" }}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M1 1l4 4 4-4" />
         </svg>
       </button>
@@ -107,30 +107,30 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
   return (
     <div>
       {/* ── Sort / Filter / Toggle Bar ─────────────────────── */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20, background: "white", borderRadius: 8, border: "1px solid #e2e8f0", padding: "10px 16px", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20, background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", padding: "10px 16px", flexWrap: "wrap" }}>
 
         {/* Filter button */}
         <button
           onClick={() => setDrawerOpen(true)}
-          style={{ display: "flex", alignItems: "center", gap: 7, padding: "7px 14px", borderRadius: 6, border: "1px solid #d1d5db", background: hasFilters ? "#fff7ed" : "white", color: hasFilters ? "var(--color-accent)" : "#374151", fontSize: 13, fontWeight: 700, cursor: "pointer", transition: "all 0.15s" }}
+          style={{ display: "flex", alignItems: "center", gap: 7, padding: "7px 14px", borderRadius: 0, border: "1px solid var(--rule-firm)", background: hasFilters ? "var(--paper-sunk)" : "white", color: hasFilters ? "var(--color-accent)" : "var(--ink-body)", fontSize: 13, fontWeight: 700, cursor: "pointer", transition: "all 0.15s" }}
         >
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z" />
           </svg>
           Filter
           {filterCount > 0 && (
-            <span style={{ background: "var(--color-accent)", color: "white", borderRadius: 9999, fontSize: 11, fontWeight: 800, padding: "1px 6px" }}>
+            <span style={{ background: "var(--color-accent)", color: "var(--paper)", borderRadius: 0, fontSize: 11, fontWeight: 800, padding: "1px 6px" }}>
               {filterCount}
             </span>
           )}
         </button>
 
         {/* Divider */}
-        <div style={{ width: 1, height: 24, background: "#e2e8f0" }} />
+        <div style={{ width: 1, height: 24, background: "var(--rule)" }} />
 
         {/* Result count */}
-        <span style={{ fontSize: 13, color: "#64748b" }}>
-          <strong style={{ color: "#0f172a" }}>{filtered.length}</strong> results
+        <span style={{ fontSize: 13, color: "var(--ink-muted)" }}>
+          <strong style={{ color: "var(--ink)" }}>{filtered.length}</strong> results
           {hasFilters && (
             <button onClick={clearFilters} style={{ marginLeft: 10, fontSize: 12, color: "var(--color-accent)", fontWeight: 700, background: "none", border: "none", cursor: "pointer", padding: 0, textDecoration: "underline" }}>
               Clear filters
@@ -140,20 +140,20 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
 
         {/* Sort — pushed right */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto" }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: "#64748b", whiteSpace: "nowrap" }}>Sort by:</label>
+          <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-muted)", whiteSpace: "nowrap" }}>Sort by:</label>
           <select
             value={sort}
             onChange={e => setSort(e.target.value as SortKey)}
-            style={{ fontSize: 13, border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 10px", background: "white", color: "#0f172a", cursor: "pointer" }}
+            style={{ fontSize: 13, border: "1px solid var(--rule)", borderRadius: 0, padding: "6px 10px", background: "var(--paper)", color: "var(--ink)", cursor: "pointer" }}
           >
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
         </div>
 
         {/* Grid/List toggle */}
-        <div style={{ display: "flex", border: "1px solid #e2e8f0", borderRadius: 6, overflow: "hidden" }}>
+        <div style={{ display: "flex", border: "1px solid var(--rule)", borderRadius: 0, overflow: "hidden" }}>
           {(["grid", "list"] as const).map(v => (
-            <button key={v} onClick={() => setView(v)} title={v} style={{ padding: "6px 10px", background: view === v ? "#f1f5f9" : "white", border: "none", cursor: "pointer", display: "flex", alignItems: "center", color: view === v ? "var(--color-accent)" : "#94a3b8" }}>
+            <button key={v} onClick={() => setView(v)} title={v} style={{ padding: "6px 10px", background: view === v ? "var(--paper-sunk)" : "white", border: "none", cursor: "pointer", display: "flex", alignItems: "center", color: view === v ? "var(--color-accent)" : "var(--ink-faint)" }}>
               {v === "list" ? (
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -171,9 +171,9 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
 
       {/* ── Products ───────────────────────────────────────── */}
       {filtered.length === 0 ? (
-        <div style={{ background: "white", borderRadius: 8, border: "1px solid #e2e8f0", padding: "80px 24px", textAlign: "center" }}>
-          <p style={{ color: "#94a3b8", fontSize: 15, margin: "0 0 14px" }}>No products match your filters.</p>
-          <button onClick={clearFilters} style={{ background: "var(--color-accent)", color: "white", border: "none", borderRadius: 6, padding: "9px 22px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", padding: "80px 24px", textAlign: "center" }}>
+          <p style={{ color: "var(--ink-faint)", fontSize: 15, margin: "0 0 14px" }}>No products match your filters.</p>
+          <button onClick={clearFilters} style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "9px 22px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
             Clear Filters
           </button>
         </div>
@@ -207,25 +207,24 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
       {drawerOpen && (
         <div
           onClick={() => setDrawerOpen(false)}
-          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 200, transition: "opacity 0.2s" }}
+          style={{ position: "fixed", inset: 0, background: "rgba(31,29,24,0.45)", zIndex: 200, transition: "opacity 0.2s" }}
         />
       )}
 
       {/* Drawer panel */}
       <div style={{
         position: "fixed", top: 0, left: 0, bottom: 0, width: 320, maxWidth: "90vw",
-        background: "white", zIndex: 201, boxShadow: "4px 0 32px rgba(0,0,0,0.15)",
-        transform: drawerOpen ? "translateX(0)" : "translateX(-100%)",
+        background: "var(--paper)", zIndex: 201, transform: drawerOpen ? "translateX(0)" : "translateX(-100%)",
         transition: "transform 0.28s cubic-bezier(0.4,0,0.2,1)",
         display: "flex", flexDirection: "column",
         overflowY: "auto",
       }}>
         {/* Drawer header */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 20px", borderBottom: "1px solid #e2e8f0", flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 20px", borderBottom: "1px solid var(--rule)", flexShrink: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 16, fontWeight: 800, color: "#0f172a" }}>Filter</span>
+            <span style={{ fontSize: 16, fontWeight: 800, color: "var(--ink)" }}>Filter</span>
             {filterCount > 0 && (
-              <span style={{ background: "var(--color-accent)", color: "white", borderRadius: 9999, fontSize: 11, fontWeight: 800, padding: "2px 8px" }}>
+              <span style={{ background: "var(--color-accent)", color: "var(--paper)", borderRadius: 0, fontSize: 11, fontWeight: 800, padding: "2px 8px" }}>
                 {filterCount} active
               </span>
             )}
@@ -236,7 +235,7 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
                 Clear All
               </button>
             )}
-            <button onClick={() => setDrawerOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#64748b", display: "flex", padding: 4 }}>
+            <button onClick={() => setDrawerOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--ink-muted)", display: "flex", padding: 4 }}>
               <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -250,18 +249,18 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
           {/* Subcategory */}
           {subcategories.length > 0 && (
             <FilterSection title="Category">
-              <Link href={`/categories/${slug}`} onClick={() => setDrawerOpen(false)} style={{ display: "flex", justifyContent: "space-between", padding: "5px 0", fontSize: 14, fontWeight: !activeSub ? 700 : 400, color: !activeSub ? "var(--color-accent)" : "#374151", textDecoration: "none" }}>
+              <Link href={`/categories/${slug}`} onClick={() => setDrawerOpen(false)} style={{ display: "flex", justifyContent: "space-between", padding: "5px 0", fontSize: 14, fontWeight: !activeSub ? 700 : 400, color: !activeSub ? "var(--color-accent)" : "var(--ink-body)", textDecoration: "none" }}>
                 <span>All</span>
-                <span style={{ color: "#94a3b8", fontSize: 12 }}>({products.length})</span>
+                <span style={{ color: "var(--ink-faint)", fontSize: 12 }}>({products.length})</span>
               </Link>
               {subcategories.map(sub => {
                 const subSlug = sub.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
                 const isActive = activeSub === subSlug;
                 const count = products.filter(p => p.subcategory?.toLowerCase() === sub.toLowerCase()).length;
                 return (
-                  <Link key={sub} href={`/categories/${slug}?sub=${subSlug}`} onClick={() => setDrawerOpen(false)} style={{ display: "flex", justifyContent: "space-between", padding: "5px 0", fontSize: 14, fontWeight: isActive ? 700 : 400, color: isActive ? "var(--color-accent)" : "#374151", textDecoration: "none" }}>
+                  <Link key={sub} href={`/categories/${slug}?sub=${subSlug}`} onClick={() => setDrawerOpen(false)} style={{ display: "flex", justifyContent: "space-between", padding: "5px 0", fontSize: 14, fontWeight: isActive ? 700 : 400, color: isActive ? "var(--color-accent)" : "var(--ink-body)", textDecoration: "none" }}>
                     <span>{sub}</span>
-                    <span style={{ color: "#94a3b8", fontSize: 12 }}>({count})</span>
+                    <span style={{ color: "var(--ink-faint)", fontSize: 12 }}>({count})</span>
                   </Link>
                 );
               })}
@@ -272,7 +271,7 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
           {brands.length > 1 && (
             <FilterSection title="Brand">
               {brands.map(brand => (
-                <label key={brand} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: selectedBrands.has(brand) ? "var(--color-accent)" : "#374151", fontWeight: selectedBrands.has(brand) ? 700 : 400 }}>
+                <label key={brand} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: selectedBrands.has(brand) ? "var(--color-accent)" : "var(--ink-body)", fontWeight: selectedBrands.has(brand) ? 700 : 400 }}>
                   <input type="checkbox" checked={selectedBrands.has(brand)} onChange={() => toggleBrand(brand)} style={{ accentColor: "var(--color-accent)", width: 15, height: 15 }} />
                   {brand}
                 </label>
@@ -283,7 +282,7 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
           {/* Rating */}
           <FilterSection title="Customer Rating">
             {[4, 3, 2, 1].map(r => (
-              <label key={r} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: minRating === r ? "var(--color-accent)" : "#374151", fontWeight: minRating === r ? 700 : 400 }}>
+              <label key={r} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: minRating === r ? "var(--color-accent)" : "var(--ink-body)", fontWeight: minRating === r ? 700 : 400 }}>
                 <input type="radio" name="rating" checked={minRating === r} onChange={() => setMinRating(minRating === r ? 0 : r)} style={{ accentColor: "var(--color-accent)" }} />
                 {"★".repeat(r)}{"☆".repeat(5 - r)} & Up
               </label>
@@ -295,7 +294,7 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
             {PRICE_BUCKETS.map(([min, max, label]) => {
               const active = priceRange[0] === min && priceRange[1] === max;
               return (
-                <label key={label} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: active ? "var(--color-accent)" : "#374151", fontWeight: active ? 700 : 400 }}>
+                <label key={label} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: active ? "var(--color-accent)" : "var(--ink-body)", fontWeight: active ? 700 : 400 }}>
                   <input type="radio" name="price" checked={active} onChange={() => setPriceRange(active ? [0, 99999] : [min, max])} style={{ accentColor: "var(--color-accent)" }} />
                   {label}
                 </label>
@@ -306,10 +305,10 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
         </div>
 
         {/* Drawer footer */}
-        <div style={{ padding: "16px 20px", borderTop: "1px solid #e2e8f0", flexShrink: 0 }}>
+        <div style={{ padding: "16px 20px", borderTop: "1px solid var(--rule)", flexShrink: 0 }}>
           <button
             onClick={() => setDrawerOpen(false)}
-            style={{ width: "100%", background: "var(--color-accent)", color: "white", border: "none", borderRadius: 8, padding: "12px", fontSize: 14, fontWeight: 700, cursor: "pointer" }}
+            style={{ width: "100%", background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "12px", fontSize: 14, fontWeight: 700, cursor: "pointer" }}
           >
             Show {filtered.length} Results
           </button>
