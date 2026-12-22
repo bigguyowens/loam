@@ -1,156 +1,237 @@
+<div align="center">
+
 # Loam
 
-A self-hosted ecommerce starter. Next.js, Postgres, and an admin that actually runs the site.
+**A free, self-hosted ecommerce platform. Next.js, Postgres, and an admin that actually runs the store.**
 
-Most Next.js commerce starters hand you a storefront and tell you to bring your own
-backend — Shopify, a headless SaaS, a monthly bill. Loam doesn't. Products, orders,
-promotions, page content, navigation, and the colour scheme all live in your own
-Postgres database and are edited from an admin panel that ships with it.
+[**See the live demo →**](https://demo-loam.treemud.dev)
 
-No third-party account required. One database, one deploy.
+[![build](https://github.com/bigguyowens/loam/actions/workflows/build.yml/badge.svg)](https://github.com/bigguyowens/loam/actions/workflows/build.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.5-black.svg)](https://nextjs.org)
+[![Postgres](https://img.shields.io/badge/Postgres-14%2B-black.svg)](https://www.postgresql.org)
+
+</div>
 
 ---
 
-## Quick start
+Your products, orders, promotions, page content, navigation, and colours all live in
+one Postgres database you control. No Shopify account. No headless SaaS. No monthly bill.
+
+Most Next.js commerce starters hand you a storefront and tell you to bring your own
+backend. Loam brings the backend. It ships 32 tables, a working admin, and 47 demo
+products so you can see the thing running ten minutes after you clone it.
+
+**Try the admin on the demo:** [demo-loam.treemud.dev](https://demo-loam.treemud.dev) —
+switch the design language from the bar at the top. Same components, same data, three
+different sites.
+
+---
+
+## Setup
+
+Two paths. Docker is faster if you already run it; Node is better if you want to edit
+code. Both end at the same place.
+
+| | Docker | Node |
+| :--- | :--- | :--- |
+| You need | Docker 24+ | Node 22+, Postgres 14+ |
+| Postgres | Included | You supply it |
+| Time to first page | ~3 minutes | ~5 minutes |
+| Good for | Trying it, self-hosting | Developing on it |
+
+### Path A — Docker
+
+Postgres comes with it. Nothing else to install.
+
+1. Clone the repo and enter it.
+   ```bash
+   git clone https://github.com/bigguyowens/loam.git
+   cd loam
+   ```
+2. Copy the example environment file to `.env`. Compose reads `.env`, not `.env.local`.
+   ```bash
+   cp .env.local.example .env
+   ```
+3. Edit `.env` and set two values. `POSTGRES_PASSWORD` can be anything. `JWT_SECRET`
+   signs login sessions, so make it long and random:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+   ```
+4. Set `DATABASE_URL` to match the password you just chose. The host is `loam-db`, the
+   compose service name — not `localhost`, which inside the container means the
+   container itself:
+   ```
+   DATABASE_URL=postgresql://loam:YOUR_PASSWORD@loam-db:5432/loam
+   ```
+5. Start both containers. The app waits for Postgres to report healthy before booting.
+   ```bash
+   docker compose up -d
+   ```
+6. Create the schema and load the demo catalogue. Run this once.
+   ```bash
+   docker compose exec loam node db/setup.js
+   ```
+7. Open the store. The app listens on port 3000 inside the container and publishes no
+   host port, so add a `ports:` mapping to the `loam` service if you want it directly
+   on `localhost:3000`, or put a proxy in front of it.
+
+### Path B — Node
+
+1. Install Node 22 or later and Postgres 14 or later. Check both:
+   ```bash
+   node --version && psql --version
+   ```
+2. Create an empty database.
+   ```bash
+   createdb loam
+   ```
+3. Clone the repo, enter it, and install dependencies.
+   ```bash
+   git clone https://github.com/bigguyowens/loam.git
+   cd loam && npm install
+   ```
+4. Copy the example environment file to `.env.local`.
+   ```bash
+   cp .env.local.example .env.local
+   ```
+5. Edit `.env.local`. Point `DATABASE_URL` at the database you created and set a long
+   random `JWT_SECRET`. The `POSTGRES_*` values are for Docker only — ignore them here.
+6. Create the schema, generate product art, and seed the demo content. One command.
+   Against a local database it finishes in about a second.
+   ```bash
+   npm run setup
+   ```
+7. Start the dev server and open <http://localhost:3000>.
+   ```bash
+   npm run dev
+   ```
+
+### Sign in to the admin
+
+Go to `/admin`. The seed prints the account it created: `admin@loam.test` with the
+password `loam-admin`.
+
+**Change that before anyone else can reach the site.** Set your own before seeding and
+the password is never printed:
 
 ```bash
-git clone https://github.com/bigguyowens/loam.git
-cd loam
-npm install
-
-cp .env.local.example .env.local   # then set DATABASE_URL
-npm run setup                      # schema + demo catalog
-npm run dev
+SEED_ADMIN_EMAIL=you@example.com SEED_ADMIN_PASSWORD='a-long-one' npm run setup
 ```
 
-Open http://localhost:3000. Sign in to the admin at `/admin` with the account the
-seed prints — `admin@loam.test` / `loam-admin` unless you overrode it.
+### Hosted Postgres
 
-Override the seeded admin with environment variables:
+Neon, Supabase, and RDS all work. Append `?sslmode=require` to `DATABASE_URL` and SSL
+switches on by itself. Using one of these? Delete the `loam-db` service and the
+`loam-db-data` volume from `docker-compose.yml`.
 
-```bash
-SEED_ADMIN_EMAIL=you@example.com SEED_ADMIN_PASSWORD=something-better npm run setup
-```
+---
 
-### With Docker instead
+## When setup goes wrong
 
-Brings up the app and a Postgres alongside it. Nothing else to install.
+**`syntax error at or near "\"` while creating the schema.**
+Your `schema.sql` has psql meta-commands in it, which the Postgres driver can't run.
+Pull the latest — this was fixed in `ad56d19`, and `setup.js` now strips them.
 
-```bash
-cp .env.local.example .env        # set POSTGRES_PASSWORD and JWT_SECRET
-docker compose up -d
-docker compose exec loam node db/setup.js   # once, to create the schema
-```
+**`MODULE_NOT_FOUND: bcryptjs` running setup in Docker.**
+Your image predates `55514b5`. Run `docker compose pull` and start again.
 
-The app listens on port 3000 inside the container and publishes no host
-port — put a reverse proxy or tunnel in front of it and route to
-`http://loam:3000`. To publish it directly instead, add a `ports:` mapping
-to the `loam` service.
+**`npm run setup` says tables already present.**
+It skips the schema when the database isn't empty, so it never overwrites your data.
+Drop the database and recreate it for a clean slate.
 
-Already have Postgres? Delete the `loam-db` service and the volume from
-`docker-compose.yml` and point `DATABASE_URL` at your own.
+**The site loads but every page is 500.**
+Almost always `DATABASE_URL`. Under Docker the host is `loam-db`; outside Docker it's
+`127.0.0.1`. Check with `docker compose logs loam`.
 
-### Database
-
-Anything that speaks Postgres 14 or later. A local instance:
-
-```
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/loam
-```
-
-Hosted (Neon, Supabase, RDS) — append `?sslmode=require` and the connection
-switches to SSL automatically.
+**Login fails with the password you set.**
+`SEED_ADMIN_PASSWORD` is read at seed time, not at login. Changing it in `.env` after
+seeding does nothing — re-run the seed, or change the password in the admin.
 
 ---
 
 ## What you get
 
-**Storefront** — catalog with faceted filtering, product pages, cart, checkout,
-promo codes, wishlists, order history, returns, quote requests, product reviews
-with auto-moderation.
+**Storefront.** Catalogue with faceted filters, product pages, cart, checkout, promo
+codes, wishlists, order history, returns, quote requests, and product reviews with
+auto-moderation.
 
-**Admin** — products (including bulk Excel import), categories, orders with a
-status timeline, customers, promotions, reviews, returns, error logs.
+**Admin.** Products with bulk Excel import, categories, orders with a status timeline,
+customers, promotions, reviews, returns, and error logs.
 
-**CMS** — homepage sections, header promo bar, about, contact, FAQ, and a blog.
-Edited in the admin, not in source.
+**CMS.** Homepage sections, header promo bar, about, contact, FAQ, and a blog. Edited in
+the admin, not in source.
 
-**Theme** — colours and fonts live in the database. Change them in the admin and
-the whole site follows, including the admin itself.
+**Theme.** Colours and fonts live in the database. Change them in the admin and the
+whole site follows, including the admin itself.
+
+Orders are re-priced against the database on every checkout, stock is reserved inside
+the same transaction, and item prices sent by the browser are treated as untrusted.
 
 ---
 
 ## Making it yours
 
-The demo is a plant shop because the project is called Loam. Nothing about the
-code assumes that.
+The demo sells plants because the project is called Loam. Nothing in the code assumes
+that.
 
-**Catalog.** Replace `db/catalog.js` with your own products and run
-`npm run db:seed`. Or skip the demo entirely and add products through the admin.
+**Catalogue.** Replace `db/catalog.js` with your products and run `npm run db:seed`. Or
+skip the demo data and add products through the admin.
 
-**Images.** `npm run db:images` generates placeholder SVGs into `public/products/`
-from the catalog file. Replace them with real photography whenever you have it —
-the `image` column is just a path.
+**Images.** `npm run db:images` writes placeholder SVGs to `public/products/` from the
+catalogue file. Swap in real photography whenever you have it. The `image` column is
+just a path.
 
-**Navigation.** Driven by the `categories` and `subcategories` tables. Add a
-category in the admin and it appears in the header, the footer, and the homepage.
-Nothing to edit in code.
+**Navigation.** Driven by the `categories` and `subcategories` tables. Add a category in
+the admin and it appears in the header, the footer, and the homepage. No code to edit.
 
-**Branding.** Admin → Theme sets colours and fonts. The logo lives in
-`src/components/header.tsx` and `src/components/footer.tsx`.
+**Store rules.** `src/lib/commerce-config.ts` holds the free-shipping threshold, the flat
+shipping rate, and the price-filter bands — read by the cart, checkout, order placement,
+and the admin. Set the bands to straddle your own prices. Bands above your highest price
+can never match anything.
 
-**Store rules.** `src/lib/commerce-config.ts` holds the free-shipping
-threshold, the flat shipping rate, and the catalogue price-filter bands — in
-one place, read by the cart, checkout, order placement and the admin. Set the
-bands to straddle your own prices; bands above your highest price can never
-match anything.
-
-**The look.** Theme colours are the four values in the admin. The *feel* —
-hairline rules instead of shadows, square corners, the type scale — lives in
-`src/styles/tokens.css`. The demo is letterpress: paper stock, serif at
-editorial scale, no rounded corners anywhere. Change `--radius`, the
-`--step-*` scale and the `--rule-*` colours there and the whole site moves
-with it, admin included. Components reference tokens, not literal colours.
-
-**Skins.** `src/styles/skins.css` carries three worked examples of that —
-Letterpress, Studio and Press — each a different design language rather
-than a different palette. Set `data-skin` on `<html>` to use one as your
-starting point, or delete the file and write your own tokens.
+**The look.** Four colours come from the admin. Everything else — corner radius, rule
+weights, the type scale, spacing — lives in `src/styles/tokens.css`. Components read
+tokens and never literal colours, so changing one token moves the whole site at once.
+For three worked examples, see `src/styles/skins.css`.
 
 ---
 
 ## Demo mode
 
-`DEMO_MODE=true` adds a bar letting visitors preview the bundled skins. It
-exists for the hosted demo and is **off unless explicitly set**.
+`DEMO_MODE=true` adds a bar letting visitors preview the bundled skins. It exists for the
+hosted demo and is **off unless you set it**.
 
-The switch is per visitor: CSS custom properties applied in the browser,
-remembered in that visitor's own `localStorage`, never written to the
-database. The site-wide theme stays whatever the admin set, so one visitor
-cannot restyle the store for everyone. With the flag unset, the bar is not
-rendered at all and the extra webfonts are not requested.
+The switch is per visitor: CSS custom properties applied in the browser, remembered in
+that visitor's own `localStorage`, never written to the database. Your site-wide theme
+stays whatever you set in the admin, so nobody can restyle your store for everyone else.
+Leave the flag unset and the bar isn't rendered at all — the extra webfonts aren't even
+requested.
+
+---
+
+## Self-hosting
+
+The published image is `ghcr.io/bigguyowens/loam:latest`, 341 MB. Running it with
+Postgres costs about 103 MB of RAM at idle — 72 MB for the app, 31 MB for the database.
+
+Every setting is read at request time, so one image serves a public demo and a private
+store. Change `SITE_URL` or `DEMO_MODE` and restart. No rebuild.
+
+Pushing to `main` builds a fresh image and publishes it to GHCR. If you run `:latest`
+behind Watchtower, that redeploys by itself within about five minutes.
 
 ---
 
 ## Stack
 
-Next.js 16 (App Router, Server Actions) · PostgreSQL via `pg`, raw SQL, no ORM ·
-custom session auth (JWT in an httpOnly cookie) · Resend for transactional email,
-optional · inline styles driven by CSS custom properties.
+Next.js 16.5 with the App Router and Server Actions. PostgreSQL through `pg`, raw SQL,
+no ORM. Custom session auth with a JWT in an httpOnly cookie, bcrypt at cost 12. Resend
+for transactional email, optional. Inline styles driven by CSS custom properties.
 
-No ORM is deliberate. Every query is visible, greppable, and yours to change.
+About 22,600 lines across 198 TypeScript files.
 
----
-
-## Scripts
-
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server |
-| `npm run build` | Production build |
-| `npm run setup` | Schema, images, demo content and locations in one go |
-| `npm run db:seed` | Re-seed demo content only |
-| `npm run db:images` | Regenerate product placeholder art |
+Skipping the ORM is deliberate. Every query is visible, greppable, and yours to change.
 
 ---
 
@@ -158,4 +239,4 @@ No ORM is deliberate. Every query is visible, greppable, and yours to change.
 
 MIT. Use it, sell what you build with it, no attribution required.
 
-If it saved you time, you can say thanks — but it's free either way.
+If it saved you time, say thanks. It's free either way.
