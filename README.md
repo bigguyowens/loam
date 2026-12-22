@@ -30,7 +30,7 @@ different sites.
 
 ## Setup
 
-Two paths. Docker is faster if you already run it; Node is better if you want to edit
+Two paths. Docker is faster if you already run it. Node is better if you want to edit
 code. Both end at the same place.
 
 | | Docker | Node |
