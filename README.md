@@ -22,9 +22,19 @@ Most Next.js commerce starters hand you a storefront and tell you to bring your 
 backend. Loam brings the backend. It ships 32 tables, a working admin, and 47 demo
 products so you can see the thing running ten minutes after you clone it.
 
-**Try the admin on the demo:** [demo-loam.treemud.dev](https://demo-loam.treemud.dev) —
-switch the design language from the bar at the top. Same components, same data, three
-different sites.
+## One store, three looks
+
+The same components and the same data, rendered under three design languages. Nothing
+below is a different template. Only tokens change — corner radius, rule weight, type
+scale, spacing.
+
+| [Letterpress](https://demo-loam.treemud.dev/?skin=letterpress) | [Studio](https://demo-loam.treemud.dev/?skin=studio) | [Press](https://demo-loam.treemud.dev/?skin=press) |
+| :---: | :---: | :---: |
+| ![Letterpress skin](docs/img/skin-letterpress.png) | ![Studio skin](docs/img/skin-studio.png) | ![Press skin](docs/img/skin-press.png) |
+| Paper, hairline rules, square corners, serif at editorial scale | White cards, soft shadows, 12px radius, geometric sans | Flat, 2px rules, oversized uppercase, offset hovers |
+
+Click any of the three to load it on the demo. Switch skins and palettes from the bar at
+the top, or link straight to one with `?skin=press&palette=acid`.
 
 ---
 
@@ -174,6 +184,11 @@ the same transaction, and item prices sent by the browser are treated as untrust
 
 The demo sells plants because the project is called Loam. Nothing in the code assumes
 that.
+
+**Want an AI agent to do it?** [docs/BUILD-WITH-AI.md](docs/BUILD-WITH-AI.md) has a
+fill-in-the-blanks brief to paste into Claude Code, Cursor, or Codex. It covers the
+catalogue, copy, colours, and shipping rules in one pass, and names the two things to
+keep for yourself. `AGENTS.md` gives the agent the rules this codebase holds to.
 
 **Catalogue.** Replace `db/catalog.js` with your products and run `npm run db:seed`. Or
 skip the demo data and add products through the admin.

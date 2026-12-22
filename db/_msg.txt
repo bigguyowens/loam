@@ -1,0 +1,25 @@
+Add skin screenshots and an AI setup brief
+
+Screenshots
+- three captures of the same store under each skin, shot against the live
+  demo with Playwright at 1440x1000 at 2x, demo bar and consent banner
+  hidden
+- README leads with them in a comparison table, each linking to that skin
+  on the demo
+
+AGENTS.md
+- real guidance above the Next-generated blocks, which stay untouched
+  because next dev rewrites them
+- the rules exist because breaking them caused bugs here: literal colours,
+  literal borderRadius, light text on light grounds, shipping values
+  copied across files, trusting client prices
+- notes that setup.js skips the schema when tables exist, so a fresh
+  database is the only honest test after touching db/
+
+docs/BUILD-WITH-AI.md
+- fill-in-the-blanks brief to paste into a coding agent, covering
+  catalogue, copy, colours and shipping in one pass
+- says to keep prices and the admin password out of the prompt
+- troubleshooting, including a grep for stray hex and the six files that
+  legitimately hold literals. Verified against the repo: the list was four
+  and is actually six
