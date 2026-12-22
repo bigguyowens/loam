@@ -1,6 +1,6 @@
 "use server";
 
-import { query } from "@/lib/db";
+import { query, transaction } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { recordPromoUse } from "@/app/actions/promotions";
 import type { ValidatedPromo } from "@/app/actions/promotions";
@@ -17,6 +17,14 @@ export type ShippingInfo = {
   company: string; address: string; city: string; state: string;
   zip: string; country: string;
 };
+
+/** Thrown inside the order transaction so the whole order rolls back. */
+class OutOfStock extends Error {
+  constructor(public productName: string) {
+    super(`Out of stock: ${productName}`);
+    this.name = "OutOfStock";
+  }
+}
 
 export type PlaceOrderResult =
   | { success: true; orderId: number }
@@ -75,23 +83,37 @@ export async function placeOrderAction(
 
     items = verifiedItems;
 
-    const rows = await query<{ id: number }>(
-      `INSERT INTO orders (user_id, status, total, items, shipping, promo_id, promo_code, discount_amount, status_history, updated_at)
-       VALUES ($1, 'pending', $2, $3, $4, $5, $6, $7, $8, NOW())
-       RETURNING id`,
-      [
-        userId,
-        verifiedTotal,
-        JSON.stringify(items),
-        JSON.stringify(shipping),
-        promo?.id ?? null,
-        promo?.code ?? null,
-        discountAmount,
-        JSON.stringify([{ status: "pending", timestamp: new Date().toISOString() }]),
-      ]
-    );
+    // Reserve stock and write the order together. The checks above read
+    // inventory a moment ago; the decrement below is what actually enforces
+    // it, so two shoppers racing for the last unit cannot both succeed.
+    const orderId = await transaction(async (q) => {
+      for (const item of items) {
+        const taken = await q<{ id: number }>(
+          `UPDATE products SET inventory = inventory - $1
+           WHERE id = $2 AND inventory >= $1
+           RETURNING id`,
+          [item.quantity, Number(item.id)]
+        );
+        if (!taken.length) throw new OutOfStock(item.name);
+      }
 
-    const orderId = rows[0].id;
+      const rows = await q<{ id: number }>(
+        `INSERT INTO orders (user_id, status, total, items, shipping, promo_id, promo_code, discount_amount, status_history, updated_at)
+         VALUES ($1, 'pending', $2, $3, $4, $5, $6, $7, $8, NOW())
+         RETURNING id`,
+        [
+          userId,
+          verifiedTotal,
+          JSON.stringify(items),
+          JSON.stringify(shipping),
+          promo?.id ?? null,
+          promo?.code ?? null,
+          discountAmount,
+          JSON.stringify([{ status: "pending", timestamp: new Date().toISOString() }]),
+        ]
+      );
+      return rows[0].id;
+    });
 
     // Record promo use and increment used_count
     if (promo) {
@@ -118,6 +140,10 @@ export async function placeOrderAction(
 
     return { success: true, orderId };
   } catch (err) {
+    if (err instanceof OutOfStock) {
+      // Someone took the last one between our check and our reservation.
+      return { success: false, error: `"${err.productName}" just sold out. Please adjust your cart.` };
+    }
     console.error("placeOrder error:", err);
     return { success: false, error: "Failed to place order. Please try again." };
   }

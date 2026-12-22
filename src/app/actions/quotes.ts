@@ -1,6 +1,6 @@
 'use server';
 
-import { query } from "@/lib/db";
+import { query, transaction } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { sendQuoteReady } from "@/lib/email";
@@ -163,6 +163,11 @@ export async function declineQuoteAction(quoteId: number): Promise<{ success: bo
   }
 }
 
+/** Thrown when a quote was converted by a concurrent request. */
+class AlreadyOrdered extends Error {
+  constructor() { super("Quote already ordered"); this.name = "AlreadyOrdered"; }
+}
+
 // ── Customer: place order from an accepted quote ───────────────────────────
 export async function placeQuoteOrderAction(
   quoteId: number,
@@ -175,13 +180,15 @@ export async function placeQuoteOrderAction(
   if (!session) return { success: false, error: "Not logged in." };
 
   try {
-    const [quote] = await query<{ id: number; customer_id: number; status: string }>(
-      `SELECT id, customer_id, status FROM quotes WHERE id=$1`, [quoteId]
+    const [quote] = await query<{ id: number; customer_id: number; status: string; order_id: number | null }>(
+      `SELECT id, customer_id, status, order_id FROM quotes WHERE id=$1`, [quoteId]
     );
     if (!quote || quote.customer_id !== session.id)
       return { success: false, error: "Quote not found." };
     if (quote.status !== "accepted")
       return { success: false, error: "Quote must be accepted before checkout." };
+    if (quote.order_id)
+      return { success: false, error: "This quote has already been ordered." };
 
     const items = await query<{
       product_id: string; product_name: string; product_sku: string;
@@ -199,18 +206,32 @@ export async function placeQuoteOrderAction(
     const SHIP_FEE = shippingFor(subtotal);
     const total    = subtotal + SHIP_FEE + subtotal * TAX_RATE;
 
-    const [orderRow] = await query<{ id: number }>(`
-      INSERT INTO orders (user_id, status, total, items, shipping)
-      VALUES ($1, 'pending', $2, $3, $4)
-      RETURNING id
-    `, [session.id, total, JSON.stringify(orderItems), JSON.stringify(shipping)]);
+    // Create the order and claim the quote together. The claim only succeeds
+    // while order_id IS NULL, so a double submit produces one order, not two.
+    const orderId = await transaction(async (q) => {
+      const [orderRow] = await q<{ id: number }>(`
+        INSERT INTO orders (user_id, status, total, items, shipping)
+        VALUES ($1, 'pending', $2, $3, $4)
+        RETURNING id
+      `, [session.id, total, JSON.stringify(orderItems), JSON.stringify(shipping)]);
 
-    // Link order to quote, mark converted
-    await query(`UPDATE quotes SET status='accepted', order_id=$1, updated_at=NOW() WHERE id=$2`, [orderRow.id, quoteId]);
+      const claimed = await q<{ id: number }>(
+        `UPDATE quotes SET order_id=$1, updated_at=NOW()
+         WHERE id=$2 AND order_id IS NULL
+         RETURNING id`,
+        [orderRow.id, quoteId]
+      );
+      if (!claimed.length) throw new AlreadyOrdered();
+
+      return orderRow.id;
+    });
 
     revalidatePath("/account/quotes");
-    return { success: true, orderId: orderRow.id };
+    revalidatePath(`/account/quotes/${quoteId}`);
+    return { success: true, orderId };
   } catch (err) {
+    if (err instanceof AlreadyOrdered)
+      return { success: false, error: "This quote has already been ordered." };
     console.error(err);
     return { success: false, error: "Failed to place order." };
   }
