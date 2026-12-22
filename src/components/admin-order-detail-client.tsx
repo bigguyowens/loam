@@ -53,17 +53,17 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
         {/* Status control */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: 20, display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: 20, display: "flex", alignItems: "center", gap: 16 }}>
           <div style={{ flex: 1 }}>
             <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", margin: "0 0 4px" }}>Order Status</p>
-            <span style={{ padding: "4px 14px", borderRadius: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: style.bg, color: style.color }}>
+            <span style={{ padding: "4px 14px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: style.bg, color: style.color }}>
               {status}
             </span>
           </div>
           <div>
             <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", margin: "0 0 4px" }}>Change Status</p>
             <select value={status} onChange={handleStatus} disabled={pending} style={{
-              padding: "7px 12px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, background: "var(--paper)", cursor: "pointer", outline: "none"
+              padding: "7px 12px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, background: "var(--paper)", cursor: "pointer", outline: "none"
             }}>
               {STATUSES.map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
             </select>
@@ -77,19 +77,19 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
         </div>
 
         {/* Timeline */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: "20px 24px", boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "20px 24px", boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-faint)", margin: "0 0 20px" }}>Order Timeline</p>
           <OrderStatusTimeline status={status} statusHistory={statusHistory} compact />
         </div>
 
         {/* Line items */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, overflow: "hidden" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", overflow: "hidden" }}>
           <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0 }}>Items ({items.length})</h2>
           </div>
           {items.map((item, i) => (
             <div key={i} style={{ display: "flex", gap: 14, padding: "14px 20px", borderBottom: "1px solid var(--paper-raised)" }}>
-              <div style={{ position: "relative", width: 56, height: 56, borderRadius: 0, overflow: "hidden", border: "1px solid var(--rule)", flexShrink: 0 }}>
+              <div style={{ position: "relative", width: 56, height: 56, borderRadius: "var(--radius)", overflow: "hidden", border: "1px solid var(--rule)", flexShrink: 0 }}>
                 <Image src={item.image} alt={item.name} fill style={{ objectFit: "cover" }} sizes="56px" />
               </div>
               <div style={{ flex: 1 }}>
@@ -120,7 +120,7 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
         {/* Customer */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 12px" }}>Customer</h2>
           {order.first_name ? (
             <>
@@ -133,7 +133,7 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
         </div>
 
         {/* Shipping */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 12px" }}>Shipping Address</h2>
           {field("Contact", `${shipping.firstName} ${shipping.lastName}`)}
           {field("Email", shipping.email)}

@@ -61,7 +61,7 @@ export default function CartPage() {
                       <button
                         onClick={() => removeItem(item.id)}
                         title="Remove item"
-                        style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", cursor: "pointer", color: "var(--ink-faint)", fontSize: 12, fontWeight: 600, padding: "4px 6px", borderRadius: 0, transition: "color 0.15s" }}
+                        style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", cursor: "pointer", color: "var(--ink-faint)", fontSize: 12, fontWeight: 600, padding: "4px 6px", borderRadius: "var(--radius)", transition: "color 0.15s" }}
                         onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--bad)"}
                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--ink-faint)"}
                       >

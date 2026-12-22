@@ -6,7 +6,7 @@ import { saveAboutSectionAction } from "@/app/actions/about";
 
 // ── Shared helpers ───────────────────────────────────────
 const inp: React.CSSProperties = {
-  width: "100%", padding: "8px 12px", borderRadius: 0,
+  width: "100%", padding: "8px 12px", borderRadius: "var(--radius)",
   border: "1px solid var(--rule)", fontSize: 13, outline: "none",
   boxSizing: "border-box", background: "var(--paper)", fontFamily: "inherit",
 };
@@ -30,12 +30,12 @@ function SectionCard({ title, emoji, enabled: initEnabled, children, onSave, sav
   const [enabled, setEnabled] = useState(initEnabled);
 
   return (
-    <div style={{ background: "var(--paper)", borderRadius: 0, overflow: "hidden", marginBottom: 16 }}>
+    <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", overflow: "hidden", marginBottom: 16 }}>
       <div style={{ padding: "16px 20px", display: "flex", alignItems: "center", gap: 12, borderBottom: open ? "1px solid var(--paper-sunk)" : "none", cursor: "pointer" }} onClick={() => setOpen(o => !o)}>
         <span style={{ fontSize: 20 }}>{emoji}</span>
         <span style={{ fontWeight: 700, fontSize: 15, flex: 1 }}>{title}</span>
-        <div onClick={e => { e.stopPropagation(); setEnabled(v => !v); }} style={{ width: 40, height: 22, borderRadius: 0, position: "relative", cursor: "pointer", background: enabled ? "var(--color-accent)" : "var(--rule)", transition: "background 0.2s", flexShrink: 0 }}>
-          <div style={{ position: "absolute", top: 3, left: enabled ? 21 : 3, width: 16, height: 16, borderRadius: 0, background: "var(--paper)", transition: "left 0.2s", boxShadow: "0 1px 3px var(--rule-firm)" }} />
+        <div onClick={e => { e.stopPropagation(); setEnabled(v => !v); }} style={{ width: 40, height: 22, borderRadius: "var(--radius)", position: "relative", cursor: "pointer", background: enabled ? "var(--color-accent)" : "var(--rule)", transition: "background 0.2s", flexShrink: 0 }}>
+          <div style={{ position: "absolute", top: 3, left: enabled ? 21 : 3, width: 16, height: 16, borderRadius: "var(--radius)", background: "var(--paper)", transition: "left 0.2s", boxShadow: "0 1px 3px var(--rule-firm)" }} />
         </div>
         <span style={{ fontSize: 12, color: enabled ? "var(--color-accent)" : "var(--ink-faint)", fontWeight: 600, minWidth: 32 }}>{enabled ? "On" : "Off"}</span>
         <svg width="14" height="14" fill="none" viewBox="0 0 10 6" stroke="var(--ink-faint)" strokeWidth={2} style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>
@@ -47,10 +47,10 @@ function SectionCard({ title, emoji, enabled: initEnabled, children, onSave, sav
           {children(enabled, setEnabled)}
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--paper-sunk)", alignItems: "center" }}>
             {saved && <span style={{ fontSize: 12, color: "var(--ok)", fontWeight: 700 }}>✓ Saved & live</span>}
-            <Link href="/about" target="_blank" style={{ padding: "8px 16px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", textDecoration: "none" }}>
+            <Link href="/about" target="_blank" style={{ padding: "8px 16px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", textDecoration: "none" }}>
               Preview ↗
             </Link>
-            <button onClick={onSave} disabled={saving} style={{ padding: "8px 20px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
+            <button onClick={onSave} disabled={saving} style={{ padding: "8px 20px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
               {saving ? "Saving…" : "Save Changes"}
             </button>
           </div>
@@ -85,13 +85,13 @@ function HeroEditor({ data, onChange }: { data: Record<string, string>; onChange
         <input style={inp} value={data.bg_image ?? ""} onChange={e => set("bg_image", e.target.value)} />
       </Field>
       {/* Preview */}
-      <div className="on-dark" style={{ borderRadius: 0, overflow: "hidden", background: "var(--ink)", padding: "24px", marginTop: 4, position: "relative" }}>
+      <div className="on-dark" style={{ borderRadius: "var(--radius)", overflow: "hidden", background: "var(--ink)", padding: "24px", marginTop: 4, position: "relative" }}>
         <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-accent)", margin: "0 0 8px" }}>{data.tag || "Tag"}</p>
         <p style={{ color: "var(--paper)", fontWeight: 800, fontSize: 18, margin: "0 0 8px", lineHeight: 1.2 }}>{data.headline || "Headline…"}</p>
         <p style={{ color: "var(--ink-muted)", fontSize: 13, margin: "0 0 14px" }}>{data.subtext || "Subtext…"}</p>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <span style={{ background: "var(--color-accent)", color: "var(--paper)", padding: "6px 16px", borderRadius: 0, fontSize: 12, fontWeight: 700 }}>{data.cta_primary_text || "Primary CTA"}</span>
-          <span style={{ border: "1px solid var(--rule-firm)", color: "var(--paper)", padding: "6px 16px", borderRadius: 0, fontSize: 12, fontWeight: 700 }}>{data.cta_secondary_text || "Secondary CTA"}</span>
+          <span style={{ background: "var(--color-accent)", color: "var(--paper)", padding: "6px 16px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700 }}>{data.cta_primary_text || "Primary CTA"}</span>
+          <span style={{ border: "1px solid var(--rule-firm)", color: "var(--paper)", padding: "6px 16px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700 }}>{data.cta_secondary_text || "Secondary CTA"}</span>
         </div>
       </div>
     </>
@@ -107,11 +107,11 @@ function StatsEditor({ data, onChange }: { data: { stats?: { value: string; labe
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
       {stats.map((s, i) => (
-        <div key={i} style={{ background: "var(--paper-raised)", borderRadius: 0, padding: 14, border: "1px solid var(--rule)" }}>
+        <div key={i} style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: 14, border: "1px solid var(--rule)" }}>
           <Field label={`Stat ${i + 1} Value`}><input style={inp} value={s.value} onChange={e => update(i, "value", e.target.value)} placeholder="e.g. 40,000+" /></Field>
           <Field label="Label"><input style={inp} value={s.label} onChange={e => update(i, "label", e.target.value)} placeholder="e.g. Products Available" /></Field>
           {/* Mini preview */}
-          <div style={{ background: "var(--color-accent)", borderRadius: 0, padding: "10px", textAlign: "center" }}>
+          <div style={{ background: "var(--color-accent)", borderRadius: "var(--radius)", padding: "10px", textAlign: "center" }}>
             <p style={{ color: "var(--paper)", fontWeight: 900, fontSize: 22, margin: 0 }}>{s.value || "—"}</p>
             <p style={{ color: "var(--ink-body)", fontSize: 10, fontWeight: 600, margin: "3px 0 0", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label || "Label"}</p>
           </div>
@@ -162,7 +162,7 @@ function ValuesEditor({ data, onChange }: { data: { tag?: string; headline?: str
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
         {values.map((v, i) => (
-          <div key={i} style={{ background: "var(--paper-raised)", borderRadius: 0, padding: 14, border: "1px solid var(--rule)" }}>
+          <div key={i} style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: 14, border: "1px solid var(--rule)" }}>
             <Field label="Icon (emoji)"><input style={inp} value={v.icon} onChange={e => update(i, "icon", e.target.value)} /></Field>
             <Field label="Title"><input style={inp} value={v.title} onChange={e => update(i, "title", e.target.value)} /></Field>
             <Field label="Body Text"><textarea style={{ ...inp, minHeight: 72, resize: "vertical" }} value={v.body} onChange={e => update(i, "body", e.target.value)} /></Field>
@@ -191,7 +191,7 @@ function LeadershipEditor({ data, onChange }: { data: { tag?: string; headline?:
         <Field label="Section Headline"><input style={inp} value={data.headline ?? ""} onChange={e => set("headline", e.target.value)} /></Field>
       </div>
       {people.map((p, i) => (
-        <div key={i} style={{ background: "var(--paper-raised)", borderRadius: 0, padding: 16, marginBottom: 14, border: "1px solid var(--rule)" }}>
+        <div key={i} style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: 16, marginBottom: 14, border: "1px solid var(--rule)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
             <span style={{ fontWeight: 700, fontSize: 13 }}>Person {i + 1}{p.name ? ` — ${p.name}` : ""}</span>
             <button onClick={() => removePerson(i)} style={{ background: "none", border: "none", color: "var(--ink-faint)", cursor: "pointer", fontSize: 13 }}>✕ Remove</button>
@@ -204,7 +204,7 @@ function LeadershipEditor({ data, onChange }: { data: { tag?: string; headline?:
           </div>
         </div>
       ))}
-      <button onClick={addPerson} style={{ padding: "8px 16px", borderRadius: 0, border: "1px dashed var(--rule)", background: "var(--paper)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", cursor: "pointer", width: "100%" }}>
+      <button onClick={addPerson} style={{ padding: "8px 16px", borderRadius: "var(--radius)", border: "1px dashed var(--rule)", background: "var(--paper)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", cursor: "pointer", width: "100%" }}>
         + Add Person
       </button>
     </>
@@ -224,12 +224,12 @@ function CtaEditor({ data, onChange }: { data: Record<string, string>; onChange:
         <Field label="Secondary Button Link"><input style={inp} value={data.cta_secondary_link ?? ""} onChange={e => set("cta_secondary_link", e.target.value)} /></Field>
       </div>
       {/* Preview */}
-      <div className="on-dark" style={{ background: "var(--ink)", borderRadius: 0, padding: "24px", textAlign: "center", marginTop: 4 }}>
+      <div className="on-dark" style={{ background: "var(--ink)", borderRadius: "var(--radius)", padding: "24px", textAlign: "center", marginTop: 4 }}>
         <p style={{ color: "var(--paper)", fontWeight: 800, fontSize: 16, margin: "0 0 8px" }}>{data.headline || "Headline…"}</p>
         <p style={{ color: "var(--ink-muted)", fontSize: 13, margin: "0 0 16px" }}>{data.subtext || "Subtext…"}</p>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
-          <span style={{ background: "var(--color-accent)", color: "var(--paper)", padding: "8px 20px", borderRadius: 0, fontSize: 12, fontWeight: 700 }}>{data.cta_primary_text || "Primary"}</span>
-          <span style={{ border: "1px solid var(--rule-firm)", color: "var(--paper)", padding: "8px 20px", borderRadius: 0, fontSize: 12, fontWeight: 700 }}>{data.cta_secondary_text || "Secondary"}</span>
+          <span style={{ background: "var(--color-accent)", color: "var(--paper)", padding: "8px 20px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700 }}>{data.cta_primary_text || "Primary"}</span>
+          <span style={{ border: "1px solid var(--rule-firm)", color: "var(--paper)", padding: "8px 20px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700 }}>{data.cta_secondary_text || "Secondary"}</span>
         </div>
       </div>
     </>

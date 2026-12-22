@@ -42,7 +42,7 @@ export function AdminThemeWrapper({ children }: { children: React.ReactNode }) {
           aria-label="Toggle menu"
           style={{
             position: "fixed", top: 14, left: 14, zIndex: 1100,
-            background: "var(--ink)", border: "none", borderRadius: 0,
+            background: "var(--ink)", border: "none", borderRadius: "var(--radius)",
             padding: "8px 10px", cursor: "pointer",
             flexDirection: "column", gap: 4, alignItems: "center",
           }}

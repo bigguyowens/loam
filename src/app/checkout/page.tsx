@@ -28,7 +28,7 @@ function Field({ label, name, placeholder, type = "text", required = true, colSp
         value={value}
         onChange={onChange ? e => onChange(e.target.value) : undefined}
         style={{
-          width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14,
+          width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14,
           border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box",
         }}
       />
@@ -117,13 +117,13 @@ export default function CheckoutPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
             {error && (
-              <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "12px 16px", color: "var(--bad)", fontSize: 14 }}>
+              <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "12px 16px", color: "var(--bad)", fontSize: 14 }}>
                 {error}
               </div>
             )}
 
             {/* Contact */}
-            <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 24 }}>
+            <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 24 }}>
               <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 16 }}>Contact Information</h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }} className="checkout-form-grid">
                 <Field label="First Name" name="firstName" placeholder="Jane" />
@@ -135,7 +135,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Shipping */}
-            <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 24 }}>
+            <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 24 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
                 <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>Shipping Address</h2>
                 {geoDetected && (
@@ -154,16 +154,16 @@ export default function CheckoutPage() {
             </div>
 
             {/* Payment placeholder */}
-            <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 24 }}>
+            <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 24 }}>
               <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 12 }}>Payment</h2>
-              <div style={{ background: "var(--paper-raised)", border: "1px solid var(--color-border)", borderRadius: 0, padding: "14px 16px", color: "var(--color-muted)", fontSize: 13 }}>
+              <div style={{ background: "var(--paper-raised)", border: "1px solid var(--color-border)", borderRadius: "var(--radius)", padding: "14px 16px", color: "var(--color-muted)", fontSize: 13 }}>
                 💳 Payment integration ready — wire in Stripe or your preferred PSP
               </div>
             </div>
           </div>
 
           {/* Right — order summary */}
-          <aside style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", position: "sticky", top: 24 }} className="checkout-aside">
+          <aside style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", position: "sticky", top: 24 }} className="checkout-aside">
             <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--color-border)" }}>
               <h3 style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-muted)", margin: 0 }}>
                 Order Summary ({items.length} item{items.length !== 1 ? "s" : ""})
@@ -178,7 +178,7 @@ export default function CheckoutPage() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   {items.map(item => (
                     <div key={item.id} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <div style={{ position: "relative", width: 44, height: 44, borderRadius: 0, overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
+                      <div style={{ position: "relative", width: 44, height: 44, borderRadius: "var(--radius)", overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
                         <ProductImage src={item.image} alt={item.name} fill sizes="44px" style={{ objectFit: "cover" }} />
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
@@ -224,7 +224,7 @@ export default function CheckoutPage() {
                 type="submit"
                 disabled={items.length === 0 || submitting}
                 style={{
-                  width: "100%", padding: "12px 0", borderRadius: 0, border: "none",
+                  width: "100%", padding: "12px 0", borderRadius: "var(--radius)", border: "none",
                   background: items.length === 0 || submitting ? "var(--ink-faint)" : "var(--color-accent)",
                   color: "var(--paper)", fontWeight: 700, fontSize: 15,
                   cursor: items.length === 0 || submitting ? "not-allowed" : "pointer",

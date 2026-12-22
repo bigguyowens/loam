@@ -14,10 +14,7 @@ services:
     image: ghcr.io/bigguyowens/loam:latest
     # Building locally instead of pulling:
     #   docker compose build
-    build:
-      context: .
-      args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    build: .
     restart: unless-stopped
     env_file: .env
     depends_on:

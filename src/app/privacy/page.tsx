@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
       <div style={{ maxWidth: 820, margin: "0 auto", padding: "48px 24px 80px" }}>
 
         {/* Intro callout */}
-        <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: "24px 28px", marginBottom: 40, borderLeft: "4px solid var(--color-accent)" }}>
+        <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: "24px 28px", marginBottom: 40, borderLeft: "4px solid var(--color-accent)" }}>
           <p style={{ margin: 0, fontSize: 15, color: "var(--ink-body)", lineHeight: 1.8 }}>
             {COMPANY} (&ldquo;Loam,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting the privacy
             and security of your personal and business information. This policy describes how we collect, use, store, and
@@ -163,10 +163,10 @@ export default function PrivacyPolicyPage() {
 
         <Section title="5. Cookies &amp; Tracking">
           <SubSection title="Essential Cookies">
-            <p>We use a session cookie (<code style={{ background: "var(--paper-sunk)", padding: "1px 5px", borderRadius: 0, fontSize: 13 }}>bs_token</code>) to maintain your logged-in state. This cookie is <strong>strictly necessary</strong> for the platform to function and cannot be disabled while you are signed in.</p>
+            <p>We use a session cookie (<code style={{ background: "var(--paper-sunk)", padding: "1px 5px", borderRadius: "var(--radius)", fontSize: 13 }}>bs_token</code>) to maintain your logged-in state. This cookie is <strong>strictly necessary</strong> for the platform to function and cannot be disabled while you are signed in.</p>
           </SubSection>
           <SubSection title="Preference Storage">
-            <p>We store your admin theme preference (<code style={{ background: "var(--paper-sunk)", padding: "1px 5px", borderRadius: 0, fontSize: 13 }}>admin-theme</code>) in localStorage to preserve your light/dark mode choice across sessions.</p>
+            <p>We store your admin theme preference (<code style={{ background: "var(--paper-sunk)", padding: "1px 5px", borderRadius: "var(--radius)", fontSize: 13 }}>admin-theme</code>) in localStorage to preserve your light/dark mode choice across sessions.</p>
           </SubSection>
           <SubSection title="Analytics">
             <p>We do not use third-party analytics platforms (e.g., Google Analytics). All usage data is stored in our own database and not shared with advertising networks.</p>
@@ -224,7 +224,7 @@ export default function PrivacyPolicyPage() {
         </Section>
 
         {/* Contact box */}
-        <div className="on-dark" style={{ background: "var(--ink)", borderRadius: 0, padding: "28px 32px", color: "var(--rule)" }}>
+        <div className="on-dark" style={{ background: "var(--ink)", borderRadius: "var(--radius)", padding: "28px 32px", color: "var(--rule)" }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--paper)", margin: "0 0 8px" }}>Contact Our Privacy Team</h2>
           <p style={{ margin: "0 0 20px", color: "var(--ink-faint)", fontSize: 14, lineHeight: 1.7 }}>
             For privacy requests, data inquiries, or security concerns:

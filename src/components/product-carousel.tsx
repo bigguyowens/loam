@@ -17,7 +17,7 @@ function ProductCard({ product }: { product: Product }) {
       style={{
         flex: `0 0 ${CARD_W}px`,
         width: CARD_W,
-        borderRadius: 0,
+        borderRadius: "var(--radius)",
         border: "1px solid var(--rule)",
         background: "var(--paper)",
         textDecoration: "none",
@@ -64,7 +64,7 @@ function ProductCard({ product }: { product: Product }) {
 
         <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span style={{ fontSize: 15, fontWeight: 800, color: "var(--color-foreground)" }}>{price}</span>
-          <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 0,
+          <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: "var(--radius)",
             background: product.inventory > 0 ? "var(--ok-bg)" : "var(--bad-bg)",
             color: product.inventory > 0 ? "var(--ok)" : "var(--bad)" }}>
             {product.inventory > 0 ? "In Stock" : "Out"}
@@ -81,7 +81,7 @@ function ArrowBtn({ dir, onClick, disabled }: { dir: "left"|"right"; onClick: ()
       onClick={onClick}
       disabled={disabled}
       style={{
-        width: 36, height: 36, borderRadius: 0,
+        width: 36, height: 36, borderRadius: "var(--radius)",
         border: "1px solid var(--rule)",
         background: disabled ? "var(--paper-raised)" : "white",
         cursor: disabled ? "default" : "pointer",
@@ -138,7 +138,7 @@ export function ProductCarousel({
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           {accentBar && (
-            <div style={{ width: 4, height: 24, borderRadius: 0, background: "var(--color-accent)", flexShrink: 0 }} />
+            <div style={{ width: 4, height: 24, borderRadius: "var(--radius)", background: "var(--color-accent)", flexShrink: 0 }} />
           )}
           <h2 style={{ fontSize: 18, fontWeight: 800, margin: 0, color: "var(--color-foreground)" }}>
             {title}
@@ -180,7 +180,7 @@ export function ProductCarousel({
                 if (trackRef.current) trackRef.current.style.transform = `translateX(-${i * (CARD_W + GAP)}px)`;
               }}
               style={{
-                width: i === index ? 20 : 8, height: 8, borderRadius: 0,
+                width: i === index ? 20 : 8, height: 8, borderRadius: "var(--radius)",
                 border: "none", cursor: "pointer", padding: 0,
                 background: i === index ? "var(--color-accent)" : "var(--rule)",
                 transition: "all 0.25s",

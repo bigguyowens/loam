@@ -52,7 +52,7 @@ function SpecsTable({ specs }: { specs: Record<string, string> }) {
   const col2 = entries.slice(half);
 
   return (
-    <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden", marginTop: 24 }}>
+    <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", overflow: "hidden", marginTop: 24 }}>
       <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--color-border)", background: "var(--paper-raised)" }}>
         <h2 style={{ fontSize: 15, fontWeight: 800, margin: 0, color: "var(--color-foreground)", letterSpacing: "-0.01em" }}>
           Product Specifications
@@ -125,13 +125,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           {/* LEFT: image stack */}
           <div>
-            <div style={{ position: "relative", aspectRatio: "4/3", overflow: "hidden", borderRadius: 0, background: "var(--paper)", border: "1px solid var(--color-border)" }}>
+            <div style={{ position: "relative", aspectRatio: "4/3", overflow: "hidden", borderRadius: "var(--radius)", background: "var(--paper)", border: "1px solid var(--color-border)" }}>
               <ProductImage src={product.image} alt={product.name} fill sizes="(min-width:1024px) 55vw, 100vw" priority />
             </div>
             {gallery.length > 0 && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, marginTop: 10 }}>
                 {gallery.map((src, i) => (
-                  <div key={i} style={{ position: "relative", aspectRatio: "1", overflow: "hidden", borderRadius: 0, background: "var(--paper)", border: "1px solid var(--color-border)" }}>
+                  <div key={i} style={{ position: "relative", aspectRatio: "1", overflow: "hidden", borderRadius: "var(--radius)", background: "var(--paper)", border: "1px solid var(--color-border)" }}>
                     <Image src={src} alt={`${product.name} ${i + 1}`} fill style={{ objectFit: "cover" }} />
                   </div>
                 ))}
@@ -185,7 +185,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 0", borderTop: "1px solid var(--color-border)", borderBottom: "1px solid var(--color-border)" }}>
                 <span style={{
                   display: "inline-flex", alignItems: "center", gap: 6,
-                  fontSize: 13, fontWeight: 700, padding: "4px 12px", borderRadius: 0,
+                  fontSize: 13, fontWeight: 700, padding: "4px 12px", borderRadius: "var(--radius)",
                   background: product.inventory > 0 ? "var(--ok-bg)" : "var(--bad-bg)",
                   color:      product.inventory > 0 ? "var(--ok)" : "var(--bad)",
                 }}>
@@ -227,7 +227,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {tags.map(tag => (
                   <span key={tag} style={{
-                    borderRadius: 0, padding: "5px 14px", fontSize: 12, fontWeight: 700,
+                    borderRadius: "var(--radius)", padding: "5px 14px", fontSize: 12, fontWeight: 700,
                     textTransform: "uppercase", letterSpacing: "0.05em",
                     color: "var(--color-accent)",
                     background: "rgba(var(--color-accent-rgb, 249 115 22) / 0.08)",

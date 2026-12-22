@@ -51,7 +51,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center",
         justifyContent: "center", background: "var(--paper-sunk)", padding: 20 }}>
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: "40px 36px",
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "40px 36px",
           maxWidth: 420, width: "100%", textAlign: "center",
           boxShadow: "0 4px 24px var(--paper-sunk)" }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>⏰</div>
@@ -73,7 +73,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center",
         justifyContent: "center", background: "var(--paper-sunk)", padding: 20 }}>
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: "40px 36px",
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "40px 36px",
           maxWidth: 420, width: "100%", textAlign: "center",
           boxShadow: "0 4px 24px var(--paper-sunk)" }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
@@ -91,13 +91,13 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
   return (
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center",
       justifyContent: "center", background: "var(--paper-sunk)", padding: 20 }}>
-      <div style={{ background: "var(--paper)", borderRadius: 0, padding: "40px 36px",
+      <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "40px 36px",
         maxWidth: 440, width: "100%",
         boxShadow: "0 4px 24px var(--paper-sunk)" }}>
 
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 0,
+          <div style={{ width: 56, height: 56, borderRadius: "var(--radius)",
             background: forced ? "var(--warn-bg)" : "var(--ok-bg)",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 26, margin: "0 auto 14px" }}>
@@ -128,7 +128,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
         {/* Error */}
         {error && (
           <div style={{ background: "var(--bad-bg)", color: "var(--bad)", padding: "10px 14px",
-            borderRadius: 0, fontSize: 13, fontWeight: 600, marginBottom: 18 }}>
+            borderRadius: "var(--radius)", fontSize: 13, fontWeight: 600, marginBottom: 18 }}>
             ⚠ {error}
           </div>
         )}
@@ -143,7 +143,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
             <input type="password" value={currentPw}
               onChange={e => setCurrentPw(e.target.value)}
               placeholder="Enter current password"
-              style={{ width: "100%", padding: "10px 14px", borderRadius: 0, fontSize: 14,
+              style={{ width: "100%", padding: "10px 14px", borderRadius: "var(--radius)", fontSize: 14,
                 border: "1.5px solid var(--rule)", outline: "none",
                 boxSizing: "border-box" as const }} />
           </div>
@@ -153,7 +153,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
             <input type="password" value={newPw}
               onChange={e => setNewPw(e.target.value)}
               placeholder="At least 8 characters"
-              style={{ width: "100%", padding: "10px 14px", borderRadius: 0, fontSize: 14,
+              style={{ width: "100%", padding: "10px 14px", borderRadius: "var(--radius)", fontSize: 14,
                 border: "1.5px solid var(--rule)", outline: "none",
                 boxSizing: "border-box" as const }} />
             {/* Strength indicator */}
@@ -166,7 +166,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
                     newPw.length >= 8 ? 2 : 1;
                   const colors = ["var(--bad)","var(--warn)","var(--info)","var(--ok)"];
                   return (
-                    <div key={i} style={{ flex: 1, height: 4, borderRadius: 0,
+                    <div key={i} style={{ flex: 1, height: 4, borderRadius: "var(--radius)",
                       background: i <= strength ? colors[strength-1] : "var(--paper-sunk)",
                       transition: "background 0.2s" }} />
                   );
@@ -185,7 +185,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
             <input type="password" value={confirmPw}
               onChange={e => setConfirmPw(e.target.value)}
               placeholder="Repeat new password"
-              style={{ width: "100%", padding: "10px 14px", borderRadius: 0, fontSize: 14,
+              style={{ width: "100%", padding: "10px 14px", borderRadius: "var(--radius)", fontSize: 14,
                 border: `1.5px solid ${confirmPw && confirmPw !== newPw ? "var(--bad)" : "var(--rule)"}`,
                 outline: "none", boxSizing: "border-box" as const }} />
             {confirmPw && confirmPw !== newPw && (
@@ -200,7 +200,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
         <button onClick={handleSubmit} disabled={isPending}
           style={{ width: "100%", marginTop: 24, padding: "12px 0",
             background: isPending ? "var(--ink-faint)" : "var(--ink)",
-            color: "var(--color-accent)", border: "none", borderRadius: 0,
+            color: "var(--color-accent)", border: "none", borderRadius: "var(--radius)",
             fontSize: 15, fontWeight: 800, cursor: isPending ? "not-allowed" : "pointer" }}>
           {isPending ? "Changing Password…" : "Set New Password"}
         </button>
@@ -209,7 +209,7 @@ export function ChangePasswordClient({ forced, isExpired, expiresAt, userRole }:
           <button onClick={() => router.push(homeRoute)}
             style={{ width: "100%", marginTop: 10, padding: "10px 0",
               background: "transparent", color: "var(--ink-faint)",
-              border: "1px solid var(--rule)", borderRadius: 0,
+              border: "1px solid var(--rule)", borderRadius: "var(--radius)",
               fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
             Cancel
           </button>

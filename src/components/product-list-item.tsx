@@ -34,7 +34,7 @@ export function ProductListItem({ product, compareItems, onToggleCompare }: List
 
   return (
     <article
-      style={{ display: "flex", background: "var(--paper)", borderRadius: 0, border: `1px solid ${isComparing ? "var(--color-accent)" : "var(--rule)"}`, overflow: "hidden", transition: "box-shadow 0.15s", boxShadow: isComparing ? "0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent)" : undefined }}
+      style={{ display: "flex", background: "var(--paper)", borderRadius: "var(--radius)", border: `1px solid ${isComparing ? "var(--color-accent)" : "var(--rule)"}`, overflow: "hidden", transition: "box-shadow 0.15s", boxShadow: isComparing ? "0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent)" : undefined }}
       onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 16px var(--paper-sunk)"}
       onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = "none"}
     >
@@ -42,7 +42,7 @@ export function ProductListItem({ product, compareItems, onToggleCompare }: List
       <Link href={`/products/${product.slug}`} style={{ position: "relative", flexShrink: 0, width: 180, minHeight: 160, background: "var(--paper-raised)", display: "block" }}>
         <ProductImage src={product.image} alt={product.name} fill sizes="180px" priority={product.featured} style={{ objectFit: "contain" }} />
         {product.featured && (
-          <span style={{ position: "absolute", top: 8, left: 8, background: "var(--color-accent)", color: "var(--paper)", fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 0, textTransform: "uppercase" }}>
+          <span style={{ position: "absolute", top: 8, left: 8, background: "var(--color-accent)", color: "var(--paper)", fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: "var(--radius)", textTransform: "uppercase" }}>
             Featured
           </span>
         )}
@@ -102,7 +102,7 @@ export function ProductListItem({ product, compareItems, onToggleCompare }: List
             <AddToCartButton
               product={product}
               quantity={quantity}
-              style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "9px 20px", fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" } as React.CSSProperties}
+              style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: "var(--radius)", padding: "9px 20px", fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" } as React.CSSProperties}
             />
           </div>
         </div>

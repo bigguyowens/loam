@@ -12,7 +12,7 @@ export default async function ResetPasswordPage({
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center",
         justifyContent: "center", background: "var(--paper-sunk)", padding: 20 }}>
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: "44px 40px",
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "44px 40px",
           maxWidth: 440, width: "100%", textAlign: "center",
           boxShadow: "0 4px 24px var(--paper-sunk)" }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>🔗</div>
@@ -23,7 +23,7 @@ export default async function ResetPasswordPage({
             This password reset link is invalid or missing. Please request a new one.
           </p>
           <Link className="on-dark" href="/forgot-password" style={{ display: "inline-block", padding: "10px 24px",
-            background: "var(--ink)", color: "var(--color-accent)", borderRadius: 0,
+            background: "var(--ink)", color: "var(--color-accent)", borderRadius: "var(--radius)",
             fontSize: 14, fontWeight: 800, textDecoration: "none" }}>
             Request New Link
           </Link>
@@ -38,7 +38,7 @@ export default async function ResetPasswordPage({
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center",
         justifyContent: "center", background: "var(--paper-sunk)", padding: 20 }}>
-        <div style={{ background: "var(--paper)", borderRadius: 0, padding: "44px 40px",
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "44px 40px",
           maxWidth: 440, width: "100%", textAlign: "center",
           boxShadow: "0 4px 24px var(--paper-sunk)" }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>
@@ -52,13 +52,13 @@ export default async function ResetPasswordPage({
             {validation.expired && " Reset links expire after 1 hour."}
           </p>
           <Link className="on-dark" href="/forgot-password" style={{ display: "inline-block", padding: "10px 24px",
-            background: "var(--ink)", color: "var(--color-accent)", borderRadius: 0,
+            background: "var(--ink)", color: "var(--color-accent)", borderRadius: "var(--radius)",
             fontSize: 14, fontWeight: 800, textDecoration: "none", marginRight: 10 }}>
             Request New Link
           </Link>
           <Link href="/login" style={{ display: "inline-block", padding: "10px 20px",
             background: "transparent", border: "1px solid var(--rule)",
-            color: "var(--ink-muted)", borderRadius: 0,
+            color: "var(--ink-muted)", borderRadius: "var(--radius)",
             fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
             Back to Login
           </Link>

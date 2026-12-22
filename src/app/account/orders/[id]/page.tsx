@@ -52,13 +52,13 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   return (
     <div>
       {/* Order header bar */}
-      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)", margin: "0 0 20px", borderRadius: 0, overflow: "hidden" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)", margin: "0 0 20px", borderRadius: "var(--radius)", overflow: "hidden" }}>
         <div style={{ padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <Link href="/account/orders" style={{ color: "var(--ink-muted)", textDecoration: "none", fontSize: 13 }}>← Orders</Link>
             <span style={{ color: "var(--rule-firm)" }}>|</span>
             <h1 style={{ color: "var(--paper)", fontSize: 18, fontWeight: 700, margin: 0 }}>Order #{order.id}</h1>
-            <span style={{ padding: "3px 12px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: statusStyle.bg, color: statusStyle.color }}>
+            <span style={{ padding: "3px 12px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: statusStyle.bg, color: statusStyle.color }}>
               {statusStyle.label}
             </span>
           </div>
@@ -67,7 +67,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
               <ReturnRequestForm orderId={order.id} items={items} />
             )}
             {existingReturn && (
-              <span style={{ padding: "9px 16px", borderRadius: 0, background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", fontSize: 12, fontWeight: 700, color: "var(--warn)" }}>
+              <span style={{ padding: "9px 16px", borderRadius: "var(--radius)", background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", fontSize: 12, fontWeight: 700, color: "var(--warn)" }}>
                 ↩ Return {existingReturn.status.charAt(0).toUpperCase() + existingReturn.status.slice(1)}
               </span>
             )}
@@ -80,7 +80,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
         {/* Status timeline */}
         {order.status !== "cancelled" && (
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "20px 24px" }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "20px 24px" }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-muted)", marginBottom: 24, marginTop: 0 }}>Order Status</h2>
             <OrderStatusTimeline
               status={order.status}
@@ -97,7 +97,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           {/* Order info */}
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 20 }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 20 }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 14 }}>Order Details</h2>
             <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
               <tbody>
@@ -117,7 +117,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           </div>
 
           {/* Shipping */}
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 20 }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 20 }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 14 }}>Ship To</h2>
             <div style={{ fontSize: 13, lineHeight: 1.8 }}>
               <p style={{ margin: 0, fontWeight: 600 }}>{shipping.firstName} {shipping.lastName}</p>
@@ -131,7 +131,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         </div>
 
         {/* Line items */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", overflow: "hidden" }}>
           <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--color-border)" }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>
               Items ({items.length})
@@ -140,7 +140,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           <div style={{ padding: "0 20px" }}>
             {items.map((item, i) => (
               <div key={`${item.id}-${i}`} style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 0", borderBottom: i < items.length - 1 ? "1px solid var(--color-border)" : "none" }}>
-                <div style={{ position: "relative", width: 60, height: 60, borderRadius: 0, overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
+                <div style={{ position: "relative", width: 60, height: 60, borderRadius: "var(--radius)", overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
                   <ProductImage src={item.image} alt={item.name} fill sizes="60px" style={{ objectFit: "cover" }} />
                 </div>
                 <div style={{ flex: 1 }}>

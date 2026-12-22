@@ -36,14 +36,14 @@ export function ImpersonateButton({ userId, userName, compact = false }: {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>Open as {userName.split(" ")[0]}?</span>
             <button onClick={handleImpersonate} disabled={isPending} style={{
-              padding: "5px 12px", borderRadius: 0, border: "none",
+              padding: "5px 12px", borderRadius: "var(--radius)", border: "none",
               background: isPending ? "var(--ink-faint)" : "var(--color-accent)",
               color: "var(--paper)", fontSize: 11, fontWeight: 800,
               cursor: isPending ? "not-allowed" : "pointer" }}>
               {isPending ? "…" : "👁 Yes"}
             </button>
             <button onClick={() => setShowConfirm(false)} style={{
-              padding: "5px 10px", borderRadius: 0,
+              padding: "5px 10px", borderRadius: "var(--radius)",
               background: "transparent", border: "1px solid var(--ink-body)",
               color: "var(--ink-faint)", fontSize: 11, cursor: "pointer" }}>
               Cancel
@@ -51,7 +51,7 @@ export function ImpersonateButton({ userId, userName, compact = false }: {
           </div>
         ) : (
           <button onClick={() => setShowConfirm(true)} style={{
-            padding: "7px 14px", borderRadius: 0, border: "1px solid var(--color-accent)",
+            padding: "7px 14px", borderRadius: "var(--radius)", border: "1px solid var(--color-accent)",
             background: "transparent", color: "var(--color-accent)",
             fontSize: 12, fontWeight: 700, cursor: "pointer",
             display: "flex", alignItems: "center", gap: 5,
@@ -69,14 +69,14 @@ export function ImpersonateButton({ userId, userName, compact = false }: {
     <div>
       {error && (
         <p style={{ fontSize: 12, color: "var(--bad)", fontWeight: 700,
-          background: "var(--bad-bg)", padding: "6px 10px", borderRadius: 0,
+          background: "var(--bad-bg)", padding: "6px 10px", borderRadius: "var(--radius)",
           margin: "0 0 8px" }}>
           ⚠ {error}
         </p>
       )}
       {showConfirm ? (
         <div style={{ background: "var(--paper-sunk)", border: "1px solid var(--paper-sunk)",
-          borderRadius: 0, padding: "12px 14px" }}>
+          borderRadius: "var(--radius)", padding: "12px 14px" }}>
           <p style={{ fontSize: 13, fontWeight: 700, color: "var(--color-accent)", margin: "0 0 4px" }}>
             Open session as {userName}?
           </p>
@@ -86,14 +86,14 @@ export function ImpersonateButton({ userId, userName, compact = false }: {
           </p>
           <div style={{ display: "flex", gap: 8 }}>
             <button onClick={handleImpersonate} disabled={isPending} style={{
-              padding: "7px 16px", borderRadius: 0, border: "none",
+              padding: "7px 16px", borderRadius: "var(--radius)", border: "none",
               background: isPending ? "var(--ink-faint)" : "var(--color-accent)",
               color: "var(--paper)", fontSize: 12, fontWeight: 800,
               cursor: isPending ? "not-allowed" : "pointer" }}>
               {isPending ? "Opening…" : "👁 Open New Tab"}
             </button>
             <button onClick={() => setShowConfirm(false)} style={{
-              padding: "7px 14px", borderRadius: 0, fontSize: 12, fontWeight: 600,
+              padding: "7px 14px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 600,
               background: "transparent", border: "1px solid var(--crm-border, var(--rule))",
               color: "var(--crm-muted, var(--ink-muted))", cursor: "pointer" }}>
               Cancel
@@ -102,7 +102,7 @@ export function ImpersonateButton({ userId, userName, compact = false }: {
         </div>
       ) : (
         <button onClick={() => setShowConfirm(true)} style={{
-          width: "100%", padding: "9px 0", borderRadius: 0,
+          width: "100%", padding: "9px 0", borderRadius: "var(--radius)",
           background: "transparent", border: "1px dashed var(--color-accent)",
           color: "var(--color-accent)", fontSize: 12, fontWeight: 700,
           cursor: "pointer", display: "flex", alignItems: "center",

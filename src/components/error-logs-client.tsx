@@ -46,7 +46,7 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
           placeholder="Search message, source, URL, user…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          style={{ flex: 1, minWidth: 220, padding: "8px 12px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, outline: "none" }}
+          style={{ flex: 1, minWidth: 220, padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, outline: "none" }}
         />
 
         {/* Level filter tabs */}
@@ -56,7 +56,7 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
               key={lvl}
               onClick={() => setFilter(lvl)}
               style={{
-                padding: "7px 14px", borderRadius: 0, border: "none", cursor: "pointer",
+                padding: "7px 14px", borderRadius: "var(--radius)", border: "none", cursor: "pointer",
                 fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em",
                 background: filter === lvl ? "var(--ink)" : "var(--paper-sunk)",
                 color:      filter === lvl ? "white"   : "var(--ink-muted)",
@@ -72,7 +72,7 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
           onClick={clearLogs}
           disabled={pending || logs.length === 0}
           style={{
-            padding: "7px 16px", borderRadius: 0, border: "1px solid var(--bad-bg)",
+            padding: "7px 16px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)",
             background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700,
             cursor: pending || logs.length === 0 ? "not-allowed" : "pointer",
             opacity: logs.length === 0 ? 0.5 : 1,
@@ -89,13 +89,13 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
 
       {/* Log table */}
       {filtered.length === 0 ? (
-        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", padding: "48px 24px", textAlign: "center", color: "var(--ink-faint)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", padding: "48px 24px", textAlign: "center", color: "var(--ink-faint)" }}>
           <p style={{ fontSize: 32, marginBottom: 8 }}>✅</p>
           <p style={{ fontWeight: 700, fontSize: 15 }}>No logs found</p>
           <p style={{ fontSize: 13, marginTop: 4 }}>{logs.length === 0 ? "Everything is running clean." : "Try adjusting your filters."}</p>
         </div>
       ) : (
-        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", overflow: "hidden" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", overflow: "hidden" }}>
           {filtered.map((log, i) => {
             const style = LEVEL_STYLES[log.level] ?? LEVEL_STYLES.error;
             const isOpen = expanded === log.id;
@@ -112,7 +112,7 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
                   style={{ display: "grid", gridTemplateColumns: "80px 90px 120px 1fr 160px", gap: 12, padding: "12px 16px", cursor: "pointer", alignItems: "center", background: isOpen ? "var(--paper-raised)" : "white" }}
                 >
                   {/* Level badge */}
-                  <span style={{ background: style.bg, color: style.color, fontSize: 10, fontWeight: 800, padding: "3px 8px", borderRadius: 0, textAlign: "center", letterSpacing: "0.05em" }}>
+                  <span style={{ background: style.bg, color: style.color, fontSize: 10, fontWeight: 800, padding: "3px 8px", borderRadius: "var(--radius)", textAlign: "center", letterSpacing: "0.05em" }}>
                     {style.label}
                   </span>
 
@@ -158,7 +158,7 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
                     {log.stack && (
                       <div style={{ marginTop: 12 }}>
                         <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", marginBottom: 6 }}>Stack Trace</p>
-                        <pre className="on-dark" style={{ background: "var(--ink)", color: "var(--on-dark-muted)", padding: "12px 16px", borderRadius: 0, fontSize: 11, overflow: "auto", maxHeight: 200, margin: 0, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
+                        <pre className="on-dark" style={{ background: "var(--ink)", color: "var(--on-dark-muted)", padding: "12px 16px", borderRadius: "var(--radius)", fontSize: 11, overflow: "auto", maxHeight: 200, margin: 0, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
                           {log.stack}
                         </pre>
                       </div>
@@ -167,7 +167,7 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
                     {log.context && Object.keys(log.context).length > 0 && (
                       <div style={{ marginTop: 12 }}>
                         <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", marginBottom: 6 }}>Context</p>
-                        <pre style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", color: "var(--ink-body)", padding: "10px 14px", borderRadius: 0, fontSize: 11, overflow: "auto", maxHeight: 150, margin: 0, whiteSpace: "pre-wrap" }}>
+                        <pre style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", color: "var(--ink-body)", padding: "10px 14px", borderRadius: "var(--radius)", fontSize: 11, overflow: "auto", maxHeight: 150, margin: 0, whiteSpace: "pre-wrap" }}>
                           {JSON.stringify(log.context, null, 2)}
                         </pre>
                       </div>

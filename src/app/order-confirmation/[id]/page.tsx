@@ -56,7 +56,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
       <main style={{ maxWidth: 860, margin: "0 auto", padding: "32px 16px", display: "flex", flexDirection: "column", gap: 20 }}>
 
         {/* Success banner */}
-        <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: 0, padding: "16px 20px", display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: "var(--radius)", padding: "16px 20px", display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ fontSize: 28 }}>✅</span>
           <div>
             <p style={{ fontWeight: 700, margin: 0 }}>Order #{order.id} placed successfully!</p>
@@ -65,7 +65,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
             </p>
           </div>
           <span style={{
-            marginLeft: "auto", padding: "4px 12px", borderRadius: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase",
+            marginLeft: "auto", padding: "4px 12px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700, textTransform: "uppercase",
             background: statusStyle.bg, color: statusStyle.color,
           }}>
             {order.status}
@@ -74,20 +74,20 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
 
         {/* Guest prompt — create account to track order */}
         {isGuest && !session && (
-          <div style={{ background: "var(--paper)", border: "2px solid var(--color-accent)", borderRadius: 0, padding: "20px 24px" }}>
+          <div style={{ background: "var(--paper)", border: "2px solid var(--color-accent)", borderRadius: "var(--radius)", padding: "20px 24px" }}>
             <p style={{ fontWeight: 700, fontSize: 15, margin: "0 0 6px" }}>💡 Want to track this order?</p>
             <p style={{ color: "var(--color-muted)", fontSize: 14, margin: "0 0 16px" }}>
               Create a free account to view order history, track shipments, and re-order with one click.
             </p>
             <div style={{ display: "flex", gap: 10 }}>
               <Link href="/register" style={{
-                padding: "8px 20px", borderRadius: 0, background: "var(--color-accent)",
+                padding: "8px 20px", borderRadius: "var(--radius)", background: "var(--color-accent)",
                 color: "var(--paper)", fontWeight: 700, fontSize: 14, textDecoration: "none",
               }}>
                 Create Account
               </Link>
               <Link href="/login" style={{
-                padding: "8px 20px", borderRadius: 0, border: "1px solid var(--color-border)",
+                padding: "8px 20px", borderRadius: "var(--radius)", border: "1px solid var(--color-border)",
                 color: "var(--color-foreground)", fontWeight: 600, fontSize: 14, textDecoration: "none",
               }}>
                 Sign In
@@ -99,7 +99,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
 
           {/* Order details */}
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 20 }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 20 }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 14 }}>Order Details</h2>
             <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
               <tbody>
@@ -121,7 +121,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
           </div>
 
           {/* Shipping info */}
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 20 }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 20 }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 14 }}>Ship To</h2>
             <div style={{ fontSize: 13, lineHeight: 1.7, color: "var(--color-foreground)" }}>
               <p style={{ margin: 0, fontWeight: 600 }}>{shipping.firstName} {shipping.lastName}</p>
@@ -135,7 +135,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
         </div>
 
         {/* Line items */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", overflow: "hidden" }}>
           <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--color-border)" }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>
               Items Ordered ({items.length})
@@ -144,7 +144,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
           <div style={{ padding: "0 20px" }}>
             {items.map((item, i) => (
               <div key={item.id} style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 0", borderBottom: i < items.length - 1 ? "1px solid var(--color-border)" : "none" }}>
-                <div style={{ position: "relative", width: 56, height: 56, borderRadius: 0, overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
+                <div style={{ position: "relative", width: 56, height: 56, borderRadius: "var(--radius)", overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
                   <ProductImage src={item.image} alt={item.name} fill sizes="56px" style={{ objectFit: "cover" }} />
                 </div>
                 <div style={{ flex: 1 }}>
@@ -163,11 +163,11 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
         {/* Actions */}
         <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
           {session && (
-            <Link href="/account/orders" style={{ padding: "10px 20px", borderRadius: 0, border: "1px solid var(--color-border)", color: "var(--color-foreground)", textDecoration: "none", fontWeight: 600, fontSize: 14 }}>
+            <Link href="/account/orders" style={{ padding: "10px 20px", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", color: "var(--color-foreground)", textDecoration: "none", fontWeight: 600, fontSize: 14 }}>
               View Order History
             </Link>
           )}
-          <Link href="/" style={{ padding: "10px 20px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>
+          <Link href="/" style={{ padding: "10px 20px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>
             Continue Shopping
           </Link>
         </div>

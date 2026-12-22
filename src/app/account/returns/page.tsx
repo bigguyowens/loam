@@ -28,12 +28,12 @@ export default async function ReturnsPage() {
       </div>
       <div>
         {returns.length === 0 ? (
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
             <p style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>No returns yet</p>
             <p style={{ color: "var(--color-muted)", marginBottom: 20 }}>
               You can request a return from any completed or shipped order.
             </p>
-            <Link href="/account/orders" style={{ padding: "9px 20px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700 }}>
+            <Link href="/account/orders" style={{ padding: "9px 20px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700 }}>
               View Orders
             </Link>
           </div>
@@ -42,11 +42,11 @@ export default async function ReturnsPage() {
             {returns.map(ret => {
               const meta = STATUS_META[ret.status as ReturnStatus] ?? STATUS_META.requested;
               return (
-                <div key={ret.id} style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "16px 20px", display: "flex", alignItems: "center", gap: 16 }}>
+                <div key={ret.id} style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "16px 20px", display: "flex", alignItems: "center", gap: 16 }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
                       <span style={{ fontWeight: 700, fontSize: 15 }}>Return #{ret.id}</span>
-                      <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: meta.bg, color: meta.color }}>
+                      <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: meta.bg, color: meta.color }}>
                         {meta.label}
                       </span>
                     </div>

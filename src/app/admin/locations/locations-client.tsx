@@ -44,7 +44,7 @@ function Field({ label, name, value, onChange, type = "text", placeholder = "" }
         placeholder={placeholder}
         onChange={e => onChange(name, e.target.value)}
         style={{
-          width: "100%", padding: "8px 12px", borderRadius: 0, fontSize: 13, boxSizing: "border-box",
+          width: "100%", padding: "8px 12px", borderRadius: "var(--radius)", fontSize: 13, boxSizing: "border-box",
           border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", outline: "none",
         }}
       />
@@ -109,7 +109,7 @@ function Drawer({ mode, form, saving, onChange, onSave, onClose, onDelete }: Dra
                       onChange("services", next);
                     }}
                     style={{
-                      padding: "5px 12px", borderRadius: 0, fontSize: 12, fontWeight: 600, cursor: "pointer",
+                      padding: "5px 12px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 600, cursor: "pointer",
                       border: `1px solid ${checked ? "var(--color-accent)" : "var(--ad-border)"}`,
                       background: checked ? "color-mix(in srgb, var(--color-accent) 10%, transparent)" : "var(--ad-surface2)",
                       color: checked ? "var(--color-accent)" : "var(--ad-muted)",
@@ -133,7 +133,7 @@ function Drawer({ mode, form, saving, onChange, onSave, onClose, onDelete }: Dra
                 type="button"
                 onClick={() => onChange("active", !form.active)}
                 style={{
-                  padding: "7px 16px", borderRadius: 0, fontSize: 12, fontWeight: 700, cursor: "pointer",
+                  padding: "7px 16px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700, cursor: "pointer",
                   border: `1px solid ${form.active ? "var(--ok-bg)" : "var(--ad-border)"}`,
                   background: form.active ? "var(--ok-bg)" : "var(--ad-surface2)",
                   color: form.active ? "var(--ok)" : "var(--ad-muted)",
@@ -149,15 +149,15 @@ function Drawer({ mode, form, saving, onChange, onSave, onClose, onDelete }: Dra
         {/* Footer */}
         <div style={{ padding: "16px 24px", borderTop: "1px solid var(--ad-border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           {mode === "edit" && onDelete ? (
-            <button onClick={onDelete} style={{ background: "none", border: "1px solid var(--bad)", borderRadius: 0, padding: "8px 14px", fontSize: 12, fontWeight: 700, color: "var(--bad)", cursor: "pointer" }}>
+            <button onClick={onDelete} style={{ background: "none", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "8px 14px", fontSize: 12, fontWeight: 700, color: "var(--bad)", cursor: "pointer" }}>
               Delete
             </button>
           ) : <div />}
           <div style={{ display: "flex", gap: 10 }}>
-            <button onClick={onClose} style={{ background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", borderRadius: 0, padding: "8px 16px", fontSize: 13, fontWeight: 600, color: "var(--ad-muted)", cursor: "pointer" }}>
+            <button onClick={onClose} style={{ background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", padding: "8px 16px", fontSize: 13, fontWeight: 600, color: "var(--ad-muted)", cursor: "pointer" }}>
               Cancel
             </button>
-            <button onClick={onSave} disabled={saving} style={{ background: "var(--color-accent)", border: "none", borderRadius: 0, padding: "8px 20px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
+            <button onClick={onSave} disabled={saving} style={{ background: "var(--color-accent)", border: "none", borderRadius: "var(--radius)", padding: "8px 20px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
               {saving ? "Saving…" : mode === "create" ? "Create" : "Save Changes"}
             </button>
           </div>
@@ -248,14 +248,14 @@ export function AdminLocationsClient({ initialLocations }: { initialLocations: L
         </div>
         <button
           onClick={openCreate}
-          style={{ background: "var(--color-accent)", border: "none", borderRadius: 0, padding: "10px 20px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: "pointer" }}
+          style={{ background: "var(--color-accent)", border: "none", borderRadius: "var(--radius)", padding: "10px 20px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: "pointer" }}
         >
           + Add Location
         </button>
       </div>
 
       {/* Table */}
-      <div style={{ background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: 0, overflow: "hidden" }}>
+      <div style={{ background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", overflow: "hidden" }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr style={{ background: "var(--ad-surface2)", borderBottom: "1px solid var(--ad-border)" }}>
@@ -287,10 +287,10 @@ export function AdminLocationsClient({ initialLocations }: { initialLocations: L
                 <td style={{ padding: "14px 16px" }}>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                     {loc.services.slice(0, 3).map(s => (
-                      <span key={s} style={{ fontSize: 10, fontWeight: 600, padding: "2px 7px", borderRadius: 0, background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", color: "var(--ad-muted)" }}>{s}</span>
+                      <span key={s} style={{ fontSize: 10, fontWeight: 600, padding: "2px 7px", borderRadius: "var(--radius)", background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", color: "var(--ad-muted)" }}>{s}</span>
                     ))}
                     {loc.services.length > 3 && (
-                      <span style={{ fontSize: 10, fontWeight: 600, padding: "2px 7px", borderRadius: 0, background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", color: "var(--ad-muted)" }}>+{loc.services.length - 3}</span>
+                      <span style={{ fontSize: 10, fontWeight: 600, padding: "2px 7px", borderRadius: "var(--radius)", background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", color: "var(--ad-muted)" }}>+{loc.services.length - 3}</span>
                     )}
                   </div>
                 </td>
@@ -298,7 +298,7 @@ export function AdminLocationsClient({ initialLocations }: { initialLocations: L
                   <button
                     onClick={() => handleToggle(loc.id, !loc.active)}
                     style={{
-                      fontSize: 11, fontWeight: 700, padding: "4px 10px", borderRadius: 0, cursor: "pointer", border: "none",
+                      fontSize: 11, fontWeight: 700, padding: "4px 10px", borderRadius: "var(--radius)", cursor: "pointer", border: "none",
                       background: loc.active ? "var(--ok-bg)" : "var(--bad-bg)",
                       color: loc.active ? "var(--ok)" : "var(--bad)",
                     }}
@@ -309,7 +309,7 @@ export function AdminLocationsClient({ initialLocations }: { initialLocations: L
                 <td style={{ padding: "14px 16px" }}>
                   <button
                     onClick={() => openEdit(loc)}
-                    style={{ background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", borderRadius: 0, padding: "6px 14px", fontSize: 12, fontWeight: 600, color: "var(--ad-text2)", cursor: "pointer" }}
+                    style={{ background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", padding: "6px 14px", fontSize: 12, fontWeight: 600, color: "var(--ad-text2)", cursor: "pointer" }}
                   >
                     Edit
                   </button>

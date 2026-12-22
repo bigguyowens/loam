@@ -32,10 +32,10 @@ export default async function OrderHistoryPage() {
       </div>
       <div>
         {orders.length === 0 ? (
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
             <p style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>No orders yet</p>
             <p style={{ color: "var(--color-muted)", marginBottom: 20 }}>When you place orders they&apos;ll show up here.</p>
-            <Link href="/" style={{ padding: "9px 20px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700 }}>
+            <Link href="/" style={{ padding: "9px 20px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700 }}>
               Start Shopping
             </Link>
           </div>
@@ -47,13 +47,13 @@ export default async function OrderHistoryPage() {
               return (
                 <Link key={order.id} href={`/account/orders/${order.id}`} style={{ textDecoration: "none" }}>
                   <div style={{
-                    background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)",
+                    background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)",
                     padding: "16px 20px", display: "flex", alignItems: "center", gap: 16,
                   }} className="order-row">
                     <div style={{ flex: 1 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
                         <span style={{ fontWeight: 700, fontSize: 15 }}>Order #{order.id}</span>
-                        <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: style.bg, color: style.color }}>
+                        <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: style.bg, color: style.color }}>
                           {order.status}
                         </span>
                       </div>

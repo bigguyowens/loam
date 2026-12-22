@@ -12,10 +12,10 @@ type Props = { initialCategories: FaqCategoryWithItems[] };
 const surface   = { background: "var(--ad-surface)",  border: "1px solid var(--ad-border)",  borderRadius: 8 };
 const surface2  = { background: "var(--ad-surface2)", border: "1px solid var(--ad-border)",  borderRadius: 6 };
 const mutedText = { color: "var(--ad-muted)", fontSize: 12, fontWeight: 600 as const, textTransform: "uppercase" as const, letterSpacing: "0.06em" };
-const orangeBtn = { background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "8px 16px", fontWeight: 700, fontSize: 13, cursor: "pointer" };
-const ghostBtn  = { background: "transparent", border: "1px solid var(--ad-border)", color: "var(--ad-text2)", borderRadius: 0, padding: "7px 14px", fontWeight: 600, fontSize: 13, cursor: "pointer" };
-const dangerBtn = { background: "transparent", border: "1px solid var(--bad)", color: "var(--bad)", borderRadius: 0, padding: "5px 10px", fontWeight: 600, fontSize: 12, cursor: "pointer" };
-const inputStyle = { width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", boxSizing: "border-box" as const, outline: "none" };
+const orangeBtn = { background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: "var(--radius)", padding: "8px 16px", fontWeight: 700, fontSize: 13, cursor: "pointer" };
+const ghostBtn  = { background: "transparent", border: "1px solid var(--ad-border)", color: "var(--ad-text2)", borderRadius: "var(--radius)", padding: "7px 14px", fontWeight: 600, fontSize: 13, cursor: "pointer" };
+const dangerBtn = { background: "transparent", border: "1px solid var(--bad)", color: "var(--bad)", borderRadius: "var(--radius)", padding: "5px 10px", fontWeight: 600, fontSize: 12, cursor: "pointer" };
+const inputStyle = { width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", boxSizing: "border-box" as const, outline: "none" };
 const textareaStyle = { ...inputStyle, minHeight: 90, resize: "vertical" as const, fontFamily: "inherit", lineHeight: 1.6 };
 
 function ItemDrawer({ item, categories, onClose }: {
@@ -144,7 +144,7 @@ function CategorySection({ cat, allCategories, onEdit }: {
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                   <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ad-text)" }}>{item.question}</span>
                   {!item.published && (
-                    <span style={{ fontSize: 11, fontWeight: 700, background: "var(--warn-bg)", color: "var(--warn)", borderRadius: 0, padding: "2px 6px" }}>Draft</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, background: "var(--warn-bg)", color: "var(--warn)", borderRadius: "var(--radius)", padding: "2px 6px" }}>Draft</span>
                   )}
                 </div>
                 <p style={{ fontSize: 13, color: "var(--ad-muted)", margin: 0, lineHeight: 1.6 }}>{item.answer.length > 120 ? item.answer.slice(0, 120) + "…" : item.answer}</p>

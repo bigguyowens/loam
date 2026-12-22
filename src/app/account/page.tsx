@@ -30,7 +30,7 @@ export default async function AccountPage() {
           { label: "Pending",       value: orders.filter(o => o.status === "pending").length },
           { label: "Completed",     value: orders.filter(o => o.status === "completed").length },
         ].map((stat) => (
-          <div key={stat.label} style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "20px 24px" }}>
+          <div key={stat.label} style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "20px 24px" }}>
             <p style={{ fontSize: 28, fontWeight: 700, margin: 0, color: "var(--color-foreground)" }}>{stat.value}</p>
             <p style={{ fontSize: 13, color: "var(--color-muted)", margin: "4px 0 0" }}>{stat.label}</p>
           </div>
@@ -38,7 +38,7 @@ export default async function AccountPage() {
       </div>
 
       {/* Recent orders */}
-      <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden" }}>
+      <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", overflow: "hidden" }}>
         <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--color-border)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <h2 style={{ fontSize: 15, fontWeight: 700, margin: 0 }}>Recent Orders</h2>
           <Link href="/account/orders" style={{ fontSize: 13, color: "var(--color-accent)", textDecoration: "none", fontWeight: 600 }}>
@@ -50,7 +50,7 @@ export default async function AccountPage() {
           <div style={{ padding: "48px 24px", textAlign: "center" }}>
             <p style={{ color: "var(--color-muted)", marginBottom: 16 }}>You haven&apos;t placed any orders yet.</p>
             <Link href="/products" style={{
-              display: "inline-block", padding: "8px 20px", borderRadius: 0,
+              display: "inline-block", padding: "8px 20px", borderRadius: "var(--radius)",
               background: "var(--color-accent)", color: "var(--paper)",
               textDecoration: "none", fontWeight: 600, fontSize: 14,
             }}>
@@ -83,7 +83,7 @@ export default async function AccountPage() {
                   </td>
                   <td style={{ padding: "12px 16px" }}>
                     <span style={{
-                      padding: "3px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase",
+                      padding: "3px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase",
                       background: order.status === "completed" ? "var(--ok-bg)" : order.status === "pending" ? "var(--warn-bg)" : "var(--rule)",
                       color: order.status === "completed" ? "var(--ok)" : order.status === "pending" ? "var(--warn)" : "var(--ink-muted)",
                     }}>

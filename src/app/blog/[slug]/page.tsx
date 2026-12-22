@@ -40,7 +40,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
             <Link href="/blog" style={{ color: "var(--ink-muted)", textDecoration: "none", fontSize: 13 }}>← News & Updates</Link>
             <span style={{ color: "var(--rule-firm)" }}>·</span>
-            <Link href={`/blog?category=${post.category_slug}`} style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)", textDecoration: "none" }}>
+            <Link href={`/blog?category=${post.category_slug}`} style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)", textDecoration: "none" }}>
               {post.category_name}
             </Link>
           </div>
@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Cover image */}
         {post.cover_image && (
-          <div style={{ position: "relative", height: 360, borderRadius: 0, overflow: "hidden", marginBottom: 36, border: "1px solid var(--rule)" }}>
+          <div style={{ position: "relative", height: 360, borderRadius: "var(--radius)", overflow: "hidden", marginBottom: 36, border: "1px solid var(--rule)" }}>
             <Image src={post.cover_image} alt={post.title} fill style={{ objectFit: "cover" }} sizes="860px" priority />
           </div>
         )}
@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* Footer meta */}
         <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid var(--rule)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 36, height: 36, borderRadius: 0, background: "var(--color-accent)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--paper)", fontWeight: 700, fontSize: 13 }}>
+            <div style={{ width: 36, height: 36, borderRadius: "var(--radius)", background: "var(--color-accent)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--paper)", fontWeight: 700, fontSize: 13 }}>
               {post.author_name[0]}
             </div>
             <div>
@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <p style={{ margin: 0, fontSize: 12, color: "var(--ink-faint)" }}>{fmt(post.published_at ?? post.created_at)}</p>
             </div>
           </div>
-          <Link href={`/blog?category=${post.category_slug}`} style={{ padding: "6px 14px", borderRadius: 0, fontSize: 12, fontWeight: 700, textDecoration: "none", background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
+          <Link href={`/blog?category=${post.category_slug}`} style={{ padding: "6px 14px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700, textDecoration: "none", background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
             {post.category_name}
           </Link>
         </div>
@@ -93,8 +93,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <h2 style={{ fontSize: 16, fontWeight: 800, margin: "0 0 18px", color: "var(--ink)" }}>More from Loam</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 16 }}>
               {relatedPosts.map(p => (
-                <Link key={p.id} href={`/blog/${p.slug}`} style={{ textDecoration: "none", background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", padding: "14px 16px", display: "block" }}>
-                  <span style={{ display: "inline-block", marginBottom: 6, padding: "2px 8px", borderRadius: 0, fontSize: 10, fontWeight: 700, background: p.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>{p.category_name}</span>
+                <Link key={p.id} href={`/blog/${p.slug}`} style={{ textDecoration: "none", background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", padding: "14px 16px", display: "block" }}>
+                  <span style={{ display: "inline-block", marginBottom: 6, padding: "2px 8px", borderRadius: "var(--radius)", fontSize: 10, fontWeight: 700, background: p.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>{p.category_name}</span>
                   <p style={{ margin: "0 0 4px", fontWeight: 700, fontSize: 13, color: "var(--ink)", lineHeight: 1.35 }}>{p.title}</p>
                   <p style={{ margin: 0, fontSize: 11, color: "var(--ink-faint)" }}>{fmt(p.published_at ?? p.created_at)}</p>
                 </Link>

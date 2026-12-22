@@ -7,7 +7,7 @@ import { saveSiteTheme } from "@/app/actions/theme";
 import { HEADING_FONTS, BODY_FONTS, COLOR_PRESETS } from "@/lib/theme-config";
 
 const lbl: React.CSSProperties = { fontSize: 11, fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: "0.08em", color: "var(--ad-muted)", display: "block", marginBottom: 6 };
-const card: React.CSSProperties = { background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "20px 24px" };
+const card: React.CSSProperties = { background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: "20px 24px" };
 
 function darken(hex: string, amount = 15): string {
   const n = parseInt(hex.replace("#", ""), 16);
@@ -22,12 +22,12 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
     <div>
       <label style={lbl}>{label}</label>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <div style={{ position: "relative", width: 40, height: 40, borderRadius: 0, overflow: "hidden", border: "1px solid var(--ad-border)", flexShrink: 0 }}>
+        <div style={{ position: "relative", width: 40, height: 40, borderRadius: "var(--radius)", overflow: "hidden", border: "1px solid var(--ad-border)", flexShrink: 0 }}>
           <input type="color" value={value} onChange={e => onChange(e.target.value)}
             style={{ position: "absolute", inset: "-4px", width: "calc(100% + 8px)", height: "calc(100% + 8px)", border: "none", cursor: "pointer", padding: 0 }} />
         </div>
         <input type="text" value={value} onChange={e => onChange(e.target.value)} maxLength={7}
-          style={{ flex: 1, padding: "8px 11px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "monospace", outline: "none" }} />
+          style={{ flex: 1, padding: "8px 11px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "monospace", outline: "none" }} />
       </div>
     </div>
   );
@@ -38,15 +38,15 @@ function Preview({ theme }: { theme: SiteTheme }) {
   const bFont = theme.body_font    === "Geist" ? "system-ui, sans-serif" : `'${theme.body_font}', sans-serif`;
 
   return (
-    <div style={{ border: "1px solid var(--ad-border)", borderRadius: 0, overflow: "hidden", fontSize: 12, boxShadow: "0 4px 20px var(--paper-sunk)" }}>
+    <div style={{ border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", overflow: "hidden", fontSize: 12, boxShadow: "0 4px 20px var(--paper-sunk)" }}>
       {/* Nav bar */}
       <div style={{ background: theme.color_primary, padding: "10px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <span style={{ fontFamily: hFont, fontWeight: 800, fontSize: 14, color: "var(--paper)" }}>
           Lo<span style={{ color: theme.color_accent }}>a</span>m
         </span>
         <div style={{ display: "flex", gap: 6 }}>
-          <span style={{ background: "var(--rule)", color: "var(--ink-body)", padding: "4px 10px", borderRadius: 0, fontSize: 10, fontFamily: bFont }}>Products</span>
-          <span style={{ background: theme.color_accent, color: "var(--paper)", padding: "4px 10px", borderRadius: 0, fontSize: 10, fontWeight: 700, fontFamily: bFont }}>Shop Now</span>
+          <span style={{ background: "var(--rule)", color: "var(--ink-body)", padding: "4px 10px", borderRadius: "var(--radius)", fontSize: 10, fontFamily: bFont }}>Products</span>
+          <span style={{ background: theme.color_accent, color: "var(--paper)", padding: "4px 10px", borderRadius: "var(--radius)", fontSize: 10, fontWeight: 700, fontFamily: bFont }}>Shop Now</span>
         </div>
       </div>
 
@@ -59,8 +59,8 @@ function Preview({ theme }: { theme: SiteTheme }) {
           Houseplants, hardy perennials, honest soil.
         </p>
         <div style={{ display: "flex", gap: 6 }}>
-          <span style={{ background: theme.color_accent, color: "var(--paper)", padding: "6px 12px", borderRadius: 0, fontSize: 10, fontWeight: 700, fontFamily: bFont }}>Shop the catalogue</span>
-          <span style={{ border: "1px solid var(--ink-faint)", color: "var(--paper)", padding: "6px 12px", borderRadius: 0, fontSize: 10, fontFamily: bFont }}>Contact Us</span>
+          <span style={{ background: theme.color_accent, color: "var(--paper)", padding: "6px 12px", borderRadius: "var(--radius)", fontSize: 10, fontWeight: 700, fontFamily: bFont }}>Shop the catalogue</span>
+          <span style={{ border: "1px solid var(--ink-faint)", color: "var(--paper)", padding: "6px 12px", borderRadius: "var(--radius)", fontSize: 10, fontFamily: bFont }}>Contact Us</span>
         </div>
       </div>
 
@@ -69,11 +69,11 @@ function Preview({ theme }: { theme: SiteTheme }) {
         <p style={{ fontFamily: hFont, fontSize: 13, fontWeight: 800, color: theme.color_foreground, margin: "0 0 8px" }}>Featured Products</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
           {["Monstera Deliciosa", "Terracotta Pot", "Bypass Pruners"].map(name => (
-            <div key={name} style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "10px 8px" }}>
-              <div style={{ height: 36, background: "var(--ad-surface2)", borderRadius: 0, marginBottom: 6 }} />
+            <div key={name} style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: "10px 8px" }}>
+              <div style={{ height: 36, background: "var(--ad-surface2)", borderRadius: "var(--radius)", marginBottom: 6 }} />
               <p style={{ fontFamily: bFont, fontSize: 10, fontWeight: 700, color: theme.color_foreground, margin: "0 0 2px" }}>{name}</p>
               <p style={{ fontFamily: bFont, fontSize: 9, color: "var(--ad-muted)", margin: "0 0 6px" }}>$24.99</p>
-              <div style={{ background: theme.color_accent, color: "var(--paper)", textAlign: "center", padding: "3px 0", borderRadius: 0, fontSize: 9, fontWeight: 700, fontFamily: bFont }}>Add to Cart</div>
+              <div style={{ background: theme.color_accent, color: "var(--paper)", textAlign: "center", padding: "3px 0", borderRadius: "var(--radius)", fontSize: 9, fontWeight: 700, fontFamily: bFont }}>Add to Cart</div>
             </div>
           ))}
         </div>
@@ -125,7 +125,7 @@ export function AdminThemeClient({ theme: initial }: { theme: SiteTheme }) {
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {saved && <span style={{ fontSize: 12, color: "var(--ok)", fontWeight: 700 }}>✓ Saved!</span>}
           {error && <span style={{ fontSize: 12, color: "var(--bad)", fontWeight: 700 }}>{error}</span>}
-          <button onClick={handleSave} disabled={busy || !hasChanges} style={{ padding: "9px 22px", borderRadius: 0, border: "none", background: hasChanges ? "var(--color-accent)" : "var(--rule)", color: hasChanges ? "white" : "var(--ink-faint)", fontSize: 13, fontWeight: 700, cursor: hasChanges ? "pointer" : "default", transition: "all 0.15s" }}>
+          <button onClick={handleSave} disabled={busy || !hasChanges} style={{ padding: "9px 22px", borderRadius: "var(--radius)", border: "none", background: hasChanges ? "var(--color-accent)" : "var(--rule)", color: hasChanges ? "white" : "var(--ink-faint)", fontSize: 13, fontWeight: 700, cursor: hasChanges ? "pointer" : "default", transition: "all 0.15s" }}>
             {busy ? "Saving…" : "Save Changes"}
           </button>
         </div>
@@ -141,10 +141,10 @@ export function AdminThemeClient({ theme: initial }: { theme: SiteTheme }) {
             <p style={{ ...lbl, marginBottom: 14 }}>Quick Presets</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {COLOR_PRESETS.map(preset => (
-                <button key={preset.label} onClick={() => applyPreset(preset)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", cursor: "pointer", fontSize: 12, fontWeight: 600, color: "var(--ad-text2)" }}>
+                <button key={preset.label} onClick={() => applyPreset(preset)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", cursor: "pointer", fontSize: 12, fontWeight: 600, color: "var(--ad-text2)" }}>
                   <div style={{ display: "flex", gap: 3 }}>
-                    <div style={{ width: 12, height: 12, borderRadius: 0, background: preset.primary }} />
-                    <div style={{ width: 12, height: 12, borderRadius: 0, background: preset.accent }} />
+                    <div style={{ width: 12, height: 12, borderRadius: "var(--radius)", background: preset.primary }} />
+                    <div style={{ width: 12, height: 12, borderRadius: "var(--radius)", background: preset.accent }} />
                   </div>
                   {preset.label}
                 </button>
@@ -161,7 +161,7 @@ export function AdminThemeClient({ theme: initial }: { theme: SiteTheme }) {
               <ColorField label="Background"              value={theme.color_background} onChange={v => set("color_background", v)} />
               <ColorField label="Foreground (Text)"       value={theme.color_foreground} onChange={v => set("color_foreground", v)} />
             </div>
-            <div style={{ marginTop: 16, padding: "10px 14px", background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)" }}>
+            <div style={{ marginTop: 16, padding: "10px 14px", background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)" }}>
               <p style={{ fontSize: 11, color: "var(--ad-muted2)", margin: 0 }}>
                 💡 Hover variants are auto-generated from your selections. Tip: keep Primary dark and Accent vibrant for the best contrast.
               </p>
@@ -175,7 +175,7 @@ export function AdminThemeClient({ theme: initial }: { theme: SiteTheme }) {
               <div>
                 <label style={lbl}>Heading Font</label>
                 <select value={theme.heading_font} onChange={e => set("heading_font", e.target.value)}
-                  style={{ width: "100%", padding: "9px 11px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, cursor: "pointer", outline: "none", background: "var(--ad-surface)" }}>
+                  style={{ width: "100%", padding: "9px 11px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, cursor: "pointer", outline: "none", background: "var(--ad-surface)" }}>
                   {HEADING_FONTS.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
                 </select>
                 <p style={{ margin: "8px 0 0", fontFamily: `'${theme.heading_font}', system-ui, sans-serif`, fontSize: 20, fontWeight: 800, color: "var(--ad-text)", lineHeight: 1 }}>
@@ -185,7 +185,7 @@ export function AdminThemeClient({ theme: initial }: { theme: SiteTheme }) {
               <div>
                 <label style={lbl}>Body Font</label>
                 <select value={theme.body_font} onChange={e => set("body_font", e.target.value)}
-                  style={{ width: "100%", padding: "9px 11px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, cursor: "pointer", outline: "none", background: "var(--ad-surface)" }}>
+                  style={{ width: "100%", padding: "9px 11px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, cursor: "pointer", outline: "none", background: "var(--ad-surface)" }}>
                   {BODY_FONTS.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
                 </select>
                 <p style={{ margin: "8px 0 0", fontFamily: `'${theme.body_font}', system-ui, sans-serif`, fontSize: 14, color: "var(--ad-text2)", lineHeight: 1.6 }}>
@@ -193,7 +193,7 @@ export function AdminThemeClient({ theme: initial }: { theme: SiteTheme }) {
                 </p>
               </div>
             </div>
-            <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)" }}>
+            <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)" }}>
               <p style={{ fontSize: 11, color: "var(--ad-muted2)", margin: 0 }}>
                 💡 Font previews above reflect your selection immediately. The live site preview on the right shows both fonts together. Fonts are loaded from Google Fonts — Geist (default) is self-hosted.
               </p>
@@ -203,7 +203,7 @@ export function AdminThemeClient({ theme: initial }: { theme: SiteTheme }) {
           {/* Reset to defaults */}
           <div style={{ textAlign: "right" }}>
             <button onClick={() => setTheme({ color_primary: "var(--ink)", color_accent: "var(--color-accent)", color_background: "var(--paper-raised)", color_foreground: "var(--ink)", heading_font: "Geist", body_font: "Geist" })}
-              style={{ padding: "6px 14px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 700, cursor: "pointer", color: "var(--ad-muted)" }}>
+              style={{ padding: "6px 14px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 700, cursor: "pointer", color: "var(--ad-muted)" }}>
               Reset to Defaults
             </button>
           </div>

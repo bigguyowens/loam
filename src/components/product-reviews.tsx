@@ -50,8 +50,8 @@ function RatingSummary({ summary }: { summary: ReviewSummary }) {
             <div key={s} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12 }}>
               <span style={{ width: 14, color: "var(--ink-muted)", textAlign: "right", flexShrink: 0 }}>{s}</span>
               <span style={{ color: "var(--color-accent)", fontSize: 11, flexShrink: 0 }}>★</span>
-              <div style={{ flex: 1, height: 8, background: "var(--paper-sunk)", borderRadius: 0, overflow: "hidden" }}>
-                <div style={{ width: `${pct}%`, height: "100%", background: "var(--color-accent)", borderRadius: 0, transition: "width 0.5s ease" }} />
+              <div style={{ flex: 1, height: 8, background: "var(--paper-sunk)", borderRadius: "var(--radius)", overflow: "hidden" }}>
+                <div style={{ width: `${pct}%`, height: "100%", background: "var(--color-accent)", borderRadius: "var(--radius)", transition: "width 0.5s ease" }} />
               </div>
               <span style={{ width: 28, color: "var(--ink-muted)", flexShrink: 0 }}>{c}</span>
             </div>
@@ -92,7 +92,7 @@ function ReviewForm({ productId, isLoggedIn }: { productId: string; isLoggedIn: 
   const [, startT]              = useTransition();
 
   const inputStyle: React.CSSProperties = {
-    width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, boxSizing: "border-box",
+    width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14, boxSizing: "border-box",
     border: "1px solid var(--rule)", outline: "none", color: "var(--ink)", background: "var(--paper)",
   };
 
@@ -108,7 +108,7 @@ function ReviewForm({ productId, isLoggedIn }: { productId: string; isLoggedIn: 
 
   if (result?.ok) {
     return (
-      <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: 0, padding: "20px 24px", textAlign: "center" }}>
+      <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: "var(--radius)", padding: "20px 24px", textAlign: "center" }}>
         <p style={{ fontSize: 16, fontWeight: 700, color: "var(--ok)", margin: "0 0 6px" }}>
           {result.status === "approved" ? "✓ Review published!" : "✓ Review submitted for review"}
         </p>
@@ -120,7 +120,7 @@ function ReviewForm({ productId, isLoggedIn }: { productId: string; isLoggedIn: 
   }
 
   return (
-    <div style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: 0, padding: "24px" }}>
+    <div style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: "24px" }}>
       <h3 style={{ margin: "0 0 16px", fontSize: 16, fontWeight: 700, color: "var(--ink)" }}>Write a Review</h3>
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <div>
@@ -149,7 +149,7 @@ function ReviewForm({ productId, isLoggedIn }: { productId: string; isLoggedIn: 
             style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit", lineHeight: 1.6 }} />
         </div>
         {result?.error && <p style={{ margin: 0, fontSize: 13, color: "var(--bad)" }}>{result.error}</p>}
-        <button onClick={submit} style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "11px 24px", fontWeight: 700, fontSize: 14, cursor: "pointer", alignSelf: "flex-start" }}>
+        <button onClick={submit} style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: "var(--radius)", padding: "11px 24px", fontWeight: 700, fontSize: 14, cursor: "pointer", alignSelf: "flex-start" }}>
           Submit Review
         </button>
       </div>
@@ -175,7 +175,7 @@ export function ProductReviews({ reviews, summary, productId, isLoggedIn }: {
         </h2>
         <button
           onClick={() => setShowForm(v => !v)}
-          style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "9px 20px", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
+          style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: "var(--radius)", padding: "9px 20px", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
           {showForm ? "Cancel" : "Write a Review"}
         </button>
       </div>
@@ -190,7 +190,7 @@ export function ProductReviews({ reviews, summary, productId, isLoggedIn }: {
       {/* Rating summary */}
       {summary.count > 0 ? (
         <>
-          <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: "24px 28px", marginBottom: 28 }}>
+          <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: "24px 28px", marginBottom: 28 }}>
             <RatingSummary summary={summary} />
           </div>
           <div>
@@ -198,11 +198,11 @@ export function ProductReviews({ reviews, summary, productId, isLoggedIn }: {
           </div>
         </>
       ) : (
-        <div style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: 0, padding: "40px 24px", textAlign: "center" }}>
+        <div style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: "40px 24px", textAlign: "center" }}>
           <p style={{ fontSize: 16, color: "var(--ink)", fontWeight: 600, margin: "0 0 6px" }}>No reviews yet</p>
           <p style={{ fontSize: 14, color: "var(--ink-muted)", margin: "0 0 20px" }}>Be the first to review this product.</p>
           {!showForm && (
-            <button onClick={() => setShowForm(true)} style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: 0, padding: "10px 22px", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+            <button onClick={() => setShowForm(true)} style={{ background: "var(--color-accent)", color: "var(--paper)", border: "none", borderRadius: "var(--radius)", padding: "10px 22px", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
               Write the First Review
             </button>
           )}

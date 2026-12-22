@@ -47,7 +47,7 @@ export function ReorderButton({ items }: { items: OrderItem[] }) {
       onClick={handleReorder}
       disabled={done}
       style={{
-        padding: "8px 20px", borderRadius: 0, border: "none",
+        padding: "8px 20px", borderRadius: "var(--radius)", border: "none",
         background: done ? "var(--ok-bg)" : "var(--rule)",
         color: done ? "var(--ok)" : "white",
         fontWeight: 700, fontSize: 13, cursor: done ? "default" : "pointer",

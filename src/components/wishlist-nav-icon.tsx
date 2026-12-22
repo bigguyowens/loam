@@ -22,7 +22,7 @@ export function WishlistNavIcon() {
       title="My Wishlists"
       style={{
         position: "relative", display: "flex", alignItems: "center", justifyContent: "center",
-        width: 36, height: 36, borderRadius: 0,
+        width: 36, height: 36, borderRadius: "var(--radius)",
         border: "1px solid var(--rule-firm)", color: "var(--ink)",
         textDecoration: "none", flexShrink: 0,
       }}
@@ -34,7 +34,7 @@ export function WishlistNavIcon() {
         <span style={{
           position: "absolute", top: -4, right: -4,
           background: "var(--color-accent)", color: "var(--paper)",
-          borderRadius: 0, fontSize: 10, fontWeight: 700,
+          borderRadius: "var(--radius)", fontSize: 10, fontWeight: 700,
           minWidth: 16, height: 16, display: "flex", alignItems: "center", justifyContent: "center",
           padding: "0 3px",
         }}>

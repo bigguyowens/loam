@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import type { Promotion, PromoUse } from "@/app/actions/promotions";
 import { createPromotion, togglePromoActive, deletePromotion, getPromoUses } from "@/app/actions/promotions";
 
-const inp: React.CSSProperties = { width: "100%", padding: "8px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" };
+const inp: React.CSSProperties = { width: "100%", padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" };
 const lbl: React.CSSProperties = { fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ad-muted)", display: "block", marginBottom: 4 };
 
 function StatusBadge({ active }: { active: boolean }) {
   return (
-    <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase",
+    <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase",
       background: active ? "var(--ok-bg)" : "var(--paper-sunk)", color: active ? "var(--ok)" : "var(--ink-faint)" }}>
       {active ? "Active" : "Inactive"}
     </span>
@@ -138,7 +138,7 @@ function CreateDrawer({ onCreated, onClose }: { onCreated: () => void; onClose: 
             <input type="date" value={form.expires_at} onChange={e => set("expires_at", e.target.value)} style={inp} />
             <p style={{ fontSize: 11, color: "var(--ad-muted2)", margin: "4px 0 0" }}>Leave blank for no expiry.</p>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px", background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px", background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)" }}>
             <input type="checkbox" id="opc" checked={form.one_per_customer} onChange={e => set("one_per_customer", e.target.checked)} style={{ width: 16, height: 16, accentColor: "var(--color-accent)", cursor: "pointer" }} />
             <div>
               <label htmlFor="opc" style={{ fontSize: 13, fontWeight: 700, color: "var(--ad-text)", cursor: "pointer" }}>One per customer</label>
@@ -148,7 +148,7 @@ function CreateDrawer({ onCreated, onClose }: { onCreated: () => void; onClose: 
           {err && <p style={{ color: "var(--bad)", fontSize: 13, fontWeight: 600, margin: 0 }}>{err}</p>}
         </div>
         <div style={{ padding: "16px 24px", borderTop: "1px solid var(--ad-border)", flexShrink: 0 }}>
-          <button onClick={submit} disabled={busy} style={{ width: "100%", padding: 12, borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 14, fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
+          <button onClick={submit} disabled={busy} style={{ width: "100%", padding: 12, borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 14, fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
             {busy ? "Creating…" : "Create Promo Code"}
           </button>
         </div>
@@ -195,7 +195,7 @@ export function PromotionsAdminClient({ promos: initial }: { promos: Promotion[]
           <h1 style={{ fontSize: 22, fontWeight: 800, margin: "0 0 4px", color: "var(--ad-text)" }}>Promotions</h1>
           <p style={{ color: "var(--ad-muted)", fontSize: 13, margin: 0 }}>Percentage-off promo codes with one-per-customer enforcement</p>
         </div>
-        <button onClick={() => setCreateOpen(true)} style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>
+        <button onClick={() => setCreateOpen(true)} style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
           New Code
         </button>
@@ -208,7 +208,7 @@ export function PromotionsAdminClient({ promos: initial }: { promos: Promotion[]
           { label: "Active",       value: active },
           { label: "Total Uses",   value: totalUses },
         ].map(s => (
-          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "16px 20px", border: "1px solid var(--ad-border)", boxShadow: "0 1px 3px var(--paper-raised)" }}>
+          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: "16px 20px", border: "1px solid var(--ad-border)", boxShadow: "0 1px 3px var(--paper-raised)" }}>
             <p style={{ fontSize: 24, fontWeight: 800, margin: "0 0 4px", color: "var(--ad-text)" }}>{s.value}</p>
             <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--ad-muted2)", margin: 0 }}>{s.label}</p>
           </div>
@@ -216,7 +216,7 @@ export function PromotionsAdminClient({ promos: initial }: { promos: Promotion[]
       </div>
 
       {/* Table */}
-      <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", overflow: "hidden", boxShadow: "0 1px 3px var(--paper-raised)" }}>
+      <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", overflow: "hidden", boxShadow: "0 1px 3px var(--paper-raised)" }}>
         {promos.length === 0 ? (
           <p style={{ padding: "48px", textAlign: "center", color: "var(--ad-muted2)", fontSize: 14 }}>No promo codes yet. Create your first one!</p>
         ) : (
@@ -236,7 +236,7 @@ export function PromotionsAdminClient({ promos: initial }: { promos: Promotion[]
                 return (
                   <tr key={promo.id} style={{ borderTop: "1px solid var(--ad-border2)" }}>
                     <td style={{ padding: "14px 16px" }}>
-                      <span style={{ fontWeight: 800, fontSize: 14, letterSpacing: "0.06em", color: "var(--ad-text)", fontFamily: "monospace", background: "var(--ad-surface2)", padding: "2px 8px", borderRadius: 0, border: "1px solid var(--ad-border)" }}>
+                      <span style={{ fontWeight: 800, fontSize: 14, letterSpacing: "0.06em", color: "var(--ad-text)", fontFamily: "monospace", background: "var(--ad-surface2)", padding: "2px 8px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)" }}>
                         {promo.code}
                       </span>
                       {promo.one_per_customer && <span style={{ marginLeft: 6, fontSize: 10, color: "var(--ad-muted2)" }}>1x/customer</span>}
@@ -262,11 +262,11 @@ export function PromotionsAdminClient({ promos: initial }: { promos: Promotion[]
                     <td style={{ padding: "14px 16px" }}>
                       <div style={{ display: "flex", gap: 6 }}>
                         <button onClick={() => handleToggle(promo.id, !promo.active)}
-                          style={{ padding: "5px 10px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 700, cursor: "pointer", color: promo.active ? "var(--ink-muted)" : "var(--ok)" }}>
+                          style={{ padding: "5px 10px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 700, cursor: "pointer", color: promo.active ? "var(--ink-muted)" : "var(--ok)" }}>
                           {promo.active ? "Disable" : "Enable"}
                         </button>
                         <button onClick={() => handleDelete(promo)}
-                          style={{ padding: "5px 8px", borderRadius: 0, border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
+                          style={{ padding: "5px 8px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
                           ✕
                         </button>
                       </div>

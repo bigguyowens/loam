@@ -41,14 +41,14 @@ function CreateListForm({ onCreated }: { onCreated: () => void }) {
         required
         placeholder='e.g. "Balcony" or "Gifts"'
         style={{
-          flex: 1, padding: "9px 14px", borderRadius: 0, fontSize: 14,
+          flex: 1, padding: "9px 14px", borderRadius: "var(--radius)", fontSize: 14,
           border: "1px solid var(--color-border)", outline: "none", maxWidth: 360,
         }}
       />
       <button
         type="submit" disabled={pending}
         style={{
-          padding: "9px 20px", borderRadius: 0, border: "none",
+          padding: "9px 20px", borderRadius: "var(--radius)", border: "none",
           background: "var(--color-accent)", color: "var(--paper)",
           fontWeight: 700, fontSize: 14, cursor: pending ? "not-allowed" : "pointer",
         }}
@@ -99,7 +99,7 @@ function WishlistCard({ list, onUpdate }: { list: WishlistWithItems; onUpdate: (
   }
 
   return (
-    <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden" }}>
+    <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", overflow: "hidden" }}>
       {/* List header */}
       <div style={{ padding: "14px 20px", borderBottom: expanded ? "1px solid var(--color-border)" : "none", display: "flex", alignItems: "center", gap: 10 }}>
         <button
@@ -111,7 +111,7 @@ function WishlistCard({ list, onUpdate }: { list: WishlistWithItems; onUpdate: (
             <path strokeLinecap="round" strokeLinejoin="round" d="M1 1l4 4 4-4" />
           </svg>
           <span style={{ fontWeight: 700, fontSize: 15 }}>{list.name}</span>
-          <span style={{ fontSize: 12, color: "var(--color-muted)", background: "var(--rule)", borderRadius: 0, padding: "1px 8px" }}>
+          <span style={{ fontSize: 12, color: "var(--color-muted)", background: "var(--rule)", borderRadius: "var(--radius)", padding: "1px 8px" }}>
             {list.items.length} item{list.items.length !== 1 ? "s" : ""}
           </span>
         </button>
@@ -140,7 +140,7 @@ function WishlistCard({ list, onUpdate }: { list: WishlistWithItems; onUpdate: (
               }}>
                 {/* Image */}
                 <Link href={`/products/${item.slug}`}>
-                  <div style={{ position: "relative", width: 64, height: 64, borderRadius: 0, overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
+                  <div style={{ position: "relative", width: 64, height: 64, borderRadius: "var(--radius)", overflow: "hidden", flexShrink: 0, border: "1px solid var(--color-border)" }}>
                     <Image src={item.image} alt={item.name} fill style={{ objectFit: "cover" }} sizes="64px" />
                   </div>
                 </Link>
@@ -159,7 +159,7 @@ function WishlistCard({ list, onUpdate }: { list: WishlistWithItems; onUpdate: (
                   <button
                     onClick={() => handleAddToCart(item)}
                     style={{
-                      padding: "7px 14px", borderRadius: 0, border: "none",
+                      padding: "7px 14px", borderRadius: "var(--radius)", border: "none",
                       background: "var(--color-accent)", color: "var(--paper)",
                       fontSize: 12, fontWeight: 700, cursor: "pointer",
                     }}
@@ -170,7 +170,7 @@ function WishlistCard({ list, onUpdate }: { list: WishlistWithItems; onUpdate: (
                     onClick={() => handleRemove(item.product_id)}
                     disabled={removing === item.product_id}
                     style={{
-                      padding: "7px 10px", borderRadius: 0,
+                      padding: "7px 10px", borderRadius: "var(--radius)",
                       border: "1px solid var(--rule)", background: "var(--paper)",
                       color: "var(--ink-faint)", fontSize: 12, cursor: "pointer",
                     }}
@@ -187,7 +187,7 @@ function WishlistCard({ list, onUpdate }: { list: WishlistWithItems; onUpdate: (
                 <button
                   onClick={() => list.items.forEach(i => handleAddToCart(i))}
                   style={{
-                    padding: "8px 18px", borderRadius: 0, border: "none",
+                    padding: "8px 18px", borderRadius: "var(--radius)", border: "none",
                     background: "var(--color-foreground)", color: "var(--paper)",
                     fontSize: 13, fontWeight: 700, cursor: "pointer",
                   }}
@@ -216,13 +216,13 @@ export function WishlistPageClient({ lists: initialLists }: { lists: WishlistWit
       <CreateListForm onCreated={refresh} />
 
       {lists.length === 0 ? (
-        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "64px 24px", textAlign: "center" }}>
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--rule-firm)" strokeWidth={1.5} style={{ margin: "0 auto 16px" }}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
           <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 6 }}>No wishlists yet</p>
           <p style={{ color: "var(--color-muted)", fontSize: 14, marginBottom: 20 }}>Create a list above, then save products from any product page.</p>
-          <Link href="/products" style={{ padding: "9px 20px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>
+          <Link href="/products" style={{ padding: "9px 20px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>
             Browse Products
           </Link>
         </div>

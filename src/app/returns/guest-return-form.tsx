@@ -73,7 +73,7 @@ export function GuestReturnForm() {
   const stepLabels: Record<string, string> = { lookup: "Order Lookup", items: "Select Items", reason: "Reason", confirm: "Confirm" };
 
   return (
-    <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", overflow: "hidden" }}>
+    <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", overflow: "hidden" }}>
       {/* Step indicator */}
       {step !== "done" && (
         <div style={{ display: "flex", borderBottom: "1px solid var(--rule)" }}>
@@ -104,13 +104,13 @@ export function GuestReturnForm() {
               <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--ink)", margin: "0 0 6px" }}>Find your order</h2>
               <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: 0 }}>Enter the details from your order confirmation email.</p>
             </div>
-            {lookupError && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "10px 14px", fontSize: 13, color: "var(--bad)" }}>{lookupError}</div>}
+            {lookupError && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "10px 14px", fontSize: 13, color: "var(--bad)" }}>{lookupError}</div>}
             <div>
               <label style={{ display: "block", fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-muted)", marginBottom: 6 }}>Order Number</label>
               <input value={orderId} onChange={e => setOrderId(e.target.value.replace(/\D/g, ""))}
                 placeholder="e.g. 1042" type="text" inputMode="numeric"
                 onKeyDown={e => e.key === "Enter" && handleLookup()}
-                style={{ width: "100%", padding: "10px 14px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 15, fontWeight: 700, boxSizing: "border-box", outline: "none", color: "var(--ink)" }} />
+                style={{ width: "100%", padding: "10px 14px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 15, fontWeight: 700, boxSizing: "border-box", outline: "none", color: "var(--ink)" }} />
               <p style={{ fontSize: 11, color: "var(--ink-faint)", margin: "4px 0 0" }}>Found in your order confirmation email: "Order #1042"</p>
             </div>
             <div>
@@ -118,10 +118,10 @@ export function GuestReturnForm() {
               <input value={email} onChange={e => setEmail(e.target.value)}
                 placeholder="email used at checkout" type="email"
                 onKeyDown={e => e.key === "Enter" && handleLookup()}
-                style={{ width: "100%", padding: "10px 14px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 14, boxSizing: "border-box", outline: "none", color: "var(--ink)" }} />
+                style={{ width: "100%", padding: "10px 14px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 14, boxSizing: "border-box", outline: "none", color: "var(--ink)" }} />
             </div>
             <button onClick={handleLookup} disabled={isPending}
-              style={{ background: isPending ? "var(--ink-faint)" : "var(--color-accent)", border: "none", borderRadius: 0, padding: "13px", fontSize: 14, fontWeight: 800, color: "var(--paper)", cursor: isPending ? "not-allowed" : "pointer", width: "100%" }}>
+              style={{ background: isPending ? "var(--ink-faint)" : "var(--color-accent)", border: "none", borderRadius: "var(--radius)", padding: "13px", fontSize: 14, fontWeight: 800, color: "var(--paper)", cursor: isPending ? "not-allowed" : "pointer", width: "100%" }}>
               {isPending ? "Looking up order…" : "Find My Order →"}
             </button>
           </div>
@@ -138,15 +138,15 @@ export function GuestReturnForm() {
               const checked = (selectedItems[item.id] || 0) > 0;
               return (
                 <div key={item.id} onClick={() => toggleItem(item.id, item.quantity)} style={{
-                  display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 0,
+                  display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: "var(--radius)",
                   border: `1px solid ${checked ? "var(--color-accent)" : "var(--rule)"}`,
                   background: checked ? "var(--paper-sunk)" : "white", cursor: "pointer",
                   boxShadow: checked ? "0 0 0 2px color-mix(in srgb, var(--color-accent) 15%, transparent)" : "none", transition: "all 0.15s",
                 }}>
-                  <div style={{ width: 20, height: 20, borderRadius: 0, border: `2px solid ${checked ? "var(--color-accent)" : "var(--rule-firm)"}`, background: checked ? "var(--color-accent)" : "white", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <div style={{ width: 20, height: 20, borderRadius: "var(--radius)", border: `2px solid ${checked ? "var(--color-accent)" : "var(--rule-firm)"}`, background: checked ? "var(--color-accent)" : "white", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     {checked && <span style={{ color: "var(--paper)", fontSize: 12, fontWeight: 900 }}>✓</span>}
                   </div>
-                  <div style={{ position: "relative", width: 48, height: 48, borderRadius: 0, overflow: "hidden", flexShrink: 0, background: "var(--paper-raised)" }}>
+                  <div style={{ position: "relative", width: 48, height: 48, borderRadius: "var(--radius)", overflow: "hidden", flexShrink: 0, background: "var(--paper-raised)" }}>
                     <ProductImage src={item.image} alt={item.name} fill style={{ objectFit: "contain" }} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -156,10 +156,10 @@ export function GuestReturnForm() {
                   {checked && (
                     <div onClick={e => e.stopPropagation()} style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
                       <button onClick={() => setQty(item.id, (selectedItems[item.id] || 1) - 1, item.quantity)}
-                        style={{ width: 26, height: 26, borderRadius: 0, border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontWeight: 700 }}>−</button>
+                        style={{ width: 26, height: 26, borderRadius: "var(--radius)", border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontWeight: 700 }}>−</button>
                       <span style={{ fontWeight: 700, fontSize: 14, minWidth: 20, textAlign: "center" }}>{selectedItems[item.id]}</span>
                       <button onClick={() => setQty(item.id, (selectedItems[item.id] || 1) + 1, item.quantity)}
-                        style={{ width: 26, height: 26, borderRadius: 0, border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontWeight: 700 }}>+</button>
+                        style={{ width: 26, height: 26, borderRadius: "var(--radius)", border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontWeight: 700 }}>+</button>
                       <span style={{ fontSize: 11, color: "var(--ink-faint)" }}>of {item.quantity}</span>
                     </div>
                   )}
@@ -177,7 +177,7 @@ export function GuestReturnForm() {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {RETURN_REASONS.map(r => (
                   <button key={r} type="button" onClick={() => setOverallReason(r)} style={{
-                    padding: "7px 14px", borderRadius: 0, fontSize: 12, fontWeight: 600, cursor: "pointer",
+                    padding: "7px 14px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 600, cursor: "pointer",
                     border: `1px solid ${overallReason === r ? "var(--color-accent)" : "var(--rule)"}`,
                     background: overallReason === r ? "color-mix(in srgb, var(--color-accent) 8%, transparent)" : "white",
                     color: overallReason === r ? "var(--color-accent)" : "var(--ink-body)", transition: "all 0.15s",
@@ -188,7 +188,7 @@ export function GuestReturnForm() {
             <div>
               <label style={{ display: "block", fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-muted)", marginBottom: 6 }}>Additional notes (optional)</label>
               <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3} placeholder="Describe the issue in more detail..."
-                style={{ width: "100%", padding: "10px 12px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, resize: "vertical", boxSizing: "border-box", color: "var(--ink)", outline: "none" }} />
+                style={{ width: "100%", padding: "10px 12px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, resize: "vertical", boxSizing: "border-box", color: "var(--ink)", outline: "none" }} />
             </div>
           </div>
         )}
@@ -196,8 +196,8 @@ export function GuestReturnForm() {
         {/* ── Step: Confirm ── */}
         {step === "confirm" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {submitError && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "10px 14px", fontSize: 13, color: "var(--bad)" }}>{submitError}</div>}
-            <div style={{ background: "var(--paper-raised)", borderRadius: 0, padding: "14px 16px", border: "1px solid var(--rule)" }}>
+            {submitError && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "10px 14px", fontSize: 13, color: "var(--bad)" }}>{submitError}</div>}
+            <div style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: "14px 16px", border: "1px solid var(--rule)" }}>
               <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-muted)", margin: "0 0 10px" }}>Items to Return</p>
               {orderItems.filter(i => (selectedItems[i.id] || 0) > 0).map(item => (
                 <div key={item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, padding: "5px 0", borderBottom: "1px solid var(--rule)" }}>
@@ -210,11 +210,11 @@ export function GuestReturnForm() {
                 <span style={{ color: "var(--color-accent)" }}>{fmt(refundEstimate)}</span>
               </div>
             </div>
-            <div style={{ background: "var(--paper-raised)", borderRadius: 0, padding: "12px 16px", border: "1px solid var(--rule)", fontSize: 13 }}>
+            <div style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: "12px 16px", border: "1px solid var(--rule)", fontSize: 13 }}>
               <span style={{ fontWeight: 700, color: "var(--ink-muted)" }}>Reason: </span>{overallReason}
               {notes && <p style={{ fontSize: 12, color: "var(--ink-muted)", margin: "4px 0 0", fontStyle: "italic" }}>{notes}</p>}
             </div>
-            <div style={{ background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: 0, padding: "12px 14px", fontSize: 13, color: "var(--warn)" }}>
+            <div style={{ background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: "var(--radius)", padding: "12px 14px", fontSize: 13, color: "var(--warn)" }}>
               ⓘ A confirmation will be sent to <strong>{email}</strong>. Refunds are processed within 3–5 business days once your return is received and inspected.
             </div>
           </div>
@@ -227,13 +227,13 @@ export function GuestReturnForm() {
             <h2 style={{ fontSize: 22, fontWeight: 900, color: "var(--ink)", margin: "0 0 8px" }}>Return Requested!</h2>
             <p style={{ fontSize: 15, color: "var(--ink-muted)", margin: "0 0 6px" }}>Your return request <strong style={{ color: "var(--ink)" }}>#{returnId}</strong> has been submitted.</p>
             <p style={{ fontSize: 13, color: "var(--ink-faint)", margin: "0 0 28px" }}>Our team will review it and contact you at <strong>{email}</strong> within 1–2 business days.</p>
-            <div style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: 0, padding: "16px 20px", display: "inline-block", marginBottom: 28, textAlign: "left" }}>
+            <div style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: "16px 20px", display: "inline-block", marginBottom: 28, textAlign: "left" }}>
               <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-faint)", margin: "0 0 6px" }}>Your Return ID</p>
               <p style={{ fontSize: 28, fontWeight: 900, color: "var(--color-accent)", margin: 0, letterSpacing: "0.05em" }}>#{returnId}</p>
               <p style={{ fontSize: 11, color: "var(--ink-faint)", margin: "4px 0 0" }}>Save this for your records</p>
             </div>
             <div>
-              <a href="/" style={{ display: "inline-block", background: "var(--color-accent)", color: "var(--paper)", borderRadius: 0, padding: "11px 28px", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
+              <a href="/" style={{ display: "inline-block", background: "var(--color-accent)", color: "var(--paper)", borderRadius: "var(--radius)", padding: "11px 28px", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
                 Back to Shop
               </a>
             </div>
@@ -249,24 +249,24 @@ export function GuestReturnForm() {
           </div>
           <div style={{ display: "flex", gap: 10 }}>
             <button onClick={() => { setSubmitError(""); setStep(step === "confirm" ? "reason" : step === "reason" ? "items" : "lookup"); }}
-              style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: "9px 18px", fontSize: 13, fontWeight: 600, color: "var(--ink-body)", cursor: "pointer" }}>
+              style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: "9px 18px", fontSize: 13, fontWeight: 600, color: "var(--ink-body)", cursor: "pointer" }}>
               Back
             </button>
             {step === "items" && (
               <button disabled={selectedCount === 0} onClick={() => setStep("reason")}
-                style={{ background: selectedCount > 0 ? "var(--color-accent)" : "var(--rule)", border: "none", borderRadius: 0, padding: "9px 22px", fontSize: 13, fontWeight: 700, color: selectedCount > 0 ? "white" : "var(--ink-faint)", cursor: selectedCount > 0 ? "pointer" : "not-allowed" }}>
+                style={{ background: selectedCount > 0 ? "var(--color-accent)" : "var(--rule)", border: "none", borderRadius: "var(--radius)", padding: "9px 22px", fontSize: 13, fontWeight: 700, color: selectedCount > 0 ? "white" : "var(--ink-faint)", cursor: selectedCount > 0 ? "pointer" : "not-allowed" }}>
                 Next: Reason →
               </button>
             )}
             {step === "reason" && (
               <button disabled={!overallReason} onClick={() => setStep("confirm")}
-                style={{ background: overallReason ? "var(--color-accent)" : "var(--rule)", border: "none", borderRadius: 0, padding: "9px 22px", fontSize: 13, fontWeight: 700, color: overallReason ? "white" : "var(--ink-faint)", cursor: overallReason ? "pointer" : "not-allowed" }}>
+                style={{ background: overallReason ? "var(--color-accent)" : "var(--rule)", border: "none", borderRadius: "var(--radius)", padding: "9px 22px", fontSize: 13, fontWeight: 700, color: overallReason ? "white" : "var(--ink-faint)", cursor: overallReason ? "pointer" : "not-allowed" }}>
                 Review Return →
               </button>
             )}
             {step === "confirm" && (
               <button onClick={handleSubmit} disabled={isPending}
-                style={{ background: isPending ? "var(--ink-faint)" : "var(--color-accent)", border: "none", borderRadius: 0, padding: "9px 22px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: isPending ? "not-allowed" : "pointer" }}>
+                style={{ background: isPending ? "var(--ink-faint)" : "var(--color-accent)", border: "none", borderRadius: "var(--radius)", padding: "9px 22px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: isPending ? "not-allowed" : "pointer" }}>
                 {isPending ? "Submitting…" : "Submit Return Request"}
               </button>
             )}

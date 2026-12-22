@@ -5,6 +5,7 @@
 @import "../styles/home.css";
 @import "../styles/chrome.css";
 @import "../styles/catalogue.css";
+@import "../styles/skins.css";
 
 html { scroll-behavior: smooth; }
 

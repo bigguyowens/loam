@@ -26,7 +26,7 @@ function EditableNumber({ value, onSave, prefix = "" }: { value: number; onSave:
       onChange={e => setDraft(e.target.value)}
       onBlur={() => { setEditing(false); const n = parseFloat(draft); if (!isNaN(n)) onSave(n); else setDraft(String(value)); }}
       onKeyDown={e => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); if (e.key === "Escape") { setEditing(false); setDraft(String(value)); } }}
-      style={{ width: 80, padding: "3px 6px", borderRadius: 0, border: "1px solid var(--color-accent)", fontSize: 13, outline: "none", textAlign: "right" }}
+      style={{ width: 80, padding: "3px 6px", borderRadius: "var(--radius)", border: "1px solid var(--color-accent)", fontSize: 13, outline: "none", textAlign: "right" }}
     />
   );
   return (
@@ -69,7 +69,7 @@ function ProductDrawer({ product, onClose, onSave }: {
     <div style={{ gridColumn: half ? "span 1" : "span 2" }}>
       <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>{label}</label>
       <input type={type} value={draft[key as keyof typeof draft] as string ?? ""} onChange={e => set(key, e.target.value)}
-        style={{ width: "100%", padding: "8px 10px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
+        style={{ width: "100%", padding: "8px 10px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
     </div>
   );
 
@@ -90,7 +90,7 @@ function ProductDrawer({ product, onClose, onSave }: {
         {/* Header */}
         <div style={{ padding: "20px 24px", borderBottom: "1px solid var(--paper-sunk)", display: "flex", alignItems: "flex-start", gap: 12, flexShrink: 0 }}>
           {product.image && (
-            <div style={{ position: "relative", width: 56, height: 56, borderRadius: 0, overflow: "hidden", flexShrink: 0, background: "var(--paper-raised)" }}>
+            <div style={{ position: "relative", width: 56, height: 56, borderRadius: "var(--radius)", overflow: "hidden", flexShrink: 0, background: "var(--paper-raised)" }}>
               <Image src={product.image} alt={product.name} fill style={{ objectFit: "cover" }} sizes="56px" />
             </div>
           )}
@@ -111,7 +111,7 @@ function ProductDrawer({ product, onClose, onSave }: {
           {product.gallery?.length > 0 && (
             <div style={{ display: "flex", gap: 8, marginBottom: 24, overflowX: "auto", paddingBottom: 4 }}>
               {[product.image, ...product.gallery].filter(Boolean).map((src, i) => (
-                <div key={i} style={{ position: "relative", width: 72, height: 72, borderRadius: 0, overflow: "hidden", flexShrink: 0, border: "1px solid var(--rule)" }}>
+                <div key={i} style={{ position: "relative", width: 72, height: 72, borderRadius: "var(--radius)", overflow: "hidden", flexShrink: 0, border: "1px solid var(--rule)" }}>
                   <Image src={src} alt="" fill style={{ objectFit: "cover" }} sizes="72px" />
                 </div>
               ))}
@@ -135,7 +135,7 @@ function ProductDrawer({ product, onClose, onSave }: {
             {/* Featured toggle */}
             <div style={{ gridColumn: "span 2" }}>
               <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 6 }}>Featured</label>
-              <button onClick={() => set("featured", !draft.featured)} style={{ padding: "8px 18px", borderRadius: 0, border: "1px solid var(--rule)", cursor: "pointer", fontSize: 13, fontWeight: 600, background: draft.featured ? "var(--paper-sunk)" : "white", color: draft.featured ? "var(--color-accent)" : "var(--ink-muted)" }}>
+              <button onClick={() => set("featured", !draft.featured)} style={{ padding: "8px 18px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", cursor: "pointer", fontSize: 13, fontWeight: 600, background: draft.featured ? "var(--paper-sunk)" : "white", color: draft.featured ? "var(--color-accent)" : "var(--ink-muted)" }}>
                 {draft.featured ? "★ Featured — click to unfeature" : "☆ Not Featured — click to feature"}
               </button>
             </div>
@@ -144,36 +144,36 @@ function ProductDrawer({ product, onClose, onSave }: {
             <div style={{ gridColumn: "span 2" }}>
               <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>Description</label>
               <textarea value={draft.description ?? ""} onChange={e => set("description", e.target.value)} rows={4}
-                style={{ width: "100%", padding: "8px 10px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, outline: "none", resize: "vertical", boxSizing: "border-box" }} />
+                style={{ width: "100%", padding: "8px 10px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, outline: "none", resize: "vertical", boxSizing: "border-box" }} />
             </div>
 
             {/* Tags */}
             <div style={{ gridColumn: "span 2" }}>
               <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>Tags <span style={{ fontWeight: 400, textTransform: "none" }}>(comma-separated)</span></label>
               <input value={typeof draft.tags === "string" ? draft.tags : (draft.tags as string[]).join(", ")} onChange={e => set("tags", e.target.value)}
-                style={{ width: "100%", padding: "8px 10px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
+                style={{ width: "100%", padding: "8px 10px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
             </div>
 
             {/* Image URL */}
             <div style={{ gridColumn: "span 2" }}>
               <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>Primary Image URL</label>
               <input value={draft.image ?? ""} onChange={e => set("image", e.target.value)}
-                style={{ width: "100%", padding: "8px 10px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
+                style={{ width: "100%", padding: "8px 10px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
             </div>
 
             {/* Slug (read-only) */}
             <div style={{ gridColumn: "span 2" }}>
               <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>Slug <span style={{ fontWeight: 400, textTransform: "none", color: "var(--ink-faint)" }}>(auto-generated, read-only)</span></label>
               <input value={product.slug} readOnly
-                style={{ width: "100%", padding: "8px 10px", borderRadius: 0, border: "1px solid var(--paper-sunk)", fontSize: 12, fontFamily: "monospace", background: "var(--paper-raised)", color: "var(--ink-faint)", boxSizing: "border-box" }} />
+                style={{ width: "100%", padding: "8px 10px", borderRadius: "var(--radius)", border: "1px solid var(--paper-sunk)", fontSize: 12, fontFamily: "monospace", background: "var(--paper-raised)", color: "var(--ink-faint)", boxSizing: "border-box" }} />
             </div>
           </div>
         </div>
 
         {/* Footer */}
         <div style={{ padding: "16px 24px", borderTop: "1px solid var(--paper-sunk)", display: "flex", gap: 10, justifyContent: "flex-end", flexShrink: 0, background: "var(--paper)" }}>
-          <button onClick={onClose} style={{ padding: "9px 20px", borderRadius: 0, border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Cancel</button>
-          <button onClick={handleSave} disabled={saving} style={{ padding: "9px 24px", borderRadius: 0, border: "none", background: saved ? "var(--ok)" : "var(--color-accent)", color: "var(--paper)", cursor: saving ? "not-allowed" : "pointer", fontSize: 13, fontWeight: 700, opacity: saving ? 0.8 : 1, minWidth: 100 }}>
+          <button onClick={onClose} style={{ padding: "9px 20px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Cancel</button>
+          <button onClick={handleSave} disabled={saving} style={{ padding: "9px 24px", borderRadius: "var(--radius)", border: "none", background: saved ? "var(--ok)" : "var(--color-accent)", color: "var(--paper)", cursor: saving ? "not-allowed" : "pointer", fontSize: 13, fontWeight: 700, opacity: saving ? 0.8 : 1, minWidth: 100 }}>
             {saving ? "Saving…" : saved ? "✓ Saved!" : "Save Changes"}
           </button>
         </div>
@@ -208,13 +208,13 @@ function AddProductModal({ onClose, onAdded }: { onClose: () => void; onAdded: (
     <div>
       <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>{label}</label>
       <input type={type} value={form[key as keyof typeof form] as string} onChange={e => set(key, e.target.value)} placeholder={placeholder}
-        style={{ width: "100%", padding: "8px 10px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
+        style={{ width: "100%", padding: "8px 10px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
     </div>
   );
 
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-      <div style={{ background: "var(--paper)", borderRadius: 0, padding: 28, width: "100%", maxWidth: 640, maxHeight: "90vh", overflowY: "auto" }}>
+      <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: 28, width: "100%", maxWidth: 640, maxHeight: "90vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, margin: 0 }}>Add New Product</h2>
           <button onClick={onClose} style={{ border: "none", background: "none", cursor: "pointer", fontSize: 20, color: "var(--ink-faint)" }}>✕</button>
@@ -231,7 +231,7 @@ function AddProductModal({ onClose, onAdded }: { onClose: () => void; onAdded: (
           {field("Inventory", "inventory", "number", "0")}
           <div>
             <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>Featured</label>
-            <button onClick={() => set("featured", !form.featured)} style={{ padding: "8px 16px", borderRadius: 0, border: "1px solid var(--rule)", cursor: "pointer", fontSize: 13, fontWeight: 600, background: form.featured ? "var(--paper-sunk)" : "white", color: form.featured ? "var(--color-accent)" : "var(--ink-muted)" }}>
+            <button onClick={() => set("featured", !form.featured)} style={{ padding: "8px 16px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", cursor: "pointer", fontSize: 13, fontWeight: 600, background: form.featured ? "var(--paper-sunk)" : "white", color: form.featured ? "var(--color-accent)" : "var(--ink-muted)" }}>
               {form.featured ? "★ Featured" : "☆ Not Featured"}
             </button>
           </div>
@@ -239,7 +239,7 @@ function AddProductModal({ onClose, onAdded }: { onClose: () => void; onAdded: (
         <div style={{ marginTop: 14 }}>
           <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", display: "block", marginBottom: 4 }}>Description</label>
           <textarea value={form.description} onChange={e => set("description", e.target.value)} rows={3} placeholder="Product description..."
-            style={{ width: "100%", padding: "8px 10px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, outline: "none", resize: "vertical", boxSizing: "border-box" }} />
+            style={{ width: "100%", padding: "8px 10px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, outline: "none", resize: "vertical", boxSizing: "border-box" }} />
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 14 }}>
           {field("Tags (comma-separated)", "tags", "text", "drill, cordless, 18v")}
@@ -249,8 +249,8 @@ function AddProductModal({ onClose, onAdded }: { onClose: () => void; onAdded: (
         </div>
         {error && <p style={{ marginTop: 12, color: "var(--bad)", fontSize: 13, fontWeight: 600 }}>⚠ {error}</p>}
         <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginTop: 20 }}>
-          <button onClick={onClose} style={{ padding: "9px 20px", borderRadius: 0, border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Cancel</button>
-          <button onClick={submit} disabled={saving} style={{ padding: "9px 20px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", cursor: saving ? "not-allowed" : "pointer", fontSize: 13, fontWeight: 700, opacity: saving ? 0.7 : 1 }}>
+          <button onClick={onClose} style={{ padding: "9px 20px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Cancel</button>
+          <button onClick={submit} disabled={saving} style={{ padding: "9px 20px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", cursor: saving ? "not-allowed" : "pointer", fontSize: 13, fontWeight: 700, opacity: saving ? 0.7 : 1 }}>
             {saving ? "Saving..." : "Add Product"}
           </button>
         </div>
@@ -283,21 +283,21 @@ function BulkImportModal({ onClose, onImported }: { onClose: () => void; onImpor
 
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-      <div style={{ background: "var(--paper)", borderRadius: 0, padding: 28, width: "100%", maxWidth: 520 }}>
+      <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: 28, width: "100%", maxWidth: 520 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, margin: 0 }}>Bulk Import Products</h2>
           <button onClick={onClose} style={{ border: "none", background: "none", cursor: "pointer", fontSize: 20, color: "var(--ink-faint)" }}>✕</button>
         </div>
-        <div style={{ background: "var(--paper-raised)", borderRadius: 0, padding: 16, marginBottom: 20, border: "1px solid var(--rule)" }}>
+        <div style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: 16, marginBottom: 20, border: "1px solid var(--rule)" }}>
           <p style={{ fontSize: 13, fontWeight: 700, margin: "0 0 6px" }}>Step 1 — Download the template</p>
           <p style={{ fontSize: 12, color: "var(--ink-muted)", margin: "0 0 12px" }}>Fill in your products using the Excel template. See the Instructions tab for guidance.</p>
-          <a className="on-dark" href="/api/admin/products/sample" download style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: 0, background: "var(--ink)", color: "var(--paper)", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+          <a className="on-dark" href="/api/admin/products/sample" download style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: "var(--radius)", background: "var(--ink)", color: "var(--paper)", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
             ⬇ Download Template
           </a>
         </div>
         <div style={{ marginBottom: 20 }}>
           <p style={{ fontSize: 13, fontWeight: 700, margin: "0 0 6px" }}>Step 2 — Upload your file</p>
-          <div onClick={() => fileRef.current?.click()} style={{ border: "2px dashed var(--rule)", borderRadius: 0, padding: "24px", textAlign: "center", cursor: "pointer", background: file ? "var(--ok-bg)" : "white", borderColor: file ? "var(--ok)" : "var(--rule)" }}>
+          <div onClick={() => fileRef.current?.click()} style={{ border: "2px dashed var(--rule)", borderRadius: "var(--radius)", padding: "24px", textAlign: "center", cursor: "pointer", background: file ? "var(--ok-bg)" : "white", borderColor: file ? "var(--ok)" : "var(--rule)" }}>
             <p style={{ fontSize: 24, margin: "0 0 6px" }}>📊</p>
             <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink-body)", margin: 0 }}>{file ? file.name : "Click to select .xlsx file"}</p>
             {file && <p style={{ fontSize: 11, color: "var(--ok)", margin: "4px 0 0", fontWeight: 700 }}>✓ File ready</p>}
@@ -305,7 +305,7 @@ function BulkImportModal({ onClose, onImported }: { onClose: () => void; onImpor
           <input ref={fileRef} type="file" accept=".xlsx,.xls" style={{ display: "none" }} onChange={e => setFile(e.target.files?.[0] ?? null)} />
         </div>
         {result && (
-          <div style={{ background: result.inserted > 0 ? "var(--ok-bg)" : "var(--bad-bg)", borderRadius: 0, padding: 16, marginBottom: 16, border: `1px solid ${result.inserted > 0 ? "var(--ok)" : "var(--bad-bg)"}` }}>
+          <div style={{ background: result.inserted > 0 ? "var(--ok-bg)" : "var(--bad-bg)", borderRadius: "var(--radius)", padding: 16, marginBottom: 16, border: `1px solid ${result.inserted > 0 ? "var(--ok)" : "var(--bad-bg)"}` }}>
             <p style={{ fontWeight: 700, fontSize: 14, margin: "0 0 8px", color: result.inserted > 0 ? "var(--ok)" : "var(--bad)" }}>
               {result.inserted > 0 ? `✓ Imported ${result.inserted} of ${result.total} products` : "No products imported"}
             </p>
@@ -315,8 +315,8 @@ function BulkImportModal({ onClose, onImported }: { onClose: () => void; onImpor
         )}
         {error && <p style={{ color: "var(--bad)", fontSize: 13, fontWeight: 600, marginBottom: 12 }}>⚠ {error}</p>}
         <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
-          <button onClick={onClose} style={{ padding: "9px 20px", borderRadius: 0, border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Close</button>
-          <button onClick={handleImport} disabled={!file || uploading} style={{ padding: "9px 20px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", cursor: (!file || uploading) ? "not-allowed" : "pointer", fontSize: 13, fontWeight: 700, opacity: (!file || uploading) ? 0.6 : 1 }}>
+          <button onClick={onClose} style={{ padding: "9px 20px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Close</button>
+          <button onClick={handleImport} disabled={!file || uploading} style={{ padding: "9px 20px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", cursor: (!file || uploading) ? "not-allowed" : "pointer", fontSize: 13, fontWeight: 700, opacity: (!file || uploading) ? 0.6 : 1 }}>
             {uploading ? "Importing..." : "Import Products"}
           </button>
         </div>
@@ -365,26 +365,26 @@ export function AdminProductsClient({ products: initial }: { products: Product[]
         />
       )}
 
-      <div style={{ background: "var(--paper)", borderRadius: 0, overflow: "hidden" }}>
+      <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", overflow: "hidden" }}>
         {/* Toolbar */}
         <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--paper-sunk)", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name, brand, SKU..."
-            style={{ padding: "7px 12px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, width: 220, outline: "none" }} />
+            style={{ padding: "7px 12px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, width: 220, outline: "none" }} />
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            <button onClick={() => setFilter("low-stock")} style={{ padding: "5px 12px", borderRadius: 0, fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer", background: filter === "low-stock" ? "var(--bad-bg)" : "var(--paper-sunk)", color: filter === "low-stock" ? "var(--bad)" : "var(--ink-muted)" }}>
+            <button onClick={() => setFilter("low-stock")} style={{ padding: "5px 12px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer", background: filter === "low-stock" ? "var(--bad-bg)" : "var(--paper-sunk)", color: filter === "low-stock" ? "var(--bad)" : "var(--ink-muted)" }}>
               ⚠ Low Stock
             </button>
             {categories.map(c => (
-              <button key={c} onClick={() => setFilter(c)} style={{ padding: "5px 12px", borderRadius: 0, fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer", background: filter === c ? "var(--ink)" : "var(--paper-sunk)", color: filter === c ? "white" : "var(--ink-muted)" }}>
+              <button key={c} onClick={() => setFilter(c)} style={{ padding: "5px 12px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer", background: filter === c ? "var(--ink)" : "var(--paper-sunk)", color: filter === c ? "white" : "var(--ink-muted)" }}>
                 {c === "all" ? "All" : c}
               </button>
             ))}
           </div>
           <span style={{ marginLeft: "auto", fontSize: 12, color: "var(--ink-faint)" }}>{filtered.length} products</span>
-          <button onClick={() => setShowBulk(true)} style={{ padding: "7px 14px", borderRadius: 0, border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 12, fontWeight: 700, color: "var(--ink-body)" }}>
+          <button onClick={() => setShowBulk(true)} style={{ padding: "7px 14px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", background: "var(--paper)", cursor: "pointer", fontSize: 12, fontWeight: 700, color: "var(--ink-body)" }}>
             📊 Bulk Import
           </button>
-          <button onClick={() => setShowAdd(true)} style={{ padding: "7px 14px", borderRadius: 0, border: "none", background: "var(--color-accent)", cursor: "pointer", fontSize: 12, fontWeight: 700, color: "var(--paper)" }}>
+          <button onClick={() => setShowAdd(true)} style={{ padding: "7px 14px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", cursor: "pointer", fontSize: 12, fontWeight: 700, color: "var(--paper)" }}>
             + Add Product
           </button>
         </div>
@@ -426,12 +426,12 @@ export function AdminProductsClient({ products: initial }: { products: Product[]
                     <EditableNumber value={p.inventory} onSave={v => quickSave(p.id, { inventory: Math.round(v) })} />
                   </td>
                   <td style={{ padding: "12px 16px" }} onClick={e => e.stopPropagation()}>
-                    <button onClick={() => quickSave(p.id, { featured: !p.featured })} style={{ padding: "4px 12px", borderRadius: 0, border: "none", cursor: "pointer", fontSize: 11, fontWeight: 700, background: p.featured ? "var(--paper-sunk)" : "var(--paper-sunk)", color: p.featured ? "var(--color-accent)" : "var(--ink-faint)" }}>
+                    <button onClick={() => quickSave(p.id, { featured: !p.featured })} style={{ padding: "4px 12px", borderRadius: "var(--radius)", border: "none", cursor: "pointer", fontSize: 11, fontWeight: 700, background: p.featured ? "var(--paper-sunk)" : "var(--paper-sunk)", color: p.featured ? "var(--color-accent)" : "var(--ink-faint)" }}>
                       {p.featured ? "★ Featured" : "☆ No"}
                     </button>
                   </td>
                   <td style={{ padding: "12px 16px" }}>
-                    <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, background: stockStyle.bg, color: stockStyle.color }}>
+                    <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, background: stockStyle.bg, color: stockStyle.color }}>
                       {stockLevel === "out" ? "Out of Stock" : stockLevel === "critical" ? "Critical" : stockLevel === "low" ? "Low" : "In Stock"}
                     </span>
                   </td>

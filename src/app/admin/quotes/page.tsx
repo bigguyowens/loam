@@ -47,7 +47,7 @@ export default async function AdminQuotesPage() {
           <p style={{ fontSize: 13, color: "var(--ad-muted2)", margin: "4px 0 0" }}>Custom pricing proposals for customers</p>
         </div>
         <Link href="/admin/quotes/new" style={{
-          padding: "9px 18px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)",
+          padding: "9px 18px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)",
           fontWeight: 700, fontSize: 14, textDecoration: "none",
         }}>
           + New Quote
@@ -63,7 +63,7 @@ export default async function AdminQuotesPage() {
           { label: "Accepted", value: counts.accepted, color: "var(--ok)" },
           { label: "Declined", value: counts.declined, color: "var(--bad)" },
         ].map(s => (
-          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "16px 20px", textAlign: "center" }}>
+          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: "16px 20px", textAlign: "center" }}>
             <p style={{ fontSize: 24, fontWeight: 800, margin: "0 0 4px", color: s.color }}>{s.value}</p>
             <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ad-muted2)", margin: 0 }}>{s.label}</p>
           </div>
@@ -71,7 +71,7 @@ export default async function AdminQuotesPage() {
       </div>
 
       {/* Table */}
-      <div style={{ background: "var(--ad-surface)", borderRadius: 0, overflow: "hidden" }}>
+      <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", overflow: "hidden" }}>
         {quotes.length === 0 ? (
           <div style={{ padding: "60px 20px", textAlign: "center" }}>
             <p style={{ color: "var(--ad-muted2)", fontSize: 15, margin: "0 0 16px" }}>No quotes yet</p>
@@ -100,7 +100,7 @@ export default async function AdminQuotesPage() {
                     <td style={{ padding: "12px 16px", color: "var(--ad-muted)" }}>{q.item_count}</td>
                     <td style={{ padding: "12px 16px", fontWeight: 700 }}>${Number(q.total_quoted).toFixed(2)}</td>
                     <td style={{ padding: "12px 16px" }}>
-                      <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "var(--warn-bg)" : ss.bg, color: isExpired ? "var(--warn)" : ss.color }}>
+                      <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "var(--warn-bg)" : ss.bg, color: isExpired ? "var(--warn)" : ss.color }}>
                         {isExpired ? "expired" : q.status}
                       </span>
                     </td>

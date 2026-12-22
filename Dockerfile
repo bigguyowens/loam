@@ -15,10 +15,10 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Next reads NEXT_PUBLIC_* at build time and inlines them into client code,
-# so it has to be present here, not only at runtime.
-ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
-ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+# Nothing is baked in here on purpose. SITE_URL, DEMO_MODE and the rest are
+# read at request time, so one image serves the public demo and a private
+# install alike. A NEXT_PUBLIC_ variable would be inlined at build instead,
+# and the person running the image could not override it.
 
 # The build only renders pages; nothing here touches a real database.
 ENV NEXT_TELEMETRY_DISABLED=1

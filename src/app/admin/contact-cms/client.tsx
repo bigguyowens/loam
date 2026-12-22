@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { ContactCMS, ContactHero, ContactForm, QuickContact, HoursRow, Location } from "@/app/actions/contact-cms";
 import { saveHero, saveForm, saveQuickContacts, saveHours, saveLocations } from "@/app/actions/contact-cms";
 
-const inp: React.CSSProperties = { width: "100%", padding: "8px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" };
+const inp: React.CSSProperties = { width: "100%", padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" };
 const lbl: React.CSSProperties = { fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ad-muted)", display: "block", marginBottom: 4 };
 
 function Section({ title, children, onSave, saving, saved, error }: {
@@ -13,14 +13,14 @@ function Section({ title, children, onSave, saving, saved, error }: {
   onSave: () => void; saving: boolean; saved: boolean; error: string;
 }) {
   return (
-    <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", overflow: "hidden", boxShadow: "0 1px 3px var(--paper-raised)" }}>
+    <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", overflow: "hidden", boxShadow: "0 1px 3px var(--paper-raised)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", borderBottom: "1px solid var(--ad-border2)", background: "var(--ad-surface2)" }}>
         <span style={{ fontSize: 14, fontWeight: 800, color: "var(--ad-text)" }}>{title}</span>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {saved  && <span style={{ fontSize: 12, color: "var(--ok)", fontWeight: 600 }}>✓ Saved</span>}
           {error  && <span style={{ fontSize: 12, color: "var(--bad)", fontWeight: 600 }}>{error}</span>}
           <button onClick={onSave} disabled={saving}
-            style={{ padding: "7px 20px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
+            style={{ padding: "7px 20px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
             {saving ? "Saving…" : "Save"}
           </button>
         </div>
@@ -98,11 +98,11 @@ function FormSection({ initial }: { initial: ContactForm }) {
               <div key={i} style={{ display: "flex", gap: 8, alignItems: "center" }}>
                 <span style={{ fontSize: 12, color: "var(--ad-muted2)", width: 18, textAlign: "right", flexShrink: 0 }}>{i + 1}.</span>
                 <input value={r} onChange={e => setReason(i, e.target.value)} style={{ ...inp, flex: 1 }} />
-                <button onClick={() => removeReason(i)} style={{ padding: "6px 10px", borderRadius: 0, border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>✕</button>
+                <button onClick={() => removeReason(i)} style={{ padding: "6px 10px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>✕</button>
               </div>
             ))}
           </div>
-          <button onClick={addReason} style={{ marginTop: 8, padding: "6px 14px", borderRadius: 0, border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)" }}>
+          <button onClick={addReason} style={{ marginTop: 8, padding: "6px 14px", borderRadius: "var(--radius)", border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)" }}>
             + Add Option
           </button>
         </div>
@@ -138,15 +138,15 @@ function QuickContactsSection({ initial }: { initial: QuickContact[] }) {
     <Section title="Quick Contacts" onSave={save} saving={saving} saved={saved} error={error}>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {items.map((item, i) => (
-          <div key={i} style={{ display: "grid", gridTemplateColumns: "48px 1fr 1fr 1fr auto", gap: 8, alignItems: "center", background: "var(--ad-surface2)", borderRadius: 0, padding: "10px 12px", border: "1px solid var(--ad-border)" }}>
+          <div key={i} style={{ display: "grid", gridTemplateColumns: "48px 1fr 1fr 1fr auto", gap: 8, alignItems: "center", background: "var(--ad-surface2)", borderRadius: "var(--radius)", padding: "10px 12px", border: "1px solid var(--ad-border)" }}>
             <input value={item.icon} onChange={e => setItem(i, "icon", e.target.value)} style={{ ...inp, textAlign: "center", fontSize: 18, padding: "6px 4px" }} />
             <div><label style={{ ...lbl, marginBottom: 2 }}>Label</label><input value={item.label} onChange={e => setItem(i, "label", e.target.value)} style={inp} /></div>
             <div><label style={{ ...lbl, marginBottom: 2 }}>Display Value</label><input value={item.value} onChange={e => setItem(i, "value", e.target.value)} style={inp} /></div>
             <div><label style={{ ...lbl, marginBottom: 2 }}>Link (href)</label><input value={item.href} onChange={e => setItem(i, "href", e.target.value)} placeholder="tel:, mailto:, or #" style={inp} /></div>
-            <button onClick={() => remove(i)} style={{ padding: "6px 10px", borderRadius: 0, border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer", marginTop: 16 }}>✕</button>
+            <button onClick={() => remove(i)} style={{ padding: "6px 10px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer", marginTop: 16 }}>✕</button>
           </div>
         ))}
-        <button onClick={add} style={{ padding: "8px 14px", borderRadius: 0, border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)", alignSelf: "flex-start" }}>
+        <button onClick={add} style={{ padding: "8px 14px", borderRadius: "var(--radius)", border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)", alignSelf: "flex-start" }}>
           + Add Contact
         </button>
       </div>
@@ -183,10 +183,10 @@ function HoursSection({ initial }: { initial: HoursRow[] }) {
           <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: 8, alignItems: "center" }}>
             <input value={row.day} onChange={e => setRow(i, "day", e.target.value)} placeholder="e.g. Monday – Friday" style={inp} />
             <input value={row.hours} onChange={e => setRow(i, "hours", e.target.value)} placeholder='e.g. 6:00am – 6:00pm MST or "Closed"' style={inp} />
-            <button onClick={() => remove(i)} style={{ padding: "7px 10px", borderRadius: 0, border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>✕</button>
+            <button onClick={() => remove(i)} style={{ padding: "7px 10px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>✕</button>
           </div>
         ))}
-        <button onClick={add} style={{ marginTop: 4, padding: "6px 14px", borderRadius: 0, border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)", alignSelf: "flex-start" }}>
+        <button onClick={add} style={{ marginTop: 4, padding: "6px 14px", borderRadius: "var(--radius)", border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)", alignSelf: "flex-start" }}>
           + Add Row
         </button>
         <p style={{ fontSize: 11, color: "var(--ad-muted2)", margin: "4px 0 0" }}>Tip: type "Closed" for days off and it will render greyed out automatically.</p>
@@ -223,10 +223,10 @@ function LocationsSection({ initial }: { initial: Location[] }) {
     <Section title="Locations" onSave={save} saving={saving} saved={saved} error={error}>
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {locs.map((loc, i) => (
-          <div key={i} style={{ background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "14px 16px" }}>
+          <div key={i} style={{ background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: "14px 16px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
               <span style={{ fontSize: 13, fontWeight: 700, color: "var(--ad-text)" }}>{loc.city || `Location ${i + 1}`}</span>
-              <button onClick={() => remove(i)} style={{ padding: "4px 10px", borderRadius: 0, border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
+              <button onClick={() => remove(i)} style={{ padding: "4px 10px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
                 Remove
               </button>
             </div>
@@ -240,7 +240,7 @@ function LocationsSection({ initial }: { initial: Location[] }) {
             </div>
           </div>
         ))}
-        <button onClick={add} style={{ padding: "8px 18px", borderRadius: 0, border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 13, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)", alignSelf: "flex-start" }}>
+        <button onClick={add} style={{ padding: "8px 18px", borderRadius: "var(--radius)", border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 13, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)", alignSelf: "flex-start" }}>
           + Add Location
         </button>
       </div>

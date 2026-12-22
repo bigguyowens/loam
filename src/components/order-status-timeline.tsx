@@ -71,7 +71,7 @@ export function OrderStatusTimeline({ status, statusHistory, compact = false }: 
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           {/* Placed dot */}
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 0 }}>
-            <div style={{ width: 36, height: 36, borderRadius: 0,
+            <div style={{ width: 36, height: 36, borderRadius: "var(--radius)",
               background: "var(--ok-bg)", border: "2px solid var(--ok)",
               display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>
               📋
@@ -83,7 +83,7 @@ export function OrderStatusTimeline({ status, statusHistory, compact = false }: 
             borderRadius: 2 }} />
           {/* Cancelled dot */}
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <div style={{ width: 36, height: 36, borderRadius: 0,
+            <div style={{ width: 36, height: 36, borderRadius: "var(--radius)",
               background: "var(--bad-bg)", border: "2px solid var(--bad)",
               display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>
               ✕
@@ -132,7 +132,7 @@ export function OrderStatusTimeline({ status, statusHistory, compact = false }: 
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center",
                 position: "relative", flexShrink: 0 }}>
                 <div style={{
-                  width: dotSize, height: dotSize, borderRadius: 0,
+                  width: dotSize, height: dotSize, borderRadius: "var(--radius)",
                   background: dotBg, border: `2px solid ${dotBorder}`,
                   display: "flex", alignItems: "center", justifyContent: "center",
                   fontSize: iconSize, transition: "all 0.3s",
@@ -148,7 +148,7 @@ export function OrderStatusTimeline({ status, statusHistory, compact = false }: 
                 {/* Pulse for current active step */}
                 {isCurrent && (
                   <div style={{
-                    position: "absolute", width: dotSize, height: dotSize, borderRadius: 0,
+                    position: "absolute", width: dotSize, height: dotSize, borderRadius: "var(--radius)",
                     border: "2px solid var(--ink)", animation: "pulse 2s infinite",
                     opacity: 0.3, pointerEvents: "none",
                   }} />
@@ -159,13 +159,13 @@ export function OrderStatusTimeline({ status, statusHistory, compact = false }: 
               {i < PIPELINE.length - 1 && (
                 <div style={{ flex: 1, height: 3, margin: "0 4px",
                   background: isDone ? "var(--ok)" : "var(--rule)",
-                  borderRadius: 0, transition: "background 0.3s",
+                  borderRadius: "var(--radius)", transition: "background 0.3s",
                   position: "relative", overflow: "hidden" }}>
                   {isCurrent && (
                     <div style={{
                       position: "absolute", top: 0, left: 0, bottom: 0, width: "60%",
                       background: "linear-gradient(90deg, var(--ok), transparent)",
-                      borderRadius: 0,
+                      borderRadius: "var(--radius)",
                     }} />
                   )}
                 </div>
@@ -197,7 +197,7 @@ export function OrderStatusTimeline({ status, statusHistory, compact = false }: 
                 {isCurrent && !compact && (
                   <span className="on-dark" style={{ marginLeft: 5, fontSize: 9, fontWeight: 800,
                     background: "var(--ink)", color: "var(--color-accent)",
-                    padding: "1px 5px", borderRadius: 0,
+                    padding: "1px 5px", borderRadius: "var(--radius)",
                     verticalAlign: "middle", textTransform: "uppercase",
                     letterSpacing: "0.06em" }}>
                     Current

@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { BlogPost, BlogCategory } from "@/app/actions/blog";
 import { adminSavePost } from "@/app/actions/blog";
 
-const inp: React.CSSProperties = { width: "100%", padding: "9px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box", outline: "none" };
+const inp: React.CSSProperties = { width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box", outline: "none" };
 const lbl: React.CSSProperties = { fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ad-muted)", display: "block", marginBottom: 5 };
 
 function toSlug(s: string) {
@@ -80,7 +80,7 @@ function ToolbarButton({ icon, title, onClick, isActive }: { icon: string; title
       style={{
         padding: "4px 7px",
         minWidth: 28,
-        borderRadius: 0,
+        borderRadius: "var(--radius)",
         border: isActive ? "1px solid var(--ink-faint)" : "1px solid transparent",
         background: isActive ? "var(--paper-sunk)" : "transparent",
         fontSize: icon.length > 1 ? 10 : 13,
@@ -257,17 +257,17 @@ function BodyEditor({ value, onChange }: { value: string; onChange: (v: string) 
             value={linkText}
             onChange={e => setLinkText(e.target.value)}
             placeholder="Link text"
-            style={{ padding: "5px 9px", borderRadius: 0, border: "1px solid var(--warn-bg)", fontSize: 12, width: 140, outline: "none" }}
+            style={{ padding: "5px 9px", borderRadius: "var(--radius)", border: "1px solid var(--warn-bg)", fontSize: 12, width: 140, outline: "none" }}
           />
           <input
             value={linkHref}
             onChange={e => setLinkHref(e.target.value)}
             placeholder="https://…"
             onKeyDown={e => e.key === "Enter" && insertLink()}
-            style={{ padding: "5px 9px", borderRadius: 0, border: "1px solid var(--warn-bg)", fontSize: 12, flex: 1, minWidth: 160, outline: "none" }}
+            style={{ padding: "5px 9px", borderRadius: "var(--radius)", border: "1px solid var(--warn-bg)", fontSize: 12, flex: 1, minWidth: 160, outline: "none" }}
           />
-          <button onClick={insertLink} style={{ padding: "5px 12px", borderRadius: 0, border: "none", background: "var(--warn)", color: "var(--paper)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Insert</button>
-          <button onClick={() => { setLinkPrompt(false); ref.current?.focus(); }} style={{ padding: "5px 10px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 12, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
+          <button onClick={insertLink} style={{ padding: "5px 12px", borderRadius: "var(--radius)", border: "none", background: "var(--warn)", color: "var(--paper)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Insert</button>
+          <button onClick={() => { setLinkPrompt(false); ref.current?.focus(); }} style={{ padding: "5px 10px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 12, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
         </div>
       )}
 
@@ -280,7 +280,7 @@ function BodyEditor({ value, onChange }: { value: string; onChange: (v: string) 
         placeholder={"Start writing your post...\n\nTip: use the toolbar above or type Markdown directly.\n\n## Add a heading\n\nWrite paragraphs normally.\n\n**Bold**, *italic*, and `code` all work inline."}
         style={{
           width: "100%", display: "block", padding: "16px 18px",
-          border: "none", borderRadius: 0, resize: "vertical",
+          border: "none", borderRadius: "var(--radius)", resize: "vertical",
           lineHeight: 1.8, fontFamily: "monospace", fontSize: 13,
           minHeight: 420, outline: "none", boxSizing: "border-box",
           background: "var(--ad-surface)", color: "var(--ad-text)",
@@ -352,17 +352,17 @@ export function BlogPostEditor({ categories, post }: { categories: BlogCategory[
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           {!form.published && (
-            <button onClick={() => save(false)} disabled={busy} style={{ padding: "8px 16px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, fontWeight: 700, cursor: "pointer", color: "var(--ad-text2)" }}>
+            <button onClick={() => save(false)} disabled={busy} style={{ padding: "8px 16px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, fontWeight: 700, cursor: "pointer", color: "var(--ad-text2)" }}>
               Save Draft
             </button>
           )}
-          <button onClick={() => save(true)} disabled={busy} style={{ padding: "9px 20px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
+          <button onClick={() => save(true)} disabled={busy} style={{ padding: "9px 20px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
             {busy ? "Saving…" : form.published ? "Save & Publish" : "Publish"}
           </button>
         </div>
       </div>
 
-      {error && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "10px 14px", color: "var(--bad)", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>{error}</div>}
+      {error && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "10px 14px", color: "var(--bad)", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>{error}</div>}
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 20 }}>
 
@@ -378,7 +378,7 @@ export function BlogPostEditor({ categories, post }: { categories: BlogCategory[
             <label style={lbl}>Slug</label>
             <div style={{ display: "flex", gap: 8 }}>
               <input value={form.slug} onChange={e => { setSlugEdited(true); set("slug", e.target.value); }} placeholder="auto-generated-from-title" style={{ ...inp, fontFamily: "monospace", fontSize: 12, flex: 1 }} />
-              <button onClick={() => { set("slug", toSlug(form.title)); setSlugEdited(true); }} style={{ padding: "8px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", color: "var(--ad-muted)" }}>Reset</button>
+              <button onClick={() => { set("slug", toSlug(form.title)); setSlugEdited(true); }} style={{ padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", color: "var(--ad-muted)" }}>Reset</button>
             </div>
           </div>
 
@@ -388,7 +388,7 @@ export function BlogPostEditor({ categories, post }: { categories: BlogCategory[
           </div>
 
           {/* Body editor */}
-          <div style={{ border: "1px solid var(--ad-border)", borderRadius: 0, overflow: "hidden" }}>
+          <div style={{ border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", overflow: "hidden" }}>
             {/* Tab bar */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--ad-surface2)", borderBottom: "1px solid var(--ad-border)", padding: "0 12px" }}>
               <div style={{ display: "flex" }}>
@@ -417,9 +417,9 @@ export function BlogPostEditor({ categories, post }: { categories: BlogCategory[
         {/* Sidebar */}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
 
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: 16 }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: 16 }}>
             <label style={lbl}>Status</label>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px", background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px", background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)" }}>
               <input type="checkbox" id="published" checked={form.published} onChange={e => set("published", e.target.checked)} style={{ width: 16, height: 16, accentColor: "var(--color-accent)", cursor: "pointer" }} />
               <label htmlFor="published" style={{ fontSize: 13, fontWeight: 700, cursor: "pointer", color: form.published ? "var(--ok)" : "var(--ink-body)" }}>
                 {form.published ? "✓ Published" : "Draft"}
@@ -428,23 +428,23 @@ export function BlogPostEditor({ categories, post }: { categories: BlogCategory[
             {post?.published_at && <p style={{ fontSize: 11, color: "var(--ad-muted2)", margin: "8px 0 0" }}>Published {new Date(post.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>}
           </div>
 
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: 16 }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: 16 }}>
             <label style={lbl}>Category *</label>
             <select value={form.category_id} onChange={e => set("category_id", Number(e.target.value))} style={{ ...inp, cursor: "pointer" }}>
               {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
 
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: 16 }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: 16 }}>
             <label style={lbl}>Author</label>
             <input value={form.author_name} onChange={e => set("author_name", e.target.value)} placeholder="Loam Team" style={inp} />
           </div>
 
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: 16 }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: 16 }}>
             <label style={lbl}>Cover Image URL</label>
             <input value={form.cover_image} onChange={e => set("cover_image", e.target.value)} placeholder="https://…" style={inp} />
             {form.cover_image && (
-              <div style={{ marginTop: 8, borderRadius: 0, overflow: "hidden", height: 100, background: "var(--ad-surface2)" }}>
+              <div style={{ marginTop: 8, borderRadius: "var(--radius)", overflow: "hidden", height: 100, background: "var(--ad-surface2)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={form.cover_image} alt="Cover preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => (e.currentTarget.style.display = "none")} />
               </div>
@@ -452,7 +452,7 @@ export function BlogPostEditor({ categories, post }: { categories: BlogCategory[
           </div>
 
           {/* Keyboard shortcuts reference */}
-          <div style={{ background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: 14 }}>
+          <div style={{ background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: 14 }}>
             <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--ad-muted2)", margin: "0 0 10px" }}>Toolbar Reference</p>
             {[
               ["H1 / H2 / H3", "Headings"],
@@ -465,7 +465,7 @@ export function BlogPostEditor({ categories, post }: { categories: BlogCategory[
               ["—",            "Divider"],
             ].map(([key, desc]) => (
               <div key={key} style={{ display: "flex", justifyContent: "space-between", marginBottom: 5, fontSize: 11 }}>
-                <code style={{ background: "var(--rule)", padding: "1px 5px", borderRadius: 0, color: "var(--ad-text2)", fontWeight: 700 }}>{key}</code>
+                <code style={{ background: "var(--rule)", padding: "1px 5px", borderRadius: "var(--radius)", color: "var(--ad-text2)", fontWeight: 700 }}>{key}</code>
                 <span style={{ color: "var(--ad-muted)" }}>{desc}</span>
               </div>
             ))}

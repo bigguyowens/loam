@@ -13,6 +13,8 @@ import { getSiteTheme } from "@/app/actions/theme";
 import { getNavCategories } from "@/lib/nav";
 import { getHeaderCMS } from "@/app/actions/header-cms";
 import { HEADING_FONTS, BODY_FONTS } from "@/lib/theme-config";
+import { DemoBar } from "@/components/demo-bar";
+import { SKIN_FONTS } from "@/lib/skins";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,12 +27,21 @@ export const metadata: Metadata = {
   description: "A self-hosted ecommerce starter built on Next.js and Postgres.",
 };
 
-function buildGoogleFontsUrl(headingFont: string, bodyFont: string): string | null {
+function buildGoogleFontsUrl(
+  headingFont: string,
+  bodyFont: string,
+  extra: string[] = [],
+): string | null {
   const families: string[] = [];
-  const hf = HEADING_FONTS.find(f => f.value === headingFont);
-  const bf = BODY_FONTS.find(f => f.value === bodyFont);
-  if (hf?.google) families.push(hf.google);
-  if (bf?.google && bf.value !== headingFont) families.push(bf.google);
+  const push = (name: string) => {
+    const def = HEADING_FONTS.find(f => f.value === name) ?? BODY_FONTS.find(f => f.value === name);
+    if (def?.google && !families.includes(def.google)) families.push(def.google);
+  };
+  push(headingFont);
+  push(bodyFont);
+  // In demo mode every skin's typefaces must be present up front, or
+  // switching skins falls back to a system font until a reload.
+  extra.forEach(push);
   if (!families.length) return null;
   return `https://fonts.googleapis.com/css2?${families.map(f => `family=${f}`).join("&")}&display=swap`;
 }
@@ -43,6 +54,11 @@ function darken(hex: string, amount = 15): string {
   return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`;
 }
 
+// Read at request time, not build time, so one image can serve both the
+// public demo and a real install. NEXT_PUBLIC_ would bake it in.
+const demoMode = process.env.DEMO_MODE === "true";
+const REPO_URL = process.env.REPO_URL ?? "https://github.com/bigguyowens/loam";
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [session, theme, navCategories, chrome] = await Promise.all([
     getSession(),
@@ -53,7 +69,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
          Awaited<ReturnType<typeof getNavCategories>>,
          Awaited<ReturnType<typeof getHeaderCMS>>];
 
-  const googleFontsUrl = buildGoogleFontsUrl(theme.heading_font, theme.body_font);
+  const googleFontsUrl = buildGoogleFontsUrl(
+    theme.heading_font,
+    theme.body_font,
+    demoMode ? SKIN_FONTS : [],
+  );
   const headingStack  = theme.heading_font === "Geist" ? "var(--font-geist-sans), sans-serif" : `'${theme.heading_font}', sans-serif`;
   const bodyStack     = theme.body_font    === "Geist" ? "var(--font-geist-sans), sans-serif" : `'${theme.body_font}', sans-serif`;
 
@@ -87,6 +107,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className={`${geistSans.variable} antialiased`}>
         <CartProvider isLoggedIn={!!session}>
           <ErrorBoundary>
+            {demoMode && <DemoBar repoUrl={REPO_URL} />}
             <SiteChrome session={session} categories={navCategories} chrome={chrome} />
             {children}
             <SiteFooter categories={navCategories} />

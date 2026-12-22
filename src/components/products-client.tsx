@@ -121,7 +121,7 @@ export function ProductsClient({ products, categories }: Props) {
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto" }}>
           <label className="label" style={{ color: "var(--ink-faint)", whiteSpace: "nowrap" }}>Sort</label>
           <select value={sort} onChange={e => setSort(e.target.value as SortKey)}
-            style={{ fontSize: "var(--step--1)", border: "var(--hair) solid var(--rule-firm)", borderRadius: 0, padding: "7px 10px", background: "var(--paper)", color: "var(--ink)", cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ fontSize: "var(--step--1)", border: "var(--hair) solid var(--rule-firm)", borderRadius: "var(--radius)", padding: "7px 10px", background: "var(--paper)", color: "var(--ink)", cursor: "pointer", fontFamily: "inherit" }}>
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
         </div>

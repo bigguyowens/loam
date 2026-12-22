@@ -70,7 +70,7 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
           const active = filter === s;
           return (
             <button key={s} onClick={() => setFilter(s)} style={{
-              padding: "6px 14px", borderRadius: 0, fontSize: 12, fontWeight: 700, cursor: "pointer",
+              padding: "6px 14px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700, cursor: "pointer",
               border: `1px solid ${active ? (meta?.color ?? "var(--color-accent)") : "var(--ad-border)"}`,
               background: active ? (meta?.bg ?? "color-mix(in srgb, var(--color-accent) 10%, transparent)") : "var(--ad-surface2)",
               color: active ? (meta?.color ?? "var(--color-accent)") : "var(--ad-muted)",
@@ -82,7 +82,7 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
       </div>
 
       {/* Table */}
-      <div style={{ background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: 0, overflow: "hidden" }}>
+      <div style={{ background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", overflow: "hidden" }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr style={{ background: "var(--ad-surface2)", borderBottom: "1px solid var(--ad-border)" }}>
@@ -118,13 +118,13 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
                   <td style={{ padding: "13px 16px", fontSize: 13, color: "var(--ad-text2)" }}>{(r as typeof r & { item_count: number }).item_count} item{(r as typeof r & { item_count: number }).item_count !== 1 ? "s" : ""}</td>
                   <td style={{ padding: "13px 16px", fontSize: 12, color: "var(--ad-muted)", maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.reason}</td>
                   <td style={{ padding: "13px 16px" }}>
-                    <span style={{ padding: "3px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, background: meta.bg, color: meta.color }}>{meta.label}</span>
+                    <span style={{ padding: "3px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, background: meta.bg, color: meta.color }}>{meta.label}</span>
                   </td>
                   <td style={{ padding: "13px 16px", fontSize: 12, color: "var(--ad-muted)", whiteSpace: "nowrap" }}>
                     {new Date(r.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                   </td>
                   <td style={{ padding: "13px 16px" }}>
-                    <button onClick={() => openDrawer(r.id)} style={{ background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", borderRadius: 0, padding: "6px 14px", fontSize: 12, fontWeight: 600, color: "var(--ad-text2)", cursor: "pointer" }}>
+                    <button onClick={() => openDrawer(r.id)} style={{ background: "var(--ad-surface2)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", padding: "6px 14px", fontSize: 12, fontWeight: 600, color: "var(--ad-text2)", cursor: "pointer" }}>
                       Review
                     </button>
                   </td>
@@ -164,7 +164,7 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
                       <button key={s} onClick={() => handleUpdateStatus(s)}
                         disabled={isPending || drawer.status === s || isRejected}
                         style={{
-                          padding: "7px 14px", borderRadius: 0, fontSize: 12, fontWeight: 700, cursor: isCurrent || isRejected ? "default" : "pointer",
+                          padding: "7px 14px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700, cursor: isCurrent || isRejected ? "default" : "pointer",
                           border: `1px solid ${isCurrent ? meta.color : "var(--ad-border)"}`,
                           background: isCurrent ? meta.bg : "var(--ad-surface2)",
                           color: isCurrent ? meta.color : "var(--ad-muted)",
@@ -177,7 +177,7 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
                   <button onClick={() => handleUpdateStatus("rejected")}
                     disabled={isPending || drawer.status === "rejected" || drawer.status === "refunded"}
                     style={{
-                      padding: "7px 14px", borderRadius: 0, fontSize: 12, fontWeight: 700,
+                      padding: "7px 14px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700,
                       cursor: drawer.status === "rejected" || drawer.status === "refunded" ? "default" : "pointer",
                       border: `1px solid ${drawer.status === "rejected" ? STATUS_META.rejected.color : "var(--ad-border)"}`,
                       background: drawer.status === "rejected" ? STATUS_META.rejected.bg : "var(--ad-surface2)",
@@ -190,7 +190,7 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
               </div>
 
               {/* Customer & reason */}
-              <div style={{ background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
+              <div style={{ background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "var(--ad-muted)", fontWeight: 600 }}>Customer</span>
                   <span style={{ color: "var(--ad-text)", fontWeight: 700 }}>{drawer.first_name} {drawer.last_name}</span>
@@ -217,9 +217,9 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
                 <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ad-muted)", margin: "0 0 10px" }}>Items</p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {(drawer.items ?? []).map(item => (
-                    <div key={item.id} style={{ display: "flex", alignItems: "center", gap: 12, background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "10px 12px" }}>
+                    <div key={item.id} style={{ display: "flex", alignItems: "center", gap: 12, background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: "10px 12px" }}>
                       {item.image && (
-                        <div style={{ position: "relative", width: 44, height: 44, borderRadius: 0, overflow: "hidden", background: "var(--ad-bg)", flexShrink: 0 }}>
+                        <div style={{ position: "relative", width: 44, height: 44, borderRadius: "var(--radius)", overflow: "hidden", background: "var(--ad-bg)", flexShrink: 0 }}>
                           <ProductImage src={item.image} alt={item.name} fill style={{ objectFit: "contain" }} />
                         </div>
                       )}
@@ -240,10 +240,10 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
                   <div style={{ position: "relative", flex: 1 }}>
                     <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "var(--ad-muted)", fontWeight: 700 }}>$</span>
                     <input type="number" step="0.01" min="0" value={refundAmount} onChange={e => setRefundAmount(e.target.value)} placeholder="0.00"
-                      style={{ width: "100%", paddingLeft: 28, paddingRight: 12, paddingTop: 8, paddingBottom: 8, borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", fontSize: 14, fontWeight: 700, boxSizing: "border-box", outline: "none" }} />
+                      style={{ width: "100%", paddingLeft: 28, paddingRight: 12, paddingTop: 8, paddingBottom: 8, borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", fontSize: 14, fontWeight: 700, boxSizing: "border-box", outline: "none" }} />
                   </div>
                   <button onClick={() => setRefundAmount(String((drawer.items ?? []).reduce((s, i) => s + i.price * i.quantity, 0).toFixed(2)))}
-                    style={{ padding: "8px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface2)", color: "var(--ad-muted)", fontSize: 12, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>
+                    style={{ padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface2)", color: "var(--ad-muted)", fontSize: 12, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>
                     Auto-fill
                   </button>
                 </div>
@@ -253,7 +253,7 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
               <div>
                 <label style={{ display: "block", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ad-muted)", marginBottom: 6 }}>Admin Notes</label>
                 <textarea value={adminNotes} onChange={e => setAdminNotes(e.target.value)} rows={3} placeholder="Internal notes visible only to admins..."
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", fontSize: 13, resize: "vertical", boxSizing: "border-box", outline: "none" }} />
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", color: "var(--ad-text)", fontSize: 13, resize: "vertical", boxSizing: "border-box", outline: "none" }} />
               </div>
             </div>
 
@@ -263,7 +263,7 @@ export function AdminReturnsClient({ initialReturns }: { initialReturns: (Return
                 {drawer.refund_amount != null && <span>Refund: <strong style={{ color: "var(--ad-text)" }}>{fmt(drawer.refund_amount)}</strong></span>}
               </span>
               <button onClick={() => handleUpdateStatus(drawer.status)} disabled={isPending}
-                style={{ background: "var(--color-accent)", border: "none", borderRadius: 0, padding: "9px 22px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: isPending ? "not-allowed" : "pointer", opacity: isPending ? 0.7 : 1 }}>
+                style={{ background: "var(--color-accent)", border: "none", borderRadius: "var(--radius)", padding: "9px 22px", fontSize: 13, fontWeight: 700, color: "var(--paper)", cursor: isPending ? "not-allowed" : "pointer", opacity: isPending ? 0.7 : 1 }}>
                 {isPending ? "Saving…" : "Save Notes & Amount"}
               </button>
             </div>

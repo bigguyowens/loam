@@ -26,7 +26,7 @@ const STATUS_COLORS: Record<string, string> = {
 const ChartTooltip = ({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div style={{ background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: 0, padding: "10px 14px", fontSize: 13 }}>
+    <div style={{ background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", padding: "10px 14px", fontSize: 13 }}>
       {label && <p style={{ fontWeight: 700, margin: "0 0 6px", color: "var(--ad-text)" }}>{label}</p>}
       {payload.map(p => (
         <p key={p.name} style={{ margin: "3px 0", color: p.color }}>
@@ -45,7 +45,7 @@ function KpiCard({ label, value, sub, color, trend, icon }: {
 }) {
   const up = (trend ?? 0) >= 0;
   return (
-    <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "20px 22px", borderTop: `3px solid ${color}`, display: "flex", flexDirection: "column", gap: 6 }}>
+    <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: "20px 22px", borderTop: `3px solid ${color}`, display: "flex", flexDirection: "column", gap: 6 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--ad-muted2)", margin: 0 }}>{label}</p>
         <span style={{ fontSize: 22 }}>{icon}</span>
@@ -53,7 +53,7 @@ function KpiCard({ label, value, sub, color, trend, icon }: {
       <p style={{ fontSize: 28, fontWeight: 900, margin: 0, color: "var(--ad-text)", lineHeight: 1 }}>{value}</p>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         {trend !== undefined && (
-          <span style={{ fontSize: 12, fontWeight: 700, padding: "1px 8px", borderRadius: 0, background: up ? "var(--ok-bg)" : "var(--bad-bg)", color: up ? "var(--ok)" : "var(--bad)" }}>
+          <span style={{ fontSize: 12, fontWeight: 700, padding: "1px 8px", borderRadius: "var(--radius)", background: up ? "var(--ok-bg)" : "var(--bad-bg)", color: up ? "var(--ok)" : "var(--bad)" }}>
             {up ? "▲" : "▼"} {Math.abs(trend).toFixed(0)}%
           </span>
         )}
@@ -66,7 +66,7 @@ function KpiCard({ label, value, sub, color, trend, icon }: {
 // ── Section card wrapper ──────────────────────────────────────────────────────
 function Card({ title, subtitle, children, action }: { title: string; subtitle?: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "22px 24px", boxShadow: "0 1px 6px var(--paper-sunk)" }}>
+    <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: "22px 24px", boxShadow: "0 1px 6px var(--paper-sunk)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
         <div>
           <h2 style={{ fontSize: 14, fontWeight: 800, margin: 0, color: "var(--ad-text)" }}>{title}</h2>
@@ -139,7 +139,7 @@ export function DashboardCharts({
           { label: "Open Quotes",       value: String(kpi.open_quotes),          sub: "pending action",    color: "var(--warn)", icon: "📋"  },
           { label: "Promo Savings Given", value: fmt(kpi.promo_savings),          sub: "all time",          color: "var(--ok)", icon: "🎟️" },
         ].map(s => (
-          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "14px 18px", display: "flex", alignItems: "center", gap: 14, borderLeft: `3px solid ${s.color}` }}>
+          <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: "14px 18px", display: "flex", alignItems: "center", gap: 14, borderLeft: `3px solid ${s.color}` }}>
             <span style={{ fontSize: 24 }}>{s.icon}</span>
             <div>
               <p style={{ fontSize: 20, fontWeight: 800, margin: 0, color: "var(--ad-text)" }}>{s.value}</p>
@@ -155,9 +155,9 @@ export function DashboardCharts({
         title="Revenue Over Time"
         subtitle={revenueRange === "30d" ? "Daily — last 30 days" : "Monthly — last 12 months"}
         action={
-          <div style={{ display: "flex", background: "var(--ad-surface2)", borderRadius: 0, padding: 3 }}>
+          <div style={{ display: "flex", background: "var(--ad-surface2)", borderRadius: "var(--radius)", padding: 3 }}>
             {(["30d","12m"] as const).map(r => (
-              <button key={r} onClick={() => setRevenueRange(r)} style={{ padding: "5px 14px", borderRadius: 0, border: "none", fontSize: 12, fontWeight: 700, cursor: "pointer", background: revenueRange === r ? "white" : "transparent", color: revenueRange === r ? "var(--ink)" : "var(--ink-faint)", boxShadow: revenueRange === r ? "0 1px 3px var(--rule)" : "none" }}>
+              <button key={r} onClick={() => setRevenueRange(r)} style={{ padding: "5px 14px", borderRadius: "var(--radius)", border: "none", fontSize: 12, fontWeight: 700, cursor: "pointer", background: revenueRange === r ? "white" : "transparent", color: revenueRange === r ? "var(--ink)" : "var(--ink-faint)", boxShadow: revenueRange === r ? "0 1px 3px var(--rule)" : "none" }}>
                 {r === "30d" ? "30 Days" : "12 Months"}
               </button>
             ))}
@@ -206,7 +206,7 @@ export function DashboardCharts({
             {statusRows.map((row, i) => (
               <div key={row.status} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <div style={{ width: 10, height: 10, borderRadius: 0, background: STATUS_COLORS[row.status] ?? COLORS[i % COLORS.length] }} />
+                  <div style={{ width: 10, height: 10, borderRadius: "var(--radius)", background: STATUS_COLORS[row.status] ?? COLORS[i % COLORS.length] }} />
                   <span style={{ fontSize: 12, color: "var(--ad-muted)", textTransform: "capitalize" }}>{row.status}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -308,7 +308,7 @@ export function DashboardCharts({
                       <span style={{ fontSize: 12, fontWeight: 600, color: "var(--ad-text2)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", marginRight: 8 }}>{p.name}</span>
                       <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ad-text)", flexShrink: 0 }}>{p.views} views</span>
                     </div>
-                    <div style={{ height: 5, borderRadius: 0, background: "var(--ad-surface2)", overflow: "hidden" }}>
+                    <div style={{ height: 5, borderRadius: "var(--radius)", background: "var(--ad-surface2)", overflow: "hidden" }}>
                       <div style={{ height: "100%", width: `${pct}%`, background: COLORS[i % COLORS.length], borderRadius: 3 }} />
                     </div>
                   </div>
@@ -345,7 +345,7 @@ export function DashboardCharts({
                     </td>
                     <td style={{ padding: "10px 8px 10px 0", fontWeight: 700 }}>{fmt(Number(o.total))}</td>
                     <td style={{ padding: "10px 0" }}>
-                      <span style={{ padding: "2px 8px", borderRadius: 0, fontSize: 10, fontWeight: 700, textTransform: "uppercase", background: `${sc}22`, color: sc }}>
+                      <span style={{ padding: "2px 8px", borderRadius: "var(--radius)", fontSize: 10, fontWeight: 700, textTransform: "uppercase", background: `${sc}22`, color: sc }}>
                         {o.status}
                       </span>
                     </td>
@@ -367,7 +367,7 @@ export function DashboardCharts({
                     <p style={{ fontSize: 12, fontWeight: 600, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</p>
                     <p style={{ fontSize: 10, color: "var(--ad-muted2)", margin: "2px 0 0" }}>{p.category}</p>
                   </div>
-                  <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, flexShrink: 0, background: p.inventory <= 5 ? "var(--bad-bg)" : "var(--warn-bg)", color: p.inventory <= 5 ? "var(--bad)" : "var(--warn)" }}>
+                  <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, flexShrink: 0, background: p.inventory <= 5 ? "var(--bad-bg)" : "var(--warn-bg)", color: p.inventory <= 5 ? "var(--bad)" : "var(--warn)" }}>
                     {p.inventory} left
                   </span>
                 </div>

@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </p>
           <button
             onClick={() => this.setState({ hasError: false })}
-            style={{ padding: "9px 20px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontWeight: 700, cursor: "pointer", fontSize: 14 }}
+            style={{ padding: "9px 20px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontWeight: 700, cursor: "pointer", fontSize: 14 }}
           >
             Try Again
           </button>

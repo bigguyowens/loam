@@ -112,6 +112,24 @@ editorial scale, no rounded corners anywhere. Change `--radius`, the
 `--step-*` scale and the `--rule-*` colours there and the whole site moves
 with it, admin included. Components reference tokens, not literal colours.
 
+**Skins.** `src/styles/skins.css` carries three worked examples of that —
+Letterpress, Studio and Press — each a different design language rather
+than a different palette. Set `data-skin` on `<html>` to use one as your
+starting point, or delete the file and write your own tokens.
+
+---
+
+## Demo mode
+
+`DEMO_MODE=true` adds a bar letting visitors preview the bundled skins. It
+exists for the hosted demo and is **off unless explicitly set**.
+
+The switch is per visitor: CSS custom properties applied in the browser,
+remembered in that visitor's own `localStorage`, never written to the
+database. The site-wide theme stays whatever the admin set, so one visitor
+cannot restyle the store for everyone. With the flag unset, the bar is not
+rendered at all and the extra webfonts are not requested.
+
 ---
 
 ## Stack

@@ -18,7 +18,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
           >
             <span style={{ fontSize: 16, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4 }}>{item.question}</span>
             <span style={{
-              flexShrink: 0, width: 22, height: 22, borderRadius: 0,
+              flexShrink: 0, width: 22, height: 22, borderRadius: "var(--radius)",
               background: open === item.id ? "var(--color-accent)" : "var(--paper-sunk)",
               color: open === item.id ? "white" : "var(--ink-muted)",
               display: "flex", alignItems: "center", justifyContent: "center",

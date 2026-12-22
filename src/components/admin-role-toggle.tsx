@@ -18,7 +18,7 @@ export function AdminRoleToggle({ userId, currentRole }: { userId: number; curre
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <span style={{
-          padding: "3px 12px", borderRadius: 0, fontSize: 12, fontWeight: 700,
+          padding: "3px 12px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700,
           textTransform: "uppercase",
           background: isAdmin ? "var(--paper-sunk)" : "var(--paper-sunk)",
           color: isAdmin ? "var(--color-accent)" : "var(--ink-muted)",
@@ -31,7 +31,7 @@ export function AdminRoleToggle({ userId, currentRole }: { userId: number; curre
         onClick={handleToggle}
         disabled={pending}
         style={{
-          padding: "7px 16px", borderRadius: 0, border: "none", cursor: pending ? "not-allowed" : "pointer",
+          padding: "7px 16px", borderRadius: "var(--radius)", border: "none", cursor: pending ? "not-allowed" : "pointer",
           fontWeight: 700, fontSize: 13, transition: "all 0.15s",
           background: isAdmin ? "var(--bad-bg)" : "var(--paper-sunk)",
           color: isAdmin ? "var(--bad)" : "var(--color-accent)",

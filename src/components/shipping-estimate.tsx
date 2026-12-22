@@ -40,7 +40,7 @@ export function ShippingEstimate() {
 
   if (loading) {
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 0, background: "var(--paper-raised)", border: "1px solid var(--rule)", fontSize: 13 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: "var(--radius)", background: "var(--paper-raised)", border: "1px solid var(--rule)", fontSize: 13 }}>
         <span style={{ fontSize: 15 }}>📦</span>
         <span style={{ color: "var(--ink-faint)" }}>Checking delivery estimate…</span>
       </div>
@@ -52,7 +52,7 @@ export function ShippingEstimate() {
   return (
     <div style={{
       display: "flex", alignItems: "center", gap: 10,
-      padding: "10px 14px", borderRadius: 0,
+      padding: "10px 14px", borderRadius: "var(--radius)",
       background: "var(--ok-bg)", border: "1px solid var(--ok-bg)",
     }}>
       <span style={{ fontSize: 18, flexShrink: 0 }}>🚚</span>

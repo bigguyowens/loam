@@ -21,12 +21,12 @@ export function AccountSidebar({ user }: { user: SessionUser }) {
 
   return (
     <aside style={{ width: 240, flexShrink: 0 }}>
-      <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden", position: "sticky", top: 24 }}>
+      <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", overflow: "hidden", position: "sticky", top: 24 }}>
 
         {/* Avatar + name */}
         <div style={{ padding: "20px 16px", borderBottom: "1px solid var(--color-border)" }}>
           <div style={{
-            width: 48, height: 48, borderRadius: 0,
+            width: 48, height: 48, borderRadius: "var(--radius)",
             background: "var(--color-accent)",
             display: "flex", alignItems: "center", justifyContent: "center",
             color: "var(--paper)", fontWeight: 700, fontSize: 18, marginBottom: 10,
@@ -71,7 +71,7 @@ export function AccountSidebar({ user }: { user: SessionUser }) {
         <div style={{ padding: "12px 16px", borderTop: "1px solid var(--color-border)" }}>
           <form action={logoutAction}>
             <button type="submit" style={{
-              width: "100%", padding: "8px 0", borderRadius: 0,
+              width: "100%", padding: "8px 0", borderRadius: "var(--radius)",
               border: "1px solid var(--color-border)", background: "transparent",
               color: "var(--color-muted)", fontSize: 13, fontWeight: 600, cursor: "pointer",
             }}>

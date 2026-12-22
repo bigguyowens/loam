@@ -70,7 +70,7 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
           zIndex: 1000,
           width: "min(680px, calc(100vw - 32px))",
           background: "var(--ink)",
-          borderRadius: 0,
+          borderRadius: "var(--radius)",
           padding: "20px 24px",
           display: "flex",
           alignItems: "flex-start",
@@ -81,7 +81,7 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
       >
         {/* Icon */}
         <div style={{
-          width: 38, height: 38, borderRadius: 0,
+          width: 38, height: 38, borderRadius: "var(--radius)",
           background: "color-mix(in srgb, var(--color-accent) 15%, transparent)",
           border: "1px solid color-mix(in srgb, var(--color-accent) 30%, transparent)",
           display: "flex", alignItems: "center", justifyContent: "center",
@@ -107,7 +107,7 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
               onClick={handleAccept}
               style={{
                 background: "var(--color-accent)", color: "var(--paper)",
-                border: "none", borderRadius: 0,
+                border: "none", borderRadius: "var(--radius)",
                 padding: "9px 20px", fontSize: 13, fontWeight: 700,
                 cursor: "pointer", letterSpacing: "0.01em",
                 transition: "opacity 0.15s",
@@ -121,7 +121,7 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
               onClick={handleDecline}
               style={{
                 background: "var(--rule)", color: "var(--ink-faint)",
-                border: "1px solid var(--rule)", borderRadius: 0,
+                border: "1px solid var(--rule)", borderRadius: "var(--radius)",
                 padding: "9px 16px", fontSize: 13, fontWeight: 600,
                 cursor: "pointer",
                 transition: "background 0.15s",

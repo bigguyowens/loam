@@ -18,7 +18,7 @@ function Field({ label, name, placeholder, type = "text", required = true, span2
         {label}{required && <span style={{ color: "var(--color-accent)" }}> *</span>}
       </label>
       <input name={name} type={type} placeholder={placeholder} required={required} defaultValue={defaultValue}
-        style={{ width: "100%", padding: "9px 12px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 14, boxSizing: "border-box" }} />
+        style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 14, boxSizing: "border-box" }} />
     </div>
   );
 }
@@ -85,16 +85,16 @@ export function QuoteActions({
   }
 
   if (status === "declined") return (
-    <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad-bg)", borderRadius: 0, padding: 20, textAlign: "center" }}>
+    <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad-bg)", borderRadius: "var(--radius)", padding: 20, textAlign: "center" }}>
       <p style={{ fontWeight: 700, color: "var(--bad)", margin: 0 }}>You declined this quote.</p>
       <p style={{ fontSize: 13, color: "var(--ink-faint)", margin: "6px 0 0" }}>Contact us if you'd like to revisit this offer.</p>
     </div>
   );
 
   if (status === "accepted" && view !== "checkout") return (
-    <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: 20 }}>
+    <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: 20 }}>
       <p style={{ fontWeight: 700, color: "var(--ok)", fontSize: 15, margin: "0 0 12px" }}>✓ Quote Accepted</p>
-      <button onClick={() => setView("checkout")} style={{ padding: "11px 24px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+      <button onClick={() => setView("checkout")} style={{ padding: "11px 24px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
         Proceed to Checkout →
       </button>
     </div>
@@ -102,10 +102,10 @@ export function QuoteActions({
 
   if (view === "checkout" || status === "accepted") return (
     <form onSubmit={handleCheckout}>
-      <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: 24 }}>
+      <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: 24 }}>
         <h3 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 20px" }}>Complete Your Order</h3>
 
-        {error && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "10px 14px", color: "var(--bad)", fontSize: 13, marginBottom: 14 }}>{error}</div>}
+        {error && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "10px 14px", color: "var(--bad)", fontSize: 13, marginBottom: 14 }}>{error}</div>}
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <Field label="First Name" name="firstName" defaultValue={userFirstName} />
@@ -136,7 +136,7 @@ export function QuoteActions({
           </div>
         </div>
 
-        <button type="submit" disabled={working} style={{ width: "100%", padding: "12px 0", borderRadius: 0, background: working ? "var(--ink-faint)" : "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 15, cursor: working ? "not-allowed" : "pointer" }}>
+        <button type="submit" disabled={working} style={{ width: "100%", padding: "12px 0", borderRadius: "var(--radius)", background: working ? "var(--ink-faint)" : "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 15, cursor: working ? "not-allowed" : "pointer" }}>
           {working ? "Placing Order…" : `Place Order · ${fmt(total)}`}
         </button>
       </div>
@@ -145,29 +145,29 @@ export function QuoteActions({
 
   // Default: sent + not expired → action buttons
   if (status === "sent" && !isExpired) return (
-    <div style={{ background: "var(--paper)", border: "1px solid var(--paper-sunk)", borderRadius: 0, padding: 20, boxShadow: "0 0 0 3px var(--paper-sunk)" }}>
+    <div style={{ background: "var(--paper)", border: "1px solid var(--paper-sunk)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 0 0 3px var(--paper-sunk)" }}>
       <p style={{ fontWeight: 700, fontSize: 15, margin: "0 0 6px", color: "var(--ink)" }}>Ready to respond to this quote?</p>
       <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: "0 0 16px" }}>
         Accept to proceed to checkout at the quoted prices, or decline if you're not interested.
         {expiresAt && ` This quote expires ${new Date(expiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`}
       </p>
 
-      {error && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "10px 14px", color: "var(--bad)", fontSize: 13, marginBottom: 12 }}>{error}</div>}
+      {error && <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "10px 14px", color: "var(--bad)", fontSize: 13, marginBottom: 12 }}>{error}</div>}
 
       {view === "confirm_decline" ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <p style={{ fontSize: 13, fontWeight: 700, color: "var(--bad)", margin: 0 }}>Are you sure you want to decline this quote?</p>
           <div style={{ display: "flex", gap: 8 }}>
-            <button onClick={handleDecline} disabled={working} style={{ flex: 1, padding: "10px 0", borderRadius: 0, background: "var(--bad)", color: "var(--paper)", border: "none", fontWeight: 700, cursor: "pointer" }}>Yes, Decline</button>
-            <button onClick={() => setView("idle")} style={{ flex: 1, padding: "10px 0", borderRadius: 0, background: "var(--paper)", border: "1px solid var(--rule)", fontWeight: 700, cursor: "pointer", color: "var(--ink-body)" }}>Cancel</button>
+            <button onClick={handleDecline} disabled={working} style={{ flex: 1, padding: "10px 0", borderRadius: "var(--radius)", background: "var(--bad)", color: "var(--paper)", border: "none", fontWeight: 700, cursor: "pointer" }}>Yes, Decline</button>
+            <button onClick={() => setView("idle")} style={{ flex: 1, padding: "10px 0", borderRadius: "var(--radius)", background: "var(--paper)", border: "1px solid var(--rule)", fontWeight: 700, cursor: "pointer", color: "var(--ink-body)" }}>Cancel</button>
           </div>
         </div>
       ) : (
         <div style={{ display: "flex", gap: 8 }}>
-          <button onClick={handleAccept} disabled={working} style={{ flex: 1, padding: "11px 0", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+          <button onClick={handleAccept} disabled={working} style={{ flex: 1, padding: "11px 0", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
             ✓ Accept Quote
           </button>
-          <button onClick={() => setView("confirm_decline")} disabled={working} style={{ padding: "11px 20px", borderRadius: 0, background: "var(--paper)", border: "1px solid var(--rule)", color: "var(--ink-muted)", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+          <button onClick={() => setView("confirm_decline")} disabled={working} style={{ padding: "11px 20px", borderRadius: "var(--radius)", background: "var(--paper)", border: "1px solid var(--rule)", color: "var(--ink-muted)", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
             Decline
           </button>
         </div>

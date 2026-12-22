@@ -82,7 +82,7 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
         onClick={handleOpen}
         title={isWishlisted ? "In your wishlist" : "Add to wishlist"}
         style={{
-          width: btnSize, height: btnSize, borderRadius: 0,
+          width: btnSize, height: btnSize, borderRadius: "var(--radius)",
           border: "var(--hair) solid var(--rule-firm)",
           background: "var(--paper)",
           display: "flex", alignItems: "center", justifyContent: "center",
@@ -99,7 +99,7 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
       {open && (
         <div style={{
           position: "absolute", top: "calc(100% + 6px)", right: 0, zIndex: 100,
-          background: "var(--paper-raised)", borderRadius: 0,
+          background: "var(--paper-raised)", borderRadius: "var(--radius)",
           border: "var(--hair) solid var(--ink)", minWidth: 220, overflow: "hidden",
         }}>
           <div className="label" style={{ padding: "11px 14px", borderBottom: "var(--hair) solid var(--rule)", color: "var(--ink-muted)" }}>
@@ -126,7 +126,7 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
                     }}
                   >
                     <span style={{
-                      width: 16, height: 16, borderRadius: 0, border: `2px solid ${checked ? "var(--color-accent)" : "var(--rule-firm)"}`,
+                      width: 16, height: 16, borderRadius: "var(--radius)", border: `2px solid ${checked ? "var(--color-accent)" : "var(--rule-firm)"}`,
                       background: checked ? "var(--color-accent)" : "white",
                       display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                     }}>
@@ -148,7 +148,7 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
               onKeyDown={e => e.key === "Enter" && handleCreate()}
               placeholder="New list name..."
               style={{
-                flex: 1, padding: "6px 10px", borderRadius: 0, border: "1px solid var(--rule)",
+                flex: 1, padding: "6px 10px", borderRadius: "var(--radius)", border: "1px solid var(--rule)",
                 fontSize: 12, outline: "none",
               }}
             />
@@ -156,7 +156,7 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
               onClick={handleCreate}
               disabled={creating || !newName.trim()}
               style={{
-                padding: "6px 10px", borderRadius: 0, border: "none",
+                padding: "6px 10px", borderRadius: "var(--radius)", border: "none",
                 background: "var(--color-accent)", color: "var(--paper)",
                 fontSize: 12, fontWeight: 700, cursor: creating ? "not-allowed" : "pointer",
               }}

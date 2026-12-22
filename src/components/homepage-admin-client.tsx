@@ -16,12 +16,12 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 }
 
 const input = {
-  width: "100%", padding: "8px 12px", borderRadius: 0, border: "1px solid var(--rule)",
+  width: "100%", padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--rule)",
   fontSize: 13, outline: "none", boxSizing: "border-box" as const, background: "var(--paper)",
 };
 
 const colorInput = {
-  width: 48, height: 36, padding: 2, border: "1px solid var(--rule)", borderRadius: 0, cursor: "pointer",
+  width: 48, height: 36, padding: 2, border: "1px solid var(--rule)", borderRadius: "var(--radius)", cursor: "pointer",
 };
 
 function SectionCard({
@@ -35,7 +35,7 @@ function SectionCard({
   const [open, setOpen] = useState(false);
 
   return (
-    <div style={{ background: "var(--paper)", borderRadius: 0, overflow: "hidden", marginBottom: 16 }}>
+    <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", overflow: "hidden", marginBottom: 16 }}>
       <div style={{ padding: "16px 20px", display: "flex", alignItems: "center", gap: 12, borderBottom: open ? "1px solid var(--paper-sunk)" : "none", cursor: "pointer" }} onClick={() => setOpen(o => !o)}>
         <span style={{ fontSize: 20 }}>{emoji}</span>
         <span style={{ fontWeight: 700, fontSize: 15, flex: 1 }}>{title}</span>
@@ -43,11 +43,11 @@ function SectionCard({
         <div
           onClick={e => { e.stopPropagation(); setEnabled(v => !v); }}
           style={{
-            width: 40, height: 22, borderRadius: 0, position: "relative", cursor: "pointer", transition: "background 0.2s",
+            width: 40, height: 22, borderRadius: "var(--radius)", position: "relative", cursor: "pointer", transition: "background 0.2s",
             background: enabled ? "var(--color-accent)" : "var(--rule)",
           }}
         >
-          <div style={{ position: "absolute", top: 3, left: enabled ? 21 : 3, width: 16, height: 16, borderRadius: 0, background: "var(--paper)", transition: "left 0.2s", boxShadow: "0 1px 3px var(--rule-firm)" }} />
+          <div style={{ position: "absolute", top: 3, left: enabled ? 21 : 3, width: 16, height: 16, borderRadius: "var(--radius)", background: "var(--paper)", transition: "left 0.2s", boxShadow: "0 1px 3px var(--rule-firm)" }} />
         </div>
         <span style={{ fontSize: 12, color: enabled ? "var(--color-accent)" : "var(--ink-faint)", fontWeight: 600, minWidth: 40 }}>{enabled ? "On" : "Off"}</span>
         <svg width="14" height="14" fill="none" viewBox="0 0 10 6" stroke="var(--ink-faint)" strokeWidth={2} style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>
@@ -58,10 +58,10 @@ function SectionCard({
         <div style={{ padding: "20px" }}>
           {children(enabled)}
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--paper-sunk)" }}>
-            <Link href="/" target="_blank" style={{ padding: "8px 16px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", textDecoration: "none" }}>
+            <Link href="/" target="_blank" style={{ padding: "8px 16px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", textDecoration: "none" }}>
               Preview Site ↗
             </Link>
-            <button onClick={onSave} style={{ padding: "8px 20px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+            <button onClick={onSave} style={{ padding: "8px 20px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
               Save Changes
             </button>
           </div>
@@ -93,7 +93,7 @@ function PromoBarEditor({ data, enabled, onChange }: { data: any; enabled: boole
         </Field>
       </div>
       {/* Live preview */}
-      <div style={{ borderRadius: 0, overflow: "hidden", marginTop: 4 }}>
+      <div style={{ borderRadius: "var(--radius)", overflow: "hidden", marginTop: 4 }}>
         <div style={{ background: data.bg, color: data.color, textAlign: "center", padding: "10px 16px", fontSize: 14, fontWeight: 600 }}>
           {data.text || "Preview..."}
         </div>
@@ -134,11 +134,11 @@ function HeroEditor({ data, onChange }: { data: any; onChange: (d: any) => void 
         </Field>
       </div>
       {/* Mini preview */}
-      <div style={{ borderRadius: 0, overflow: "hidden", marginTop: 4, background: data.bg, padding: "24px", display: "flex", alignItems: "center", gap: 16 }}>
+      <div style={{ borderRadius: "var(--radius)", overflow: "hidden", marginTop: 4, background: data.bg, padding: "24px", display: "flex", alignItems: "center", gap: 16 }}>
         <div style={{ flex: 1 }}>
           <p style={{ color: "var(--paper)", fontWeight: 800, fontSize: 18, margin: "0 0 8px", lineHeight: 1.2 }}>{data.headline || "Headline..."}</p>
           <p style={{ color: "var(--ink-muted)", fontSize: 13, margin: "0 0 16px" }}>{data.subtext || "Subtext..."}</p>
-          <div style={{ display: "inline-block", background: data.accent, color: "var(--paper)", padding: "8px 20px", borderRadius: 0, fontSize: 13, fontWeight: 700 }}>
+          <div style={{ display: "inline-block", background: data.accent, color: "var(--paper)", padding: "8px 20px", borderRadius: "var(--radius)", fontSize: 13, fontWeight: 700 }}>
             {data.cta_text || "CTA"}
           </div>
         </div>
@@ -170,7 +170,7 @@ function DealsEditor({ data, onChange }: { data: any; onChange: (d: any) => void
       </Field>
       <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--ink-muted)", marginBottom: 12 }}>Deal Tiles</p>
       {deals.map((deal: any, i: number) => (
-        <div key={i} style={{ background: "var(--paper-raised)", borderRadius: 0, padding: 16, marginBottom: 12, border: "1px solid var(--rule)" }}>
+        <div key={i} style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: 16, marginBottom: 12, border: "1px solid var(--rule)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
             <span style={{ fontWeight: 700, fontSize: 13 }}>Tile {i + 1}</span>
             <button onClick={() => removeDeal(i)} style={{ background: "none", border: "none", color: "var(--ink-faint)", cursor: "pointer", fontSize: 13 }}>✕ Remove</button>
@@ -187,13 +187,13 @@ function DealsEditor({ data, onChange }: { data: any; onChange: (d: any) => void
             </Field>
           </div>
           {/* Tile preview */}
-          <div style={{ marginTop: 10, background: deal.bg, borderRadius: 0, padding: "16px", display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ background: "var(--rule-firm)", color: deal.color, fontSize: 10, fontWeight: 800, textTransform: "uppercase", padding: "2px 8px", borderRadius: 0, width: "fit-content" }}>{deal.badge || "Badge"}</span>
+          <div style={{ marginTop: 10, background: deal.bg, borderRadius: "var(--radius)", padding: "16px", display: "flex", flexDirection: "column", gap: 6 }}>
+            <span style={{ background: "var(--rule-firm)", color: deal.color, fontSize: 10, fontWeight: 800, textTransform: "uppercase", padding: "2px 8px", borderRadius: "var(--radius)", width: "fit-content" }}>{deal.badge || "Badge"}</span>
             <span style={{ color: deal.color, fontWeight: 800, fontSize: 16 }}>{deal.label || "Label"}</span>
           </div>
         </div>
       ))}
-      <button onClick={addDeal} style={{ padding: "8px 16px", borderRadius: 0, border: "1px dashed var(--rule)", background: "var(--paper)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", cursor: "pointer", width: "100%" }}>
+      <button onClick={addDeal} style={{ padding: "8px 16px", borderRadius: "var(--radius)", border: "1px dashed var(--rule)", background: "var(--paper)", fontSize: 13, fontWeight: 600, color: "var(--ink-muted)", cursor: "pointer", width: "100%" }}>
         + Add Deal Tile
       </button>
     </>
@@ -212,7 +212,7 @@ function ValuePropsEditor({ data, onChange }: { data: any; onChange: (d: any) =>
     <>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         {props.map((prop: any, i: number) => (
-          <div key={i} style={{ background: "var(--paper-raised)", borderRadius: 0, padding: 14, border: "1px solid var(--rule)" }}>
+          <div key={i} style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: 14, border: "1px solid var(--rule)" }}>
             <Field label="Icon (emoji)"><input style={input} value={prop.icon ?? ""} onChange={e => updateProp(i, "icon", e.target.value)} /></Field>
             <Field label="Title"><input style={input} value={prop.title ?? ""} onChange={e => updateProp(i, "title", e.target.value)} /></Field>
             <Field label="Description"><input style={input} value={prop.text ?? ""} onChange={e => updateProp(i, "text", e.target.value)} /></Field>
@@ -249,7 +249,7 @@ export function HomepageAdminClient({ cms }: { cms: Record<string, { enabled: bo
   return (
     <div style={{ maxWidth: 860 }}>
       {saved && (
-        <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: 0, padding: "10px 16px", color: "var(--ok)", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
+        <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: "var(--radius)", padding: "10px 16px", color: "var(--ok)", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
           ✓ {saved.replace("_", " ")} saved and live on homepage
         </div>
       )}
@@ -270,7 +270,7 @@ export function HomepageAdminClient({ cms }: { cms: Record<string, { enabled: bo
         {(en) => { setValueOn(en); return <ValuePropsEditor data={valueData} onChange={setValueData} />; }}
       </SectionCard>
 
-      <div style={{ background: "var(--paper-raised)", borderRadius: 0, border: "1px dashed var(--rule)", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", border: "1px dashed var(--rule)", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div>
           <p style={{ fontWeight: 700, fontSize: 14, margin: 0 }}>Shop by Category</p>
           <p style={{ color: "var(--ink-faint)", fontSize: 13, margin: "2px 0 0" }}>Driven by your 12 product categories — always shown</p>
@@ -278,7 +278,7 @@ export function HomepageAdminClient({ cms }: { cms: Record<string, { enabled: bo
         <Link href="/admin/products" style={{ fontSize: 13, color: "var(--color-accent)", textDecoration: "none", fontWeight: 600 }}>Manage Products →</Link>
       </div>
 
-      <div style={{ background: "var(--paper-raised)", borderRadius: 0, border: "1px dashed var(--rule)", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12 }}>
+      <div style={{ background: "var(--paper-raised)", borderRadius: "var(--radius)", border: "1px dashed var(--rule)", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12 }}>
         <div>
           <p style={{ fontWeight: 700, fontSize: 14, margin: 0 }}>Featured Products</p>
           <p style={{ color: "var(--ink-faint)", fontSize: 13, margin: "2px 0 0" }}>Shows products with the Featured flag — toggle it in Products</p>

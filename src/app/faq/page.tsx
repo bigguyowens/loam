@@ -23,7 +23,7 @@ export default async function FaqPage() {
           </p>
           <Link href="/contact" style={{
             display: "inline-block", padding: "11px 28px", background: "var(--color-accent)",
-            color: "var(--paper)", borderRadius: 0, fontWeight: 700, fontSize: 15, textDecoration: "none",
+            color: "var(--paper)", borderRadius: "var(--radius)", fontWeight: 700, fontSize: 15, textDecoration: "none",
           }}>
             Can't find your answer? Contact Us →
           </Link>
@@ -44,7 +44,7 @@ export default async function FaqPage() {
                   <div style={{ width: 4, height: 24, background: "var(--color-accent)", borderRadius: 2 }} />
                   <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "var(--ink)" }}>{cat.name}</h2>
                 </div>
-                <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", padding: "4px 24px" }}>
+                <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", padding: "4px 24px" }}>
                   <FaqAccordion items={cat.items} />
                 </div>
               </div>
@@ -53,14 +53,14 @@ export default async function FaqPage() {
         )}
 
         {/* Contact CTA */}
-        <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: 32, textAlign: "center", marginTop: 16 }}>
+        <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: 32, textAlign: "center", marginTop: 16 }}>
           <h3 style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 700, color: "var(--ink)" }}>Still have questions?</h3>
           <p style={{ margin: "0 0 20px", color: "var(--ink-muted)", fontSize: 15 }}>
             Our team is available Mon–Fri 7am–6pm. We typically respond within a few hours.
           </p>
           <Link className="on-dark" href="/contact" style={{
             display: "inline-block", padding: "10px 24px", background: "var(--ink)",
-            color: "var(--paper)", borderRadius: 0, fontWeight: 600, fontSize: 14, textDecoration: "none",
+            color: "var(--paper)", borderRadius: "var(--radius)", fontWeight: 600, fontSize: 14, textDecoration: "none",
           }}>
             Get in Touch
           </Link>

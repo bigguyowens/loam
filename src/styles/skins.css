@@ -1,0 +1,111 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Skins — design languages, not colour schemes.
+
+   Each one rebinds the geometry, type and surface tokens. The components
+   never change; they only ever read tokens. Set data-skin on <html>.
+
+   Palette is a separate axis: the four --color-* values are set
+   independently, so any palette can run under any skin.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ── Letterpress (default) ────────────────────────────────────────────────
+   Paper stock, hairline rules, square corners, serif at editorial scale.
+   Defined in tokens.css; listed here so the set reads as three. */
+
+
+/* ── Studio ───────────────────────────────────────────────────────────────
+   The familiar modern storefront: white cards, generous radius, soft
+   shadows, geometric sans. Comfortable rather than characterful. */
+[data-skin="studio"] {
+  --paper:        #ffffff;
+  --paper-raised: #ffffff;
+  --paper-sunk:   #f6f7f9;
+
+  --ink-body:   #3f4754;
+  --ink-muted:  #6b7585;
+  --ink-faint:  #9aa3b2;
+
+  --rule:       #e8ebef;
+  --rule-firm:  #d6dbe3;
+
+  --radius: 12px;
+  --hair:   1px;
+
+  --tracking-label: 0.08em;
+  --tracking-tight: -0.01em;
+
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0:  1rem;
+  --step-1:  1.125rem;
+  --step-2:  1.375rem;
+  --step-3:  1.875rem;
+  --step-4:  clamp(2.25rem, 4.5vw, 3.25rem);
+  --step-5:  clamp(2.5rem, 6vw, 4rem);
+
+  --band:   clamp(3rem, 6vw, 5rem);
+}
+
+/* Studio softens the hard edges letterpress depends on. */
+[data-skin="studio"] .plate,
+[data-skin="studio"] .home-plate {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+  border-color: transparent;
+}
+[data-skin="studio"] .home-plate:hover {
+  box-shadow: 0 2px 4px rgba(16, 24, 40, 0.06), 0 16px 40px rgba(16, 24, 40, 0.1);
+  border-color: transparent;
+}
+[data-skin="studio"] .display {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+[data-skin="studio"] .grain::after { display: none; }
+
+
+/* ── Press ────────────────────────────────────────────────────────────────
+   Loud and flat. Heavy rules, no softness, tight tracking, oversized
+   display. Closer to a poster than a shop. */
+[data-skin="press"] {
+  --paper:        #f2f0eb;
+  --paper-raised: #ffffff;
+  --paper-sunk:   #e4e1d9;
+
+  --ink:        #0d0d0d;
+  --ink-body:   #2a2a2a;
+  --ink-muted:  #5c5c5c;
+  --ink-faint:  #8a8a8a;
+
+  --rule:       #0d0d0d;
+  --rule-firm:  #0d0d0d;
+
+  --radius: 0px;
+  --hair:   2px;
+
+  --tracking-label: 0.14em;
+  --tracking-tight: -0.045em;
+
+  --step-3:  2.5rem;
+  --step-4:  clamp(3rem, 7vw, 5.5rem);
+  --step-5:  clamp(3.5rem, 11vw, 9rem);
+}
+
+[data-skin="press"] .plate,
+[data-skin="press"] .home-plate {
+  border-width: 2px;
+  box-shadow: none;
+}
+[data-skin="press"] .home-plate:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+[data-skin="press"] .display {
+  font-weight: 700;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+[data-skin="press"] .grain::after { opacity: 0.25; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="press"] .home-plate:hover { transform: none; }
+}

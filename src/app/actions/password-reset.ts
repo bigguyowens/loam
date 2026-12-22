@@ -39,7 +39,7 @@ export async function requestPasswordReset(
     // Send email (fire and forget on error — still return ok)
     try {
       const { sendPasswordResetEmail } = await import("@/lib/email");
-      const resetUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/reset-password?token=${token}`;
+      const resetUrl = `${(process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000"}/reset-password?token=${token}`;
       await sendPasswordResetEmail({
         to:        user.email,
         firstName: user.first_name,

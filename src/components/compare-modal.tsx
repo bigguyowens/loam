@@ -70,7 +70,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
       <div style={{
         position: "fixed", top: "5vh", left: "50%", transform: "translateX(-50%)",
         width: "min(1100px, 95vw)", maxHeight: "88vh",
-        background: "var(--paper)", borderRadius: 0, zIndex: 401,
+        background: "var(--paper)", borderRadius: "var(--radius)", zIndex: 401,
         display: "flex", flexDirection: "column",
         overflow: "hidden",
       }}>
@@ -90,7 +90,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
           </div>
           <button
             onClick={onClose}
-            style={{ background: "transparent", border: "var(--hair) solid var(--rule-firm)", borderRadius: 0, width: 34, height: 34, cursor: "pointer", color: "var(--ink)", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
+            style={{ background: "transparent", border: "var(--hair) solid var(--rule-firm)", borderRadius: "var(--radius)", width: 34, height: 34, cursor: "pointer", color: "var(--ink)", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
           >
             ✕
           </button>
@@ -117,7 +117,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
                       <button
                         onClick={() => onRemove(p.id)}
                         title="Remove from compare"
-                        style={{ background: "var(--bad-bg)", border: "none", borderRadius: 0, color: "var(--bad)", fontSize: 11, fontWeight: 700, cursor: "pointer", padding: "2px 6px", flexShrink: 0 }}
+                        style={{ background: "var(--bad-bg)", border: "none", borderRadius: "var(--radius)", color: "var(--bad)", fontSize: 11, fontWeight: 700, cursor: "pointer", padding: "2px 6px", flexShrink: 0 }}
                       >
                         ✕
                       </button>
@@ -134,7 +134,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
                 {items.map(p => (
                   <Cell key={p.id}>
                     <Link href={`/products/${p.slug}`} onClick={onClose}>
-                      <div style={{ position: "relative", width: 120, height: 120, margin: "0 auto", borderRadius: 0, overflow: "hidden", background: "var(--paper-raised)" }}>
+                      <div style={{ position: "relative", width: 120, height: 120, margin: "0 auto", borderRadius: "var(--radius)", overflow: "hidden", background: "var(--paper-raised)" }}>
                         <ProductImage src={p.image} alt={p.name} fill style={{ objectFit: "contain" }} />
                       </div>
                       <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ink)", margin: "10px 0 0", lineHeight: 1.4 }}>{p.name}</p>
@@ -153,7 +153,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
                     </span>
                     <span style={{ fontSize: 11, color: "var(--ink-faint)", display: "block" }}>/ {p.unit}</span>
                     {p.price === minPrice && items.length > 1 && (
-                      <span style={{ display: "inline-block", marginTop: 4, background: "var(--paper-sunk)", border: "1px solid var(--paper-sunk)", borderRadius: 0, fontSize: 10, fontWeight: 800, color: "var(--color-accent)", padding: "2px 7px", textTransform: "uppercase" }}>
+                      <span style={{ display: "inline-block", marginTop: 4, background: "var(--paper-sunk)", border: "1px solid var(--paper-sunk)", borderRadius: "var(--radius)", fontSize: 10, fontWeight: 800, color: "var(--color-accent)", padding: "2px 7px", textTransform: "uppercase" }}>
                         Best Price
                       </span>
                     )}
@@ -171,7 +171,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
                       {p.ratingCount.toLocaleString()} reviews
                     </span>
                     {p.rating === maxRating && items.length > 1 && (
-                      <span style={{ display: "inline-block", marginTop: 4, background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: 0, fontSize: 10, fontWeight: 800, color: "var(--warn)", padding: "2px 7px", textTransform: "uppercase" }}>
+                      <span style={{ display: "inline-block", marginTop: 4, background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: "var(--radius)", fontSize: 10, fontWeight: 800, color: "var(--warn)", padding: "2px 7px", textTransform: "uppercase" }}>
                         Top Rated
                       </span>
                     )}

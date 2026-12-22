@@ -10,7 +10,7 @@ import {
 
 // ── Reusable label style ──────────────────────────────────
 const lbl: React.CSSProperties = { fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ad-muted)", display: "block", marginBottom: 4 };
-const inp: React.CSSProperties = { width: "100%", padding: "8px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" };
+const inp: React.CSSProperties = { width: "100%", padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, fontFamily: "inherit", boxSizing: "border-box" };
 
 // ── Sub row ───────────────────────────────────────────────
 function SubRow({ sub, onSaved, onDeleted }: { sub: AdminSubcategory; onSaved: () => void; onDeleted: () => void }) {
@@ -41,16 +41,16 @@ function SubRow({ sub, onSaved, onDeleted }: { sub: AdminSubcategory; onSaved: (
         <>
           <input value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === "Enter" && save()}
             style={{ ...inp, flex: 1, padding: "5px 10px" }} autoFocus />
-          <button onClick={save} disabled={busy} style={{ padding: "5px 14px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Save</button>
-          <button onClick={() => { setEditing(false); setName(sub.name); }} style={{ padding: "5px 10px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 12, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
+          <button onClick={save} disabled={busy} style={{ padding: "5px 14px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Save</button>
+          <button onClick={() => { setEditing(false); setName(sub.name); }} style={{ padding: "5px 10px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 12, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
           {err && <span style={{ color: "var(--bad)", fontSize: 12 }}>{err}</span>}
         </>
       ) : (
         <>
           <span style={{ flex: 1, fontSize: 13, color: "var(--ad-text2)" }}>{sub.name}</span>
           <span style={{ fontSize: 11, color: "var(--ad-muted2)" }}>{sub.slug}</span>
-          <button onClick={() => setEditing(true)} style={{ padding: "4px 10px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 600, cursor: "pointer", color: "var(--ad-text2)" }}>Edit</button>
-          <button onClick={remove} disabled={busy} style={{ padding: "4px 8px", borderRadius: 0, border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", fontSize: 11, fontWeight: 600, cursor: "pointer", color: "var(--bad)" }}>✕</button>
+          <button onClick={() => setEditing(true)} style={{ padding: "4px 10px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 11, fontWeight: 600, cursor: "pointer", color: "var(--ad-text2)" }}>Edit</button>
+          <button onClick={remove} disabled={busy} style={{ padding: "4px 8px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", fontSize: 11, fontWeight: 600, cursor: "pointer", color: "var(--bad)" }}>✕</button>
         </>
       )}
     </div>
@@ -74,7 +74,7 @@ function AddSubForm({ categoryId, onAdded }: { categoryId: number; onAdded: () =
   }
 
   if (!open) return (
-    <button onClick={() => setOpen(true)} style={{ marginTop: 8, padding: "6px 14px", borderRadius: 0, border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)" }}>
+    <button onClick={() => setOpen(true)} style={{ marginTop: 8, padding: "6px 14px", borderRadius: "var(--radius)", border: "1px dashed var(--rule-firm)", background: "var(--ad-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer", color: "var(--ad-muted)" }}>
       + Add Subcategory
     </button>
   );
@@ -84,8 +84,8 @@ function AddSubForm({ categoryId, onAdded }: { categoryId: number; onAdded: () =
       <input value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === "Enter" && submit()}
         placeholder="Subcategory name" autoFocus
         style={{ ...inp, flex: 1, padding: "7px 12px" }} />
-      <button onClick={submit} disabled={busy} style={{ padding: "7px 16px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Add</button>
-      <button onClick={() => { setOpen(false); setName(""); }} style={{ padding: "7px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
+      <button onClick={submit} disabled={busy} style={{ padding: "7px 16px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Add</button>
+      <button onClick={() => { setOpen(false); setName(""); }} style={{ padding: "7px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
       {err && <span style={{ color: "var(--bad)", fontSize: 12 }}>{err}</span>}
     </div>
   );
@@ -142,7 +142,7 @@ function CategoryRow({ cat, onRefresh }: { cat: AdminCategory; onRefresh: () => 
   }
 
   return (
-    <div style={{ background: "var(--ad-surface)", borderRadius: 0, border: `1px solid ${open ? "var(--rule)" : "var(--rule)"}`, overflow: "hidden", boxShadow: "0 1px 3px var(--paper-raised)" }}>
+    <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", border: `1px solid ${open ? "var(--rule)" : "var(--rule)"}`, overflow: "hidden", boxShadow: "0 1px 3px var(--paper-raised)" }}>
 
       {/* Row header */}
       <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 20px" }}>
@@ -156,7 +156,7 @@ function CategoryRow({ cat, onRefresh }: { cat: AdminCategory; onRefresh: () => 
         <button onClick={expand} style={{ flex: 1, background: "none", border: "none", cursor: "pointer", textAlign: "left", padding: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             <span style={{ fontWeight: 700, fontSize: 15, color: "var(--ad-text)" }}>{cat.name}</span>
-            <span style={{ fontSize: 11, color: "var(--ad-muted2)", background: "var(--ad-surface2)", padding: "2px 8px", borderRadius: 0, border: "1px solid var(--ad-border)" }}>{cat.slug}</span>
+            <span style={{ fontSize: 11, color: "var(--ad-muted2)", background: "var(--ad-surface2)", padding: "2px 8px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)" }}>{cat.slug}</span>
             <span style={{ fontSize: 12, color: "var(--ad-muted)" }}>{cat.productCount} products</span>
             <span style={{ fontSize: 12, color: "var(--ad-muted)" }}>{cat.subCount} subcategories</span>
             {cat.description && <span style={{ fontSize: 12, color: "var(--ad-muted2)", fontStyle: "italic" }}>{cat.description.slice(0, 60)}{cat.description.length > 60 ? "…" : ""}</span>}
@@ -166,10 +166,10 @@ function CategoryRow({ cat, onRefresh }: { cat: AdminCategory; onRefresh: () => 
         {saveOk && <span style={{ fontSize: 12, color: "var(--ok)", fontWeight: 600 }}>✓ Saved</span>}
 
         <button onClick={() => { setEditing(e => !e); setOpen(true); if (!open) { setLoadingSubs(true); getSubcategoriesForCategory(cat.id).then(d => { setSubs(d); setLoadingSubs(false); }); } }}
-          style={{ padding: "6px 14px", borderRadius: 0, border: "1px solid var(--ad-border)", background: editing ? "var(--paper-sunk)" : "white", color: editing ? "var(--color-accent)" : "var(--ink-body)", fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>
+          style={{ padding: "6px 14px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: editing ? "var(--paper-sunk)" : "white", color: editing ? "var(--color-accent)" : "var(--ink-body)", fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>
           {editing ? "Cancel Edit" : "Edit"}
         </button>
-        <button onClick={remove} style={{ padding: "6px 10px", borderRadius: 0, border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Delete</button>
+        <button onClick={remove} style={{ padding: "6px 10px", borderRadius: "var(--radius)", border: "1px solid var(--bad-bg)", background: "var(--bad-bg)", color: "var(--bad)", fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Delete</button>
       </div>
 
       {/* Expanded content */}
@@ -178,7 +178,7 @@ function CategoryRow({ cat, onRefresh }: { cat: AdminCategory; onRefresh: () => 
 
           {/* Edit form */}
           {editing && (
-            <div style={{ background: "var(--ad-surface2)", borderRadius: 0, border: "1px solid var(--ad-border)", padding: "18px 20px" }}>
+            <div style={{ background: "var(--ad-surface2)", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", padding: "18px 20px" }}>
               <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ad-text)", margin: "0 0 14px" }}>Edit Category</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
                 <div>
@@ -201,10 +201,10 @@ function CategoryRow({ cat, onRefresh }: { cat: AdminCategory; onRefresh: () => 
               </div>
               {err && <p style={{ color: "var(--bad)", fontSize: 13, margin: "0 0 10px" }}>{err}</p>}
               <div style={{ display: "flex", gap: 8 }}>
-                <button onClick={save} disabled={busy} style={{ padding: "8px 22px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+                <button onClick={save} disabled={busy} style={{ padding: "8px 22px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
                   {busy ? "Saving…" : "Save Changes"}
                 </button>
-                <button onClick={() => setEditing(false)} style={{ padding: "8px 16px", borderRadius: 0, border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
+                <button onClick={() => setEditing(false)} style={{ padding: "8px 16px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", background: "var(--ad-surface)", fontSize: 13, cursor: "pointer", color: "var(--ad-muted)" }}>Cancel</button>
               </div>
             </div>
           )}
@@ -286,7 +286,7 @@ function AddCategoryDrawer({ onAdded, onClose }: { onAdded: () => void; onClose:
           {err && <p style={{ color: "var(--bad)", fontSize: 13, margin: 0 }}>{err}</p>}
         </div>
         <div style={{ padding: "16px 24px", borderTop: "1px solid var(--ad-border)", flexShrink: 0 }}>
-          <button onClick={submit} disabled={busy} style={{ width: "100%", padding: "12px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 14, fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
+          <button onClick={submit} disabled={busy} style={{ width: "100%", padding: "12px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 14, fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
             {busy ? "Creating…" : "Create Category"}
           </button>
         </div>
@@ -316,7 +316,7 @@ export function CategoriesAdminClient({ categories: initial }: { categories: Adm
           <h1 style={{ fontSize: 22, fontWeight: 800, margin: "0 0 4px", color: "var(--ad-text)" }}>Categories</h1>
           <p style={{ color: "var(--ad-muted)", fontSize: 13, margin: 0 }}>{categories.length} categories · click a row to expand subcategories</p>
         </div>
-        <button onClick={() => setAddOpen(true)} style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+        <button onClick={() => setAddOpen(true)} style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
           New Category
         </button>

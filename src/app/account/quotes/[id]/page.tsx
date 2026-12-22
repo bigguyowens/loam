@@ -46,13 +46,13 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
             <Link href="/account/quotes" style={{ color: "var(--ink-muted)", fontSize: 13, textDecoration: "none" }}>← My Quotes</Link>
             <h1 style={{ color: "var(--paper)", fontSize: 22, fontWeight: 700, margin: "4px 0 0", display: "flex", alignItems: "center", gap: 10 }}>
               Quote #{quote.id}
-              <span style={{ padding: "2px 12px", borderRadius: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: ss.bg, color: ss.color }}>
+              <span style={{ padding: "2px 12px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 700, textTransform: "uppercase", background: ss.bg, color: ss.color }}>
                 {displayStatus}
               </span>
             </h1>
           </div>
           {savings > 0 && (
-            <div style={{ background: "var(--rule)", borderRadius: 0, padding: "10px 20px", textAlign: "center" }}>
+            <div style={{ background: "var(--rule)", borderRadius: "var(--radius)", padding: "10px 20px", textAlign: "center" }}>
               <p style={{ color: "var(--ok)", fontWeight: 800, fontSize: 18, margin: 0 }}>{fmt(savings)}</p>
               <p style={{ color: "var(--ink-muted)", fontSize: 11, margin: 0, fontWeight: 600, textTransform: "uppercase" }}>You Save</p>
             </div>
@@ -67,14 +67,14 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
 
           {/* Notes from team */}
           {quote.notes && (
-            <div style={{ background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: 0, padding: 20 }}>
+            <div style={{ background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: "var(--radius)", padding: 20 }}>
               <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--warn)", margin: "0 0 8px" }}>Message from our team</p>
               <p style={{ fontSize: 14, color: "var(--warn)", lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap" }}>{quote.notes}</p>
             </div>
           )}
 
           {/* Line items */}
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", overflow: "hidden" }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--color-border)" }}>
               <h2 style={{ fontSize: 15, fontWeight: 700, margin: 0 }}>Items in this Quote</h2>
             </div>
@@ -85,7 +85,7 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
                 ? ((Number(item.original_price) - Number(item.quoted_price)) / Number(item.original_price)) * 100 : 0;
               return (
                 <div key={item.id} style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 20px", borderBottom: i < items.length - 1 ? "1px solid var(--color-border)" : "none" }}>
-                  <div style={{ width: 60, height: 60, borderRadius: 0, overflow: "hidden", border: "1px solid var(--color-border)", flexShrink: 0, position: "relative", background: "var(--paper-raised)" }}>
+                  <div style={{ width: 60, height: 60, borderRadius: "var(--radius)", overflow: "hidden", border: "1px solid var(--color-border)", flexShrink: 0, position: "relative", background: "var(--paper-raised)" }}>
                     <ProductImage src={item.product_image} alt={item.product_name} fill sizes="60px" />
                   </div>
                   <div style={{ flex: 1 }}>
@@ -101,7 +101,7 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
                       )}
                       <span style={{ fontSize: 16, fontWeight: 800, color: "var(--ink)" }}>{fmt(Number(item.quoted_price))}</span>
                       {pct !== 0 && (
-                        <span style={{ fontSize: 11, fontWeight: 700, padding: "2px 7px", borderRadius: 0, background: pct > 0 ? "var(--ok-bg)" : "var(--bad-bg)", color: pct > 0 ? "var(--ok)" : "var(--bad)" }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, padding: "2px 7px", borderRadius: "var(--radius)", background: pct > 0 ? "var(--ok-bg)" : "var(--bad-bg)", color: pct > 0 ? "var(--ok)" : "var(--bad)" }}>
                           {pct > 0 ? `-${pct.toFixed(0)}%` : `+${Math.abs(pct).toFixed(0)}%`}
                         </span>
                       )}
@@ -140,12 +140,12 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
           )}
 
           {quote.order_id && (
-            <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: 0, padding: 20, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: "var(--radius)", padding: 20, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
                 <p style={{ fontWeight: 700, color: "var(--ok)", fontSize: 15, margin: 0 }}>✓ Order Placed!</p>
                 <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: "4px 0 0" }}>This quote was converted to an order.</p>
               </div>
-              <Link href={`/account/orders`} style={{ padding: "8px 18px", borderRadius: 0, background: "var(--ok)", color: "var(--paper)", fontWeight: 700, fontSize: 13, textDecoration: "none" }}>
+              <Link href={`/account/orders`} style={{ padding: "8px 18px", borderRadius: "var(--radius)", background: "var(--ok)", color: "var(--paper)", fontWeight: 700, fontSize: 13, textDecoration: "none" }}>
                 View Order #{quote.order_id} →
               </Link>
             </div>
@@ -154,7 +154,7 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
 
         {/* Right sidebar */}
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: 20 }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 20 }}>
             <h3 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Quote Details</h3>
             {[
               { label: "Quote #", val: `#${quote.id}` },
@@ -169,7 +169,7 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
             ))}
           </div>
 
-          <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: 0, padding: 16 }}>
+          <div style={{ background: "var(--ok-bg)", border: "1px solid var(--ok)", borderRadius: "var(--radius)", padding: 16 }}>
             <p style={{ fontSize: 12, fontWeight: 700, color: "var(--ok)", margin: "0 0 8px" }}>💰 Your Savings</p>
             <p style={{ fontSize: 24, fontWeight: 800, color: "var(--ok)", margin: "0 0 4px" }}>{fmt(savings)}</p>
             <p style={{ fontSize: 12, color: "var(--ink-muted)", margin: 0 }}>compared to list price of {fmt(listTotal)}</p>

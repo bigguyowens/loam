@@ -19,7 +19,7 @@ export function SendQuoteButton({ quoteId }: { quoteId: number }) {
     <button
       onClick={handleSend}
       disabled={sending}
-      style={{ padding: "8px 18px", borderRadius: 0, background: sending ? "var(--ink-faint)" : "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 13, cursor: sending ? "not-allowed" : "pointer" }}
+      style={{ padding: "8px 18px", borderRadius: "var(--radius)", background: sending ? "var(--ink-faint)" : "var(--color-accent)", color: "var(--paper)", border: "none", fontWeight: 700, fontSize: 13, cursor: sending ? "not-allowed" : "pointer" }}
     >
       {sending ? "Sending…" : "💌 Send to Customer"}
     </button>

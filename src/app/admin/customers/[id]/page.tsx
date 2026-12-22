@@ -63,7 +63,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
         <Link href="/admin/customers" style={{ color: "var(--ad-muted2)", textDecoration: "none", fontSize: 13 }}>← Customers</Link>
         <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>{customer.first_name} {customer.last_name}</h1>
-        <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: customer.role === "admin" ? "var(--paper-sunk)" : "var(--paper-sunk)", color: customer.role === "admin" ? "var(--color-accent)" : "var(--ink-muted)" }}>
+        <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: customer.role === "admin" ? "var(--paper-sunk)" : "var(--paper-sunk)", color: customer.role === "admin" ? "var(--color-accent)" : "var(--ink-muted)" }}>
           {customer.role}
         </span>
       </div>
@@ -74,9 +74,9 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
           {/* Profile card */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
-              <div style={{ width: 52, height: 52, borderRadius: 0, background: "var(--info)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--paper)", fontWeight: 700, fontSize: 18 }}>
+              <div style={{ width: 52, height: 52, borderRadius: "var(--radius)", background: "var(--info)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--paper)", fontWeight: 700, fontSize: 18 }}>
                 {customer.first_name[0]}{customer.last_name[0]}
               </div>
               <div>
@@ -98,7 +98,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
               { label: "Products Viewed", value: productViews.length },
               { label: "Total Views",    value: totalViews },
             ].map(s => (
-              <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "14px", textAlign: "center" }}>
+              <div key={s.label} style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: "14px", textAlign: "center" }}>
                 <p style={{ fontSize: 20, fontWeight: 800, margin: "0 0 4px", color: "var(--ad-text)" }}>{s.value}</p>
                 <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", color: "var(--ad-muted2)", margin: 0, lineHeight: 1.3 }}>{s.label}</p>
               </div>
@@ -107,7 +107,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
 
           {/* Wishlists */}
           {wishlists.length > 0 && (
-            <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+            <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
               <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 12px" }}>Wishlists</h2>
               {wishlists.map((w, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderBottom: "1px solid var(--ad-border2)" }}>
@@ -119,11 +119,11 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
           )}
 
           {/* Promo usage */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
               🎟 Promo Codes Used
               {promoUses.length > 0 && (
-                <span style={{ fontSize: 11, fontWeight: 700, background: "var(--paper-sunk)", color: "var(--color-accent)", padding: "1px 8px", borderRadius: 0, border: "1px solid var(--paper-sunk)" }}>{promoUses.length}</span>
+                <span style={{ fontSize: 11, fontWeight: 700, background: "var(--paper-sunk)", color: "var(--color-accent)", padding: "1px 8px", borderRadius: "var(--radius)", border: "1px solid var(--paper-sunk)" }}>{promoUses.length}</span>
               )}
             </h2>
             {promoUses.length === 0 ? (
@@ -131,7 +131,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
             ) : promoUses.map((u, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 0", borderBottom: i < promoUses.length - 1 ? "1px solid var(--paper-sunk)" : "none" }}>
                 <div>
-                  <span style={{ fontFamily: "monospace", fontWeight: 800, fontSize: 13, background: "var(--ad-surface2)", padding: "1px 7px", borderRadius: 0, border: "1px solid var(--ad-border)" }}>{u.code}</span>
+                  <span style={{ fontFamily: "monospace", fontWeight: 800, fontSize: 13, background: "var(--ad-surface2)", padding: "1px 7px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)" }}>{u.code}</span>
                   <span style={{ marginLeft: 8, fontSize: 12, color: "var(--ok)", fontWeight: 700 }}>{u.discount_percent}% off</span>
                   {u.order_id && <span style={{ marginLeft: 8, fontSize: 11, color: "var(--ad-muted2)" }}>Order #{u.order_id}</span>}
                 </div>
@@ -141,14 +141,14 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
           </div>
 
           {/* Role management */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Admin Access</h2>
             <p style={{ fontSize: 12, color: "var(--ad-muted2)", margin: "0 0 14px" }}>Grants full access to the admin panel</p>
             <AdminRoleToggle userId={customer.id} currentRole={customer.role} />
           </div>
 
           {/* Temp password */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Account Access</h2>
             <p style={{ fontSize: 12, color: "var(--ad-muted2)", margin: "0 0 14px" }}>
               Issue a temporary password that expires in 24 hours. The user will be forced to set a new password on login.
@@ -160,12 +160,12 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
           </div>
 
           {/* Privacy consent */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px", display: "flex", alignItems: "center", gap: 8 }}>
               🔒 Privacy Consent
               {consent?.privacy_consent
-                ? <span style={{ fontSize: 11, fontWeight: 700, background: "var(--ok-bg)", color: "var(--ok)", padding: "1px 8px", borderRadius: 0, border: "1px solid var(--ok-bg)" }}>Accepted</span>
-                : <span style={{ fontSize: 11, fontWeight: 700, background: "var(--warn-bg)", color: "var(--warn)", padding: "1px 8px", borderRadius: 0, border: "1px solid var(--warn-bg)" }}>Pending</span>
+                ? <span style={{ fontSize: 11, fontWeight: 700, background: "var(--ok-bg)", color: "var(--ok)", padding: "1px 8px", borderRadius: "var(--radius)", border: "1px solid var(--ok-bg)" }}>Accepted</span>
+                : <span style={{ fontSize: 11, fontWeight: 700, background: "var(--warn-bg)", color: "var(--warn)", padding: "1px 8px", borderRadius: "var(--radius)", border: "1px solid var(--warn-bg)" }}>Pending</span>
               }
             </h2>
             {consent?.privacy_consent ? (
@@ -193,12 +193,12 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
           </div>
 
           {/* Geo location */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px", display: "flex", alignItems: "center", gap: 8 }}>
               📍 Location
               {customer.geo_updated_at
-                ? <span style={{ fontSize: 11, fontWeight: 700, background: "var(--info-bg)", color: "var(--info)", padding: "1px 8px", borderRadius: 0, border: "1px solid var(--info-bg)" }}>Detected</span>
-                : <span style={{ fontSize: 11, fontWeight: 700, background: "var(--paper-sunk)", color: "var(--ink-muted)", padding: "1px 8px", borderRadius: 0, border: "1px solid var(--rule)" }}>Unknown</span>
+                ? <span style={{ fontSize: 11, fontWeight: 700, background: "var(--info-bg)", color: "var(--info)", padding: "1px 8px", borderRadius: "var(--radius)", border: "1px solid var(--info-bg)" }}>Detected</span>
+                : <span style={{ fontSize: 11, fontWeight: 700, background: "var(--paper-sunk)", color: "var(--ink-muted)", padding: "1px 8px", borderRadius: "var(--radius)", border: "1px solid var(--rule)" }}>Unknown</span>
               }
             </h2>
             {customer.geo_city ? (
@@ -240,7 +240,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
 
           {/* Order history */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, overflow: "hidden" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--ad-border2)" }}>
               <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0 }}>Order History</h2>
             </div>
@@ -265,7 +265,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
                         <td style={{ padding: "12px 16px", color: "var(--ad-muted)" }}>{o.item_count}</td>
                         <td style={{ padding: "12px 16px", fontWeight: 700 }}>${Number(o.total).toFixed(2)}</td>
                         <td style={{ padding: "12px 16px" }}>
-                          <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: sc.bg, color: sc.color }}>{o.status}</span>
+                          <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: sc.bg, color: sc.color }}>{o.status}</span>
                         </td>
                         <td style={{ padding: "12px 16px" }}>
                           <Link href={`/admin/orders/${o.id}`} style={{ color: "var(--color-accent)", textDecoration: "none", fontSize: 12, fontWeight: 600 }}>View →</Link>
@@ -279,12 +279,12 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
           </div>
 
           {/* Recently Viewed */}
-          <div style={{ background: "var(--ad-surface)", borderRadius: 0, overflow: "hidden" }}>
+          <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--ad-border2)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
                 👁 Recently Viewed Products
                 {productViews.length > 0 && (
-                  <span style={{ fontSize: 11, fontWeight: 700, background: "var(--info-bg)", color: "var(--info)", padding: "1px 8px", borderRadius: 0, border: "1px solid var(--info-bg)" }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, background: "var(--info-bg)", color: "var(--info)", padding: "1px 8px", borderRadius: "var(--radius)", border: "1px solid var(--info-bg)" }}>
                     {productViews.length} unique
                   </span>
                 )}
@@ -304,7 +304,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
                     borderBottom: i < productViews.length - 1 ? "1px solid var(--paper-raised)" : "none",
                   }}>
                     {/* Thumbnail */}
-                    <div style={{ width: 44, height: 44, borderRadius: 0, overflow: "hidden", border: "1px solid var(--ad-border)", flexShrink: 0, position: "relative", background: "var(--ad-surface2)" }}>
+                    <div style={{ width: 44, height: 44, borderRadius: "var(--radius)", overflow: "hidden", border: "1px solid var(--ad-border)", flexShrink: 0, position: "relative", background: "var(--ad-surface2)" }}>
                       <ProductImage src={v.image} alt={v.product_name} fill sizes="44px" />
                     </div>
 

@@ -33,7 +33,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           { label: "Profile",    href: "/account/profile" },
         ].map(item => (
           <a key={item.href} href={item.href} style={{
-            flexShrink: 0, padding: "7px 14px", borderRadius: 0, fontSize: 13, fontWeight: 600,
+            flexShrink: 0, padding: "7px 14px", borderRadius: "var(--radius)", fontSize: 13, fontWeight: 600,
             background: "var(--paper)", border: "1px solid var(--color-border)",
             color: "var(--color-foreground)", textDecoration: "none", whiteSpace: "nowrap",
           }}>{item.label}</a>

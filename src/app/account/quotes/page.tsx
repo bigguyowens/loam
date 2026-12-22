@@ -39,7 +39,7 @@ export default async function AccountQuotesPage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {quotes.length === 0 ? (
-          <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "48px 24px", textAlign: "center" }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "48px 24px", textAlign: "center" }}>
             <p style={{ fontSize: 32, margin: "0 0 8px" }}>📋</p>
             <p style={{ fontWeight: 700, fontSize: 16, margin: "0 0 8px" }}>No quotes yet</p>
             <p style={{ color: "var(--color-muted)", fontSize: 14 }}>Contact us to request custom pricing for large orders.</p>
@@ -51,7 +51,7 @@ export default async function AccountQuotesPage() {
             return (
               <Link key={q.id} href={`/account/quotes/${q.id}`} style={{ textDecoration: "none", display: "block" }}>
                 <div style={{
-                  background: "var(--paper)", borderRadius: 0, border: `1px solid ${actionNeeded ? "var(--paper-sunk)" : "var(--color-border)"}`,
+                  background: "var(--paper)", borderRadius: "var(--radius)", border: `1px solid ${actionNeeded ? "var(--paper-sunk)" : "var(--color-border)"}`,
                   padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between",
                   boxShadow: actionNeeded ? "0 0 0 2px var(--paper-sunk)" : "none",
                   transition: "box-shadow 0.15s",
@@ -59,11 +59,11 @@ export default async function AccountQuotesPage() {
                   <div>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
                       <span style={{ fontWeight: 800, fontSize: 15, color: "var(--ink)" }}>Quote #{q.id}</span>
-                      <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "var(--warn-bg)" : ss.bg, color: isExpired ? "var(--warn)" : ss.color }}>
+                      <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: isExpired ? "var(--warn-bg)" : ss.bg, color: isExpired ? "var(--warn)" : ss.color }}>
                         {isExpired ? "Expired" : q.status}
                       </span>
                       {actionNeeded && (
-                        <span style={{ padding: "2px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, background: "var(--paper-sunk)", color: "var(--color-accent)", border: "1px solid var(--paper-sunk)" }}>
+                        <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, background: "var(--paper-sunk)", color: "var(--color-accent)", border: "1px solid var(--paper-sunk)" }}>
                           Action Required
                         </span>
                       )}

@@ -52,7 +52,7 @@ export function CartSummary() {
       {/* Promo code input */}
       <div className="px-5 pt-4 pb-2">
         {promo ? (
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--ok-bg)", border: "1px solid var(--ok-bg)", borderRadius: 0, padding: "8px 12px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--ok-bg)", border: "1px solid var(--ok-bg)", borderRadius: "var(--radius)", padding: "8px 12px" }}>
             <div>
               <p style={{ fontSize: 12, fontWeight: 700, color: "var(--ok)", margin: 0 }}>
                 🎉 {promo.code} — {promo.discount_percent}% off
@@ -70,12 +70,12 @@ export function CartSummary() {
                 onChange={e => { setCode(e.target.value.toUpperCase()); setError(""); }}
                 onKeyDown={e => e.key === "Enter" && applyCode()}
                 placeholder="Enter code"
-                style={{ flex: 1, padding: "8px 10px", border: "1px solid var(--rule)", borderRadius: 0, fontSize: 13, fontFamily: "inherit", textTransform: "uppercase", letterSpacing: "0.05em", outline: "none" }}
+                style={{ flex: 1, padding: "8px 10px", border: "1px solid var(--rule)", borderRadius: "var(--radius)", fontSize: 13, fontFamily: "inherit", textTransform: "uppercase", letterSpacing: "0.05em", outline: "none" }}
               />
               <button
                 onClick={applyCode}
                 disabled={loading || !code.trim()}
-                style={{ padding: "8px 14px", borderRadius: 0, border: "none", background: code.trim() ? "var(--color-accent)" : "var(--rule)", color: code.trim() ? "white" : "var(--ink-faint)", fontSize: 12, fontWeight: 700, cursor: code.trim() ? "pointer" : "default", transition: "all 0.15s", whiteSpace: "nowrap" }}
+                style={{ padding: "8px 14px", borderRadius: "var(--radius)", border: "none", background: code.trim() ? "var(--color-accent)" : "var(--rule)", color: code.trim() ? "white" : "var(--ink-faint)", fontSize: 12, fontWeight: 700, cursor: code.trim() ? "pointer" : "default", transition: "all 0.15s", whiteSpace: "nowrap" }}
               >
                 {loading ? "…" : "Apply"}
               </button>

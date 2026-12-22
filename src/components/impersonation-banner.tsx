@@ -63,7 +63,7 @@ export function ImpersonationBanner() {
           onClick={handleEnd}
           style={{
             padding: "6px 16px", background: "var(--paper)", color: "var(--color-accent)",
-            border: "none", borderRadius: 0, fontSize: 12, fontWeight: 800,
+            border: "none", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 800,
             cursor: "pointer",
           }}>
           ✕ End Session

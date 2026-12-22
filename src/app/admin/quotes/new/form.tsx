@@ -32,7 +32,7 @@ function LineRow({
       <input
         type="number" min={1} value={item.quantity}
         onChange={e => onChange(index, "quantity", Math.max(1, parseInt(e.target.value) || 1))}
-        style={{ padding: "6px 8px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, width: "100%", textAlign: "center" }}
+        style={{ padding: "6px 8px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, width: "100%", textAlign: "center" }}
       />
 
       <div style={{ textAlign: "right" }}>
@@ -48,7 +48,7 @@ function LineRow({
             type="number" min={0} step={0.01}
             value={item.quoted_price}
             onChange={e => onChange(index, "quoted_price", parseFloat(e.target.value) || 0)}
-            style={{ padding: "5px 6px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, width: "100%", fontWeight: 700 }}
+            style={{ padding: "5px 6px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, width: "100%", fontWeight: 700 }}
           />
         </div>
       </div>
@@ -150,11 +150,11 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
         {error && (
-          <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "12px 16px", color: "var(--bad)", fontSize: 14 }}>{error}</div>
+          <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "12px 16px", color: "var(--bad)", fontSize: 14 }}>{error}</div>
         )}
 
         {/* Customer picker */}
-        <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Customer</h2>
 
           {selectedCustomer ? (
@@ -171,10 +171,10 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
                 placeholder="Search customers by name or email…"
                 value={customerSearch}
                 onChange={e => setCustomerSearch(e.target.value)}
-                style={{ width: "100%", padding: "9px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 14, boxSizing: "border-box" }}
+                style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 14, boxSizing: "border-box" }}
               />
               {customerSearch.length > 0 && filteredCustomers.length > 0 && (
-                <div style={{ position: "absolute", top: "100%", left: 0, right: 0, background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: 0, zIndex: 50, maxHeight: 240, overflowY: "auto" }}>
+                <div style={{ position: "absolute", top: "100%", left: 0, right: 0, background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", zIndex: 50, maxHeight: 240, overflowY: "auto" }}>
                   {filteredCustomers.slice(0, 8).map(c => (
                     <button key={c.id} onClick={() => { setCustomerId(c.id); setCustomerSearch(""); }}
                       style={{ display: "block", width: "100%", textAlign: "left", padding: "10px 14px", border: "none", background: "none", cursor: "pointer", borderBottom: "1px solid var(--paper-raised)" }}>
@@ -189,7 +189,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
         </div>
 
         {/* Product search + line items */}
-        <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Line Items</h2>
 
           {/* Search */}
@@ -198,10 +198,10 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
               placeholder="Search products to add…"
               value={productSearch}
               onChange={e => setProductSearch(e.target.value)}
-              style={{ width: "100%", padding: "9px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 14, boxSizing: "border-box" }}
+              style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 14, boxSizing: "border-box" }}
             />
             {filteredProducts.length > 0 && (
-              <div style={{ position: "absolute", top: "100%", left: 0, right: 0, background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: 0, zIndex: 50 }}>
+              <div style={{ position: "absolute", top: "100%", left: 0, right: 0, background: "var(--ad-surface)", border: "1px solid var(--ad-border)", borderRadius: "var(--radius)", zIndex: 50 }}>
                 {filteredProducts.map(p => (
                   <button key={p.id} onClick={() => addProduct(p)}
                     style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", textAlign: "left", padding: "10px 14px", border: "none", background: "none", cursor: "pointer", borderBottom: "1px solid var(--paper-raised)" }}>
@@ -235,7 +235,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
         </div>
 
         {/* Notes */}
-        <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Notes</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div>
@@ -244,7 +244,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
                 value={notes} onChange={e => setNotes(e.target.value)}
                 placeholder="Thank you for your interest! This quote includes custom pricing for your project…"
                 rows={3}
-                style={{ width: "100%", padding: "9px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, boxSizing: "border-box", resize: "vertical" }}
+                style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, boxSizing: "border-box", resize: "vertical" }}
               />
             </div>
             <div>
@@ -253,7 +253,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
                 value={internalNotes} onChange={e => setInternalNotes(e.target.value)}
                 placeholder="e.g. Bulk order customer, negotiate shipping…"
                 rows={2}
-                style={{ width: "100%", padding: "9px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 13, boxSizing: "border-box", resize: "vertical" }}
+                style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 13, boxSizing: "border-box", resize: "vertical" }}
               />
             </div>
           </div>
@@ -264,7 +264,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
         {/* Summary */}
-        <div style={{ background: "var(--ad-surface)", borderRadius: 0, padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: 20, boxShadow: "0 1px 4px var(--paper-sunk)" }}>
           <h2 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 16px" }}>Quote Summary</h2>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14, marginBottom: 16 }}>
@@ -288,7 +288,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
             <input
               type="date" value={expiresAt}
               onChange={e => setExpiresAt(e.target.value)}
-              style={{ width: "100%", padding: "8px 12px", borderRadius: 0, border: "1px solid var(--ad-border)", fontSize: 14, boxSizing: "border-box" }}
+              style={{ width: "100%", padding: "8px 12px", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontSize: 14, boxSizing: "border-box" }}
             />
           </div>
 
@@ -297,7 +297,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
               onClick={() => handleSave(true)}
               disabled={saving || !customerId || !items.length}
               style={{
-                padding: "11px 0", borderRadius: 0, border: "none", fontWeight: 700, fontSize: 14,
+                padding: "11px 0", borderRadius: "var(--radius)", border: "none", fontWeight: 700, fontSize: 14,
                 background: saving || !customerId || !items.length ? "var(--ink-faint)" : "var(--color-accent)",
                 color: "var(--paper)", cursor: saving || !customerId || !items.length ? "not-allowed" : "pointer",
                 width: "100%",
@@ -309,7 +309,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
               onClick={() => handleSave(false)}
               disabled={saving || !customerId || !items.length}
               style={{
-                padding: "11px 0", borderRadius: 0, border: "1px solid var(--ad-border)", fontWeight: 700, fontSize: 14,
+                padding: "11px 0", borderRadius: "var(--radius)", border: "1px solid var(--ad-border)", fontWeight: 700, fontSize: 14,
                 background: "var(--ad-surface)", color: "var(--ad-text2)",
                 cursor: saving || !customerId || !items.length ? "not-allowed" : "pointer",
                 width: "100%",
@@ -321,7 +321,7 @@ export function NewQuoteForm({ customers, products }: { customers: Customer[]; p
         </div>
 
         {/* Tips */}
-        <div style={{ background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: 0, padding: 16 }}>
+        <div style={{ background: "var(--warn-bg)", border: "1px solid var(--warn-bg)", borderRadius: "var(--radius)", padding: 16 }}>
           <p style={{ fontSize: 12, fontWeight: 700, color: "var(--warn)", margin: "0 0 8px" }}>💡 Tips</p>
           <ul style={{ fontSize: 12, color: "var(--warn)", margin: 0, paddingLeft: 16, lineHeight: 1.6 }}>
             <li>Set quoted price below list to offer a discount</li>

@@ -6,7 +6,7 @@ import { registerAction } from "@/app/actions/auth";
 const initialState: { error?: string } = {};
 
 const inputStyle = {
-  padding: "9px 12px", borderRadius: 0,
+  padding: "9px 12px", borderRadius: "var(--radius)",
   border: "1px solid var(--color-border)", fontSize: 14, outline: "none", width: "100%",
 };
 
@@ -18,7 +18,7 @@ export function RegisterForm() {
       <h1 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 4px", color: "var(--color-foreground)" }}>Create account</h1>
 
       {state?.error && (
-        <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad-bg)", borderRadius: 0, padding: "10px 14px", fontSize: 13, color: "var(--bad)" }}>
+        <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad-bg)", borderRadius: "var(--radius)", padding: "10px 14px", fontSize: 13, color: "var(--bad)" }}>
           {state.error}
         </div>
       )}
@@ -63,7 +63,7 @@ export function RegisterForm() {
         type="submit"
         disabled={pending}
         style={{
-          marginTop: 4, padding: "10px 0", borderRadius: 0, border: "none",
+          marginTop: 4, padding: "10px 0", borderRadius: "var(--radius)", border: "none",
           background: pending ? "var(--ink-faint)" : "var(--color-accent)",
           color: "var(--paper)", fontWeight: 700, fontSize: 15, cursor: pending ? "not-allowed" : "pointer",
         }}

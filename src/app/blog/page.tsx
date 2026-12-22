@@ -7,7 +7,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "lon
 
 function PostCard({ post }: { post: BlogPost }) {
   return (
-    <Link href={`/blog/${post.slug}`} style={{ textDecoration: "none", display: "flex", flexDirection: "column", background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", overflow: "hidden", transition: "box-shadow 0.15s" }}>
+    <Link href={`/blog/${post.slug}`} style={{ textDecoration: "none", display: "flex", flexDirection: "column", background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", overflow: "hidden", transition: "box-shadow 0.15s" }}>
       {/* Cover image */}
       <div style={{ position: "relative", height: 180, background: "var(--paper-sunk)", flexShrink: 0 }}>
         {post.cover_image ? (
@@ -20,7 +20,7 @@ function PostCard({ post }: { post: BlogPost }) {
           </div>
         )}
         {/* Category badge */}
-        <span style={{ position: "absolute", top: 10, left: 10, padding: "3px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
+        <span style={{ position: "absolute", top: 10, left: 10, padding: "3px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
           {post.category_name}
         </span>
       </div>
@@ -38,7 +38,7 @@ function PostCard({ post }: { post: BlogPost }) {
 
 function FeaturedCard({ post }: { post: BlogPost }) {
   return (
-    <Link href={`/blog/${post.slug}`} style={{ textDecoration: "none", display: "grid", gridTemplateColumns: "1fr 1fr", background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", overflow: "hidden", boxShadow: "0 2px 8px var(--paper-sunk)" }} className="featured-card">
+    <Link href={`/blog/${post.slug}`} style={{ textDecoration: "none", display: "grid", gridTemplateColumns: "1fr 1fr", background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", overflow: "hidden", boxShadow: "0 2px 8px var(--paper-sunk)" }} className="featured-card">
       <div style={{ position: "relative", minHeight: 260, background: "var(--paper-sunk)" }}>
         {post.cover_image ? (
           <Image src={post.cover_image} alt={post.title} fill style={{ objectFit: "cover" }} sizes="600px" />
@@ -47,7 +47,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
             <span style={{ fontSize: 64 }}>📰</span>
           </div>
         )}
-        <span style={{ position: "absolute", top: 14, left: 14, padding: "4px 12px", borderRadius: 0, fontSize: 11, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
+        <span style={{ position: "absolute", top: 14, left: 14, padding: "4px 12px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
           {post.category_name}
         </span>
       </div>
@@ -90,11 +90,11 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: Pr
 
         {/* Category filter pills */}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 32 }}>
-          <Link href="/blog" style={{ padding: "6px 16px", borderRadius: 0, fontSize: 13, fontWeight: 700, textDecoration: "none", background: !catFilter ? "var(--color-accent)" : "white", color: !catFilter ? "white" : "var(--ink-muted)", border: "1px solid", borderColor: !catFilter ? "var(--color-accent)" : "var(--rule)" }}>
+          <Link href="/blog" style={{ padding: "6px 16px", borderRadius: "var(--radius)", fontSize: 13, fontWeight: 700, textDecoration: "none", background: !catFilter ? "var(--color-accent)" : "white", color: !catFilter ? "white" : "var(--ink-muted)", border: "1px solid", borderColor: !catFilter ? "var(--color-accent)" : "var(--rule)" }}>
             All Posts
           </Link>
           {(categories as BlogCategory[]).map(cat => (
-            <Link key={cat.slug} href={`/blog?category=${cat.slug}`} style={{ padding: "6px 16px", borderRadius: 0, fontSize: 13, fontWeight: 700, textDecoration: "none", background: catFilter === cat.slug ? cat.color : "white", color: catFilter === cat.slug ? "white" : "var(--ink-muted)", border: "1px solid", borderColor: catFilter === cat.slug ? cat.color : "var(--rule)" }}>
+            <Link key={cat.slug} href={`/blog?category=${cat.slug}`} style={{ padding: "6px 16px", borderRadius: "var(--radius)", fontSize: 13, fontWeight: 700, textDecoration: "none", background: catFilter === cat.slug ? cat.color : "white", color: catFilter === cat.slug ? "white" : "var(--ink-muted)", border: "1px solid", borderColor: catFilter === cat.slug ? cat.color : "var(--rule)" }}>
               {cat.name}
               {(cat.post_count ?? 0) > 0 && <span style={{ marginLeft: 5, opacity: 0.7 }}>({cat.post_count})</span>}
             </Link>

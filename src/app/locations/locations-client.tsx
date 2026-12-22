@@ -110,7 +110,7 @@ export function LocationsClient({ centers }: Props) {
         {/* Left: location cards */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {userGeo && (
-            <div style={{ padding: "10px 14px", borderRadius: 0, background: "var(--info-bg)", border: "1px solid var(--info-bg)", fontSize: 13, color: "var(--info)", fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ padding: "10px 14px", borderRadius: "var(--radius)", background: "var(--info-bg)", border: "1px solid var(--info-bg)", fontSize: 13, color: "var(--info)", fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
               📍 Nearest to {userGeo.city}, {userGeo.region}
             </div>
           )}
@@ -125,7 +125,7 @@ export function LocationsClient({ centers }: Props) {
                   all: "unset", cursor: "pointer", display: "block",
                   background: isActive ? "var(--paper-sunk)" : "var(--paper)",
                   border: `2px solid ${isActive ? "var(--color-accent)" : "var(--rule)"}`,
-                  borderRadius: 0, padding: "16px 18px",
+                  borderRadius: "var(--radius)", padding: "16px 18px",
                   textAlign: "left", transition: "all 0.15s",
                   boxShadow: isActive ? "0 2px 12px color-mix(in srgb, var(--color-accent) 15%, transparent)" : "0 1px 4px var(--paper-sunk)",
                 }}
@@ -152,7 +152,7 @@ export function LocationsClient({ centers }: Props) {
                 <p style={{ fontSize: 12, color: "var(--ink-faint)", margin: "0 0 10px" }}>{c.hours}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                   {c.services.map(s => (
-                    <span key={s} style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", padding: "2px 7px", borderRadius: 0, background: isActive ? "color-mix(in srgb, var(--color-accent) 10%, transparent)" : "var(--paper-sunk)", color: isActive ? "var(--color-accent)" : "var(--ink-muted)" }}>
+                    <span key={s} style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", padding: "2px 7px", borderRadius: "var(--radius)", background: isActive ? "color-mix(in srgb, var(--color-accent) 10%, transparent)" : "var(--paper-sunk)", color: isActive ? "var(--color-accent)" : "var(--ink-muted)" }}>
                       {s}
                     </span>
                   ))}
@@ -167,11 +167,11 @@ export function LocationsClient({ centers }: Props) {
           {/* Leaflet map */}
           <div
             ref={mapRef}
-            style={{ width: "100%", height: 420, borderRadius: 0, border: "1px solid var(--rule)", overflow: "hidden", background: "var(--paper-sunk)" }}
+            style={{ width: "100%", height: 420, borderRadius: "var(--radius)", border: "1px solid var(--rule)", overflow: "hidden", background: "var(--paper-sunk)" }}
           />
 
           {/* Selected center detail */}
-          <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: 0, padding: "20px 24px" }}>
+          <div style={{ background: "var(--paper)", border: "1px solid var(--rule)", borderRadius: "var(--radius)", padding: "20px 24px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
               <div>
                 <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--color-accent)", margin: "0 0 4px" }}>Selected Location</p>
@@ -181,7 +181,7 @@ export function LocationsClient({ centers }: Props) {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selected?.address}, ${selected?.city}, ${selected?.state} ${selected?.zip}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: 13, fontWeight: 700, color: "var(--color-accent)", textDecoration: "none", background: "var(--paper-sunk)", border: "1px solid var(--paper-sunk)", borderRadius: 0, padding: "8px 14px", flexShrink: 0 }}
+                style={{ fontSize: 13, fontWeight: 700, color: "var(--color-accent)", textDecoration: "none", background: "var(--paper-sunk)", border: "1px solid var(--paper-sunk)", borderRadius: "var(--radius)", padding: "8px 14px", flexShrink: 0 }}
               >
                 Get Directions ↗
               </a>

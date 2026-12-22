@@ -61,8 +61,8 @@ export default async function AboutPage() {
             <h1 style={{ fontSize: "clamp(28px, 5vw, 52px)", fontWeight: 900, color: "var(--paper)", lineHeight: 1.1, margin: "0 0 18px", maxWidth: 600 }}>{hero.headline}</h1>
             <p style={{ fontSize: 16, color: "var(--ink-muted)", maxWidth: 480, lineHeight: 1.7, margin: "0 0 28px" }}>{hero.subtext}</p>
             <div className="about-hero-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              {hero.cta_primary_text && <Link href={hero.cta_primary_link ?? "/products"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{hero.cta_primary_text}</Link>}
-              {hero.cta_secondary_text && <Link href={hero.cta_secondary_link ?? "/contact"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: 0, border: "1px solid var(--rule-firm)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{hero.cta_secondary_text}</Link>}
+              {hero.cta_primary_text && <Link href={hero.cta_primary_link ?? "/products"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{hero.cta_primary_text}</Link>}
+              {hero.cta_secondary_text && <Link href={hero.cta_secondary_link ?? "/contact"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: "var(--radius)", border: "1px solid var(--rule-firm)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{hero.cta_secondary_text}</Link>}
             </div>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default async function AboutPage() {
               ))}
             </div>
             {mission.image && (
-              <div style={{ position: "relative", borderRadius: 0, overflow: "hidden", aspectRatio: "4/3" }}>
+              <div style={{ position: "relative", borderRadius: "var(--radius)", overflow: "hidden", aspectRatio: "4/3" }}>
                 <Image src={mission.image} alt="Mission" fill style={{ objectFit: "cover" }} sizes="(max-width: 480px) 100vw, 50vw" />
                 {mission.image_caption && (
                   <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(0deg, rgba(15,23,42,0.8) 0%, transparent 100%)", padding: "24px 20px 20px" }}>
@@ -117,7 +117,7 @@ export default async function AboutPage() {
             </div>
             <div className="about-values-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
               {values.values.map((v, i) => (
-                <div key={i} className="about-values-item" style={{ background: "var(--paper)", borderRadius: 0, padding: "24px 20px", border: "1px solid var(--rule)", boxShadow: "0 1px 4px var(--paper-raised)" }}>
+                <div key={i} className="about-values-item" style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "24px 20px", border: "1px solid var(--rule)", boxShadow: "0 1px 4px var(--paper-raised)" }}>
                   <div style={{ fontSize: 32, marginBottom: 12 }}>{v.icon}</div>
                   <h3 style={{ fontSize: 15, fontWeight: 800, margin: "0 0 8px", color: "var(--color-foreground)" }}>{v.title}</h3>
                   <p style={{ fontSize: 13, lineHeight: 1.7, color: "var(--ink-muted)", margin: 0 }}>{v.body}</p>
@@ -137,7 +137,7 @@ export default async function AboutPage() {
           </div>
           <div className="about-leadership-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
             {leadership.people.map((person, i) => (
-              <div key={i} style={{ background: "var(--paper)", borderRadius: 0, overflow: "hidden", border: "1px solid var(--rule)", boxShadow: "0 1px 4px var(--paper-raised)" }}>
+              <div key={i} style={{ background: "var(--paper)", borderRadius: "var(--radius)", overflow: "hidden", border: "1px solid var(--rule)", boxShadow: "0 1px 4px var(--paper-raised)" }}>
                 {person.image && (
                   <div style={{ position: "relative", height: 200 }}>
                     <Image src={person.image} alt={person.name} fill style={{ objectFit: "cover" }} sizes="300px" />
@@ -169,9 +169,9 @@ export default async function AboutPage() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20 }}>
               {(recentPosts as BlogPost[]).map(post => (
-                <Link key={post.id} href={`/blog/${post.slug}`} style={{ textDecoration: "none", background: "var(--paper)", borderRadius: 0, border: "1px solid var(--rule)", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 1px 4px var(--paper-sunk)" }}>
+                <Link key={post.id} href={`/blog/${post.slug}`} style={{ textDecoration: "none", background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--rule)", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 1px 4px var(--paper-sunk)" }}>
                   <div style={{ padding: "18px 20px 20px", flex: 1, display: "flex", flexDirection: "column" }}>
-                    <span style={{ display: "inline-block", marginBottom: 10, padding: "2px 10px", borderRadius: 0, fontSize: 10, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
+                    <span style={{ display: "inline-block", marginBottom: 10, padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 10, fontWeight: 700, background: post.category_color ?? "var(--color-accent)", color: "var(--paper)" }}>
                       {post.category_name}
                     </span>
                     <h3 style={{ fontSize: 14, fontWeight: 800, color: "var(--ink)", margin: "0 0 8px", lineHeight: 1.35, flex: 1 }}>{post.title}</h3>
@@ -193,8 +193,8 @@ export default async function AboutPage() {
           <h2 style={{ fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 900, color: "var(--paper)", margin: "0 0 12px" }}>{cta.headline}</h2>
           {cta.subtext && <p style={{ fontSize: 15, color: "var(--ink-muted)", maxWidth: 480, margin: "0 auto 24px" }}>{cta.subtext}</p>}
           <div className="about-cta-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            {cta.cta_primary_text && <Link href={cta.cta_primary_link ?? "/contact"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: 0, background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{cta.cta_primary_text}</Link>}
-            {cta.cta_secondary_text && <Link href={cta.cta_secondary_link ?? "/register"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: 0, border: "1px solid var(--rule-firm)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{cta.cta_secondary_text}</Link>}
+            {cta.cta_primary_text && <Link href={cta.cta_primary_link ?? "/contact"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: "var(--radius)", background: "var(--color-accent)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{cta.cta_primary_text}</Link>}
+            {cta.cta_secondary_text && <Link href={cta.cta_secondary_link ?? "/register"} style={{ display: "inline-block", padding: "12px 28px", borderRadius: "var(--radius)", border: "1px solid var(--rule-firm)", color: "var(--paper)", textDecoration: "none", fontWeight: 700, fontSize: 14 }}>{cta.cta_secondary_text}</Link>}
           </div>
         </div>
       )}

@@ -51,11 +51,11 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
             item ? (
               <div key={item.id} style={{
                 display: "flex", alignItems: "center", gap: 8,
-                background: "var(--rule)", borderRadius: 0,
+                background: "var(--rule)", borderRadius: "var(--radius)",
                 padding: "6px 10px", border: "1px solid color-mix(in srgb, var(--color-accent) 30%, transparent)",
                 minWidth: 0, flex: "0 0 auto", maxWidth: 200,
               }}>
-                <div className="on-dark" style={{ position: "relative", width: 40, height: 40, flexShrink: 0, borderRadius: 0, overflow: "hidden", background: "var(--ink)" }}>
+                <div className="on-dark" style={{ position: "relative", width: 40, height: 40, flexShrink: 0, borderRadius: "var(--radius)", overflow: "hidden", background: "var(--ink)" }}>
                   <ProductImage src={item.image} alt={item.name} fill style={{ objectFit: "contain" }} />
                 </div>
                 <span style={{ fontSize: 12, fontWeight: 600, color: "var(--paper)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>
@@ -72,7 +72,7 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
             ) : (
               <div key={`empty-${i}`} style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
-                background: "var(--rule)", borderRadius: 0,
+                background: "var(--rule)", borderRadius: "var(--radius)",
                 padding: "6px 16px", border: "1px dashed var(--rule)",
                 flex: "0 0 auto", height: 52, minWidth: 120,
               }}>
@@ -86,7 +86,7 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
         <div style={{ display: "flex", gap: 10, flexShrink: 0 }}>
           <button
             onClick={onClear}
-            style={{ background: "none", border: "1px solid var(--rule-firm)", borderRadius: 0, padding: "9px 16px", fontSize: 13, fontWeight: 600, color: "var(--ink-faint)", cursor: "pointer" }}
+            style={{ background: "none", border: "1px solid var(--rule-firm)", borderRadius: "var(--radius)", padding: "9px 16px", fontSize: 13, fontWeight: 600, color: "var(--ink-faint)", cursor: "pointer" }}
           >
             Clear
           </button>
@@ -96,7 +96,7 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
             title={!canCompare ? "Select at least 2 products to compare" : ""}
             style={{
               background: canCompare ? "var(--color-accent)" : "var(--ink-body)",
-              border: "none", borderRadius: 0, padding: "9px 22px",
+              border: "none", borderRadius: "var(--radius)", padding: "9px 22px",
               fontSize: 13, fontWeight: 800, color: canCompare ? "white" : "var(--ink-muted)",
               cursor: canCompare ? "pointer" : "not-allowed",
               transition: "all 0.15s",

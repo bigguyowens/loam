@@ -81,7 +81,7 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
           return (
             <Link key={item.href} href={item.href} onClick={closeSidebar} style={{
               display: "flex", alignItems: "center", gap: 10,
-              padding: "9px 10px", borderRadius: 0, marginBottom: 1,
+              padding: "9px 10px", borderRadius: "var(--radius)", marginBottom: 1,
               textDecoration: "none", fontSize: 13, fontWeight: 600,
               background: active ? "rgba(245,199,0,0.15)" : "transparent",
               color: active ? "var(--color-accent)" : "var(--ink-faint)",
@@ -96,12 +96,12 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
 
       {/* Footer */}
       <div style={{ padding: "12px 8px", borderTop: "1px solid var(--rule)" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 0, textDecoration: "none", color: "var(--ad-muted)", fontSize: 12, marginBottom: 4 }}>
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: "var(--radius)", textDecoration: "none", color: "var(--ad-muted)", fontSize: 12, marginBottom: 4 }}>
           ← Back to Site
         </Link>
         <AdminThemeToggle />
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px" }}>
-          <div style={{ width: 28, height: 28, borderRadius: 0, background: "var(--color-accent)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink)", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>
+          <div style={{ width: 28, height: 28, borderRadius: "var(--radius)", background: "var(--color-accent)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink)", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>
             {session.firstName[0]}{session.lastName[0]}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>

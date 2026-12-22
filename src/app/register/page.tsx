@@ -22,11 +22,11 @@ export default function RegisterPage() {
         </div>
 
         {/* Card */}
-        <div style={{ background: "var(--paper)", borderRadius: 0, border: "1px solid var(--color-border)", padding: "32px 28px", boxShadow: "0 4px 24px var(--paper-sunk)" }}>
+        <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "32px 28px", boxShadow: "0 4px 24px var(--paper-sunk)" }}>
           <form action={formAction} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
 
             {state?.error && (
-              <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: 0, padding: "10px 14px", color: "var(--bad)", fontSize: 13 }}>
+              <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "10px 14px", color: "var(--bad)", fontSize: 13 }}>
                 {state.error}
               </div>
             )}
@@ -36,14 +36,14 @@ export default function RegisterPage() {
                 <label style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6, color: "var(--color-foreground)" }}>First Name</label>
                 <input
                   name="firstName" type="text" required autoComplete="given-name" placeholder="Jane"
-                  style={{ width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
+                  style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
                 />
               </div>
               <div>
                 <label style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6, color: "var(--color-foreground)" }}>Last Name</label>
                 <input
                   name="lastName" type="text" required autoComplete="family-name" placeholder="Smith"
-                  style={{ width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
+                  style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
                 />
               </div>
             </div>
@@ -52,7 +52,7 @@ export default function RegisterPage() {
               <label style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6, color: "var(--color-foreground)" }}>Email Address</label>
               <input
                 name="email" type="email" required autoComplete="email" placeholder="you@example.com"
-                style={{ width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
+                style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
               />
             </div>
 
@@ -60,7 +60,7 @@ export default function RegisterPage() {
               <label style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6, color: "var(--color-foreground)" }}>Password</label>
               <input
                 name="password" type="password" required autoComplete="new-password" placeholder="Min. 8 characters"
-                style={{ width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
+                style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
               />
             </div>
 
@@ -68,7 +68,7 @@ export default function RegisterPage() {
               <label style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6, color: "var(--color-foreground)" }}>Confirm Password</label>
               <input
                 name="confirm" type="password" required autoComplete="new-password" placeholder="••••••••"
-                style={{ width: "100%", padding: "9px 12px", borderRadius: 0, fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
+                style={{ width: "100%", padding: "9px 12px", borderRadius: "var(--radius)", fontSize: 14, border: "1px solid var(--color-border)", outline: "none", boxSizing: "border-box" }}
               />
             </div>
 
@@ -76,7 +76,7 @@ export default function RegisterPage() {
               type="submit"
               disabled={pending}
               style={{
-                width: "100%", padding: "10px 0", borderRadius: 0, border: "none",
+                width: "100%", padding: "10px 0", borderRadius: "var(--radius)", border: "none",
                 background: pending ? "var(--ink-faint)" : "var(--color-accent)",
                 color: "var(--paper)", fontWeight: 700, fontSize: 15, cursor: pending ? "not-allowed" : "pointer",
               }}

@@ -103,7 +103,7 @@ export function HeaderSearch() {
         {loading && (
           <div style={{
             width: 12, height: 12, border: "1.5px solid var(--rule-firm)",
-            borderTopColor: "var(--ink)", borderRadius: 0,
+            borderTopColor: "var(--ink)", borderRadius: "var(--radius)",
             animation: "spin 0.6s linear infinite", flexShrink: 0,
           }} />
         )}

@@ -38,7 +38,7 @@ function StatusSelect({ orderId, status }: { orderId: number; status: string }) 
         onChange={handleChange}
         disabled={pending}
         style={{
-          padding: "3px 28px 3px 10px", borderRadius: 0, fontSize: 11, fontWeight: 700,
+          padding: "3px 28px 3px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700,
           textTransform: "uppercase", border: "none", cursor: "pointer", appearance: "none",
           background: style.bg, color: style.color, opacity: pending ? 0.6 : 1,
         }}
@@ -61,18 +61,18 @@ export function AdminOrdersClient({ orders }: { orders: OrderRow[] }) {
   });
 
   return (
-    <div style={{ background: "var(--paper)", borderRadius: 0, overflow: "hidden" }}>
+    <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", overflow: "hidden" }}>
       {/* Filters */}
       <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--paper-sunk)", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
         <input
           value={search} onChange={e => setSearch(e.target.value)}
           placeholder="Search by order #, name, email..."
-          style={{ padding: "7px 12px", borderRadius: 0, border: "1px solid var(--rule)", fontSize: 13, width: 260, outline: "none" }}
+          style={{ padding: "7px 12px", borderRadius: "var(--radius)", border: "1px solid var(--rule)", fontSize: 13, width: 260, outline: "none" }}
         />
         <div style={{ display: "flex", gap: 6 }}>
           {["all", ...STATUSES].map(s => (
             <button key={s} onClick={() => setFilter(s)} style={{
-              padding: "5px 12px", borderRadius: 0, fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer",
+              padding: "5px 12px", borderRadius: "var(--radius)", fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer",
               background: filter === s ? "var(--ink)" : "var(--paper-sunk)",
               color: filter === s ? "white" : "var(--ink-muted)",
             }}>

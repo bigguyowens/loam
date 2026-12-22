@@ -43,7 +43,7 @@ export default async function AdminWishlistsPage() {
           { label: "Total Saves",    value: s.total_items,  color: "var(--info)" },
           { label: "Avg Items/List", value: Number(s.avg_items).toFixed(1), color: "var(--ok)" },
         ].map(stat => (
-          <div key={stat.label} style={{ background: "var(--ad-surface)", borderRadius: 0, padding: "20px 22px", borderLeft: `4px solid ${stat.color}` }}>
+          <div key={stat.label} style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", padding: "20px 22px", borderLeft: `4px solid ${stat.color}` }}>
             <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ad-muted2)", margin: "0 0 8px" }}>{stat.label}</p>
             <p style={{ fontSize: 28, fontWeight: 800, margin: 0, color: "var(--ad-text)" }}>{stat.value}</p>
           </div>
@@ -53,7 +53,7 @@ export default async function AdminWishlistsPage() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 380px", gap: 20 }}>
 
         {/* Most wishlisted products */}
-        <div style={{ background: "var(--ad-surface)", borderRadius: 0, overflow: "hidden" }}>
+        <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", overflow: "hidden" }}>
           <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--ad-border2)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0 }}>Most Wishlisted Products</h2>
           </div>
@@ -81,8 +81,8 @@ export default async function AdminWishlistsPage() {
                     <td style={{ padding: "12px 16px", color: "var(--ad-muted)" }}>{p.category}</td>
                     <td style={{ padding: "12px 16px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <div style={{ height: 6, borderRadius: 0, background: "var(--ad-surface2)", width: 80, overflow: "hidden" }}>
-                          <div style={{ height: "100%", borderRadius: 0, background: "var(--color-accent)", width: `${Math.min(100, (p.save_count / (topProducts[0]?.save_count || 1)) * 100)}%` }} />
+                        <div style={{ height: 6, borderRadius: "var(--radius)", background: "var(--ad-surface2)", width: 80, overflow: "hidden" }}>
+                          <div style={{ height: "100%", borderRadius: "var(--radius)", background: "var(--color-accent)", width: `${Math.min(100, (p.save_count / (topProducts[0]?.save_count || 1)) * 100)}%` }} />
                         </div>
                         <span style={{ fontWeight: 700 }}>{p.save_count}</span>
                       </div>
@@ -96,7 +96,7 @@ export default async function AdminWishlistsPage() {
         </div>
 
         {/* Biggest lists */}
-        <div style={{ background: "var(--ad-surface)", borderRadius: 0, overflow: "hidden", alignSelf: "start" }}>
+        <div style={{ background: "var(--ad-surface)", borderRadius: "var(--radius)", overflow: "hidden", alignSelf: "start" }}>
           <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--ad-border2)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0 }}>Largest Lists</h2>
           </div>
@@ -108,7 +108,7 @@ export default async function AdminWishlistsPage() {
                 <p style={{ fontWeight: 600, fontSize: 13, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{list.name}</p>
                 <p style={{ fontSize: 11, color: "var(--ad-muted2)", margin: "2px 0 0" }}>{list.owner}</p>
               </div>
-              <span style={{ padding: "2px 10px", borderRadius: 0, background: "var(--ad-surface2)", fontSize: 12, fontWeight: 700, color: "var(--ad-text2)", flexShrink: 0 }}>
+              <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", background: "var(--ad-surface2)", fontSize: 12, fontWeight: 700, color: "var(--ad-text2)", flexShrink: 0 }}>
                 {list.item_count} items
               </span>
             </div>

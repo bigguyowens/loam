@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { ContactCMS } from "@/app/actions/contact-cms";
 
 const inputStyle = {
-  width: "100%", padding: "10px 12px", borderRadius: 0,
+  width: "100%", padding: "10px 12px", borderRadius: "var(--radius)",
   border: "1px solid var(--rule)", fontSize: 14, outline: "none",
   boxSizing: "border-box" as const, fontFamily: "inherit",
   transition: "border-color 0.15s",
@@ -55,7 +55,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
 
         {/* Form */}
         <div>
-          <div style={{ background: "var(--paper)", borderRadius: 0, padding: "36px", border: "1px solid var(--rule)", boxShadow: "0 2px 12px var(--paper-sunk)" }}>
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "36px", border: "1px solid var(--rule)", boxShadow: "0 2px 12px var(--paper-sunk)" }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, margin: "0 0 6px", color: "var(--color-foreground)" }}>{form.title}</h2>
             <p style={{ fontSize: 14, color: "var(--ink-muted)", margin: "0 0 28px" }}>{form.subtitle}</p>
 
@@ -67,7 +67,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
                   We&apos;ll get back to you at <strong>{formData.email}</strong> within one business day.
                 </p>
                 <button onClick={() => { setStatus("idle"); setFormData({ name: "", email: "", phone: "", company: "", reason: reasons[0] ?? "", message: "" }); }}
-                  style={{ padding: "10px 24px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
+                  style={{ padding: "10px 24px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
                   Send Another Message
                 </button>
               </div>
@@ -113,7 +113,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
                 )}
 
                 <button type="submit" disabled={status === "sending"}
-                  style={{ width: "100%", padding: "13px", borderRadius: 0, border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 14, fontWeight: 700, cursor: status === "sending" ? "not-allowed" : "pointer", opacity: status === "sending" ? 0.75 : 1 }}>
+                  style={{ width: "100%", padding: "13px", borderRadius: "var(--radius)", border: "none", background: "var(--color-accent)", color: "var(--paper)", fontSize: 14, fontWeight: 700, cursor: status === "sending" ? "not-allowed" : "pointer", opacity: status === "sending" ? 0.75 : 1 }}>
                   {status === "sending" ? "Sending…" : form.button}
                 </button>
               </form>
@@ -126,7 +126,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
 
           {/* Quick Contacts */}
           {quick_contacts.length > 0 && (
-            <div style={{ background: "var(--paper)", borderRadius: 0, padding: "24px", border: "1px solid var(--rule)" }}>
+            <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "24px", border: "1px solid var(--rule)" }}>
               <h3 style={{ fontSize: 14, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-faint)", margin: "0 0 18px" }}>Quick Contacts</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {quick_contacts.map((item, i) => (
@@ -144,7 +144,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
 
           {/* Hours */}
           {hours.length > 0 && (
-            <div className="on-dark" style={{ background: "var(--color-primary)", borderRadius: 0, padding: "24px", color: "var(--paper)" }}>
+            <div className="on-dark" style={{ background: "var(--color-primary)", borderRadius: "var(--radius)", padding: "24px", color: "var(--paper)" }}>
               <h3 style={{ fontSize: 14, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-faint)", margin: "0 0 14px" }}>Business Hours</h3>
               {hours.map((row, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: i < hours.length - 1 ? "1px solid var(--rule)" : "none" }}>
@@ -157,7 +157,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
 
           {/* Locations */}
           {locations.length > 0 && (
-            <div style={{ background: "var(--paper)", borderRadius: 0, padding: "24px", border: "1px solid var(--rule)" }}>
+            <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", padding: "24px", border: "1px solid var(--rule)" }}>
               <h3 style={{ fontSize: 14, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-faint)", margin: "0 0 18px" }}>Our Locations</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {locations.map((office, i) => (
@@ -169,7 +169,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
                       </div>
                       {office.mapUrl && (
                         <a href={office.mapUrl} target="_blank" rel="noopener noreferrer"
-                          style={{ fontSize: 11, fontWeight: 700, color: "var(--ink-muted)", textDecoration: "none", whiteSpace: "nowrap", padding: "4px 8px", borderRadius: 0, border: "1px solid var(--rule)" }}>
+                          style={{ fontSize: 11, fontWeight: 700, color: "var(--ink-muted)", textDecoration: "none", whiteSpace: "nowrap", padding: "4px 8px", borderRadius: "var(--radius)", border: "1px solid var(--rule)" }}>
                           Map →
                         </a>
                       )}
@@ -183,7 +183,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
             </div>
           )}
 
-          <Link href="/about" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--paper-raised)", borderRadius: 0, padding: "16px 20px", border: "1px solid var(--rule)", textDecoration: "none", color: "inherit" }}>
+          <Link href="/about" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--paper-raised)", borderRadius: "var(--radius)", padding: "16px 20px", border: "1px solid var(--rule)", textDecoration: "none", color: "inherit" }}>
             <div>
               <p style={{ fontSize: 13, fontWeight: 800, color: "var(--color-foreground)", margin: "0 0 2px" }}>Learn about Loam</p>
               <p style={{ fontSize: 12, color: "var(--ink-muted)", margin: 0 }}>Our story, values, and team</p>

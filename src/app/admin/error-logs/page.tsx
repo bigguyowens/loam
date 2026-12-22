@@ -49,7 +49,7 @@ export default async function ErrorLogsPage() {
           { label: "Warnings",    value: stats.warns,  bg: "var(--warn-bg)", color: "var(--warn)" },
           { label: "Info",        value: stats.infos,  bg: "var(--info-bg)", color: "var(--info)" },
         ].map(stat => (
-          <div key={stat.label} style={{ background: stat.bg, borderRadius: 0, padding: "16px 20px", border: "1px solid var(--ad-border)" }}>
+          <div key={stat.label} style={{ background: stat.bg, borderRadius: "var(--radius)", padding: "16px 20px", border: "1px solid var(--ad-border)" }}>
             <p style={{ fontSize: 28, fontWeight: 800, margin: 0, color: stat.color }}>{stat.value}</p>
             <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ad-muted)", margin: "2px 0 0", textTransform: "uppercase", letterSpacing: "0.05em" }}>{stat.label}</p>
           </div>
