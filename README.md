@@ -32,6 +32,24 @@ Override the seeded admin with environment variables:
 SEED_ADMIN_EMAIL=you@example.com SEED_ADMIN_PASSWORD=something-better npm run setup
 ```
 
+### With Docker instead
+
+Brings up the app and a Postgres alongside it. Nothing else to install.
+
+```bash
+cp .env.local.example .env        # set POSTGRES_PASSWORD and JWT_SECRET
+docker compose up -d
+docker compose exec loam node db/setup.js   # once, to create the schema
+```
+
+The app listens on port 3000 inside the container and publishes no host
+port — put a reverse proxy or tunnel in front of it and route to
+`http://loam:3000`. To publish it directly instead, add a `ports:` mapping
+to the `loam` service.
+
+Already have Postgres? Delete the `loam-db` service and the volume from
+`docker-compose.yml` and point `DATABASE_URL` at your own.
+
 ### Database
 
 Anything that speaks Postgres 14 or later. A local instance:

@@ -1,0 +1,45 @@
+# Loam — app plus its database.
+#
+#   docker compose up -d
+#   docker compose exec loam node db/setup.js     # once, to create the schema
+#
+# The app publishes no host port. Put a reverse proxy or tunnel in front of
+# it and route to http://loam:3000.
+#
+# Already have Postgres (Neon, Supabase, RDS, an existing box)? Delete the
+# loam-db service and the volume, and point DATABASE_URL at it instead.
+
+services:
+  loam:
+    image: ghcr.io/bigguyowens/loam:latest
+    # Building locally instead of pulling:
+    #   docker compose build
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      loam-db:
+        condition: service_healthy
+
+  loam-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-loam}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-loam}
+    volumes:
+      - loam-db-data:/var/lib/postgresql/data
+    healthcheck:
+      # Without this the app starts before Postgres accepts connections and
+      # the first requests fail.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-loam} -d ${POSTGRES_DB:-loam}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  loam-db-data:

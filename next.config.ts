@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Emit a self-contained server bundle with only the dependencies actually
+  // reached. Keeps the container image small, which matters on a shared box.
+  output: "standalone",
+
   images: {
     remotePatterns: [
       {

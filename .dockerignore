@@ -1,0 +1,19 @@
+# Keep the build context small and keep local secrets out of the image.
+node_modules
+.next
+.git
+.github
+npm-debug.log*
+yarn-error.log*
+
+# Never copy real environment files into an image.
+.env
+.env.*
+!.env.local.example
+
+README.md
+LICENSE
+AGENTS.md
+.vscode
+.idea
+.DS_Store
