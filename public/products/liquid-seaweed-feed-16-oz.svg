@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Liquid Seaweed Feed, 16 oz">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="hsl(25 30% 95%)"/><stop offset="1" stop-color="hsl(25 26% 87%)"/>
+  </linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <circle cx="200" cy="196" r="128" fill="hsl(25 28% 91%)"/>
+  
+      <path d="M142 140 Q200 120 258 140 L252 258 Q250 268 238 268 L162 268 Q150 268 148 258 Z" fill="hsl(25 42% 52%)"/>
+      <rect x="156" y="172" width="88" height="54" rx="6" fill="hsl(25 46% 36%)" opacity="0.65"/>
+      <path d="M160 140 Q200 128 240 140" stroke="hsl(25 46% 36%)" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>

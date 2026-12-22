@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Hori Hori Knife">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="hsl(188 30% 95%)"/><stop offset="1" stop-color="hsl(188 26% 87%)"/>
+  </linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <circle cx="200" cy="196" r="128" fill="hsl(188 28% 91%)"/>
+  
+      <rect x="188" y="92" width="24" height="112" rx="10" fill="hsl(188 42% 52%)"/>
+      <path d="M170 196 L230 196 L222 262 Q220 272 208 272 L192 272 Q180 272 178 262 Z" fill="hsl(188 46% 36%)"/>
+      <circle cx="200" cy="200" r="12" fill="hsl(188 42% 52%)"/>
+</svg>

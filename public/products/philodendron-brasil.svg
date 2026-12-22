@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Philodendron Brasil">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="hsl(141 30% 95%)"/><stop offset="1" stop-color="hsl(141 26% 87%)"/>
+  </linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <circle cx="200" cy="196" r="128" fill="hsl(141 28% 91%)"/>
+  
+      <path d="M200 250 C200 190 200 150 200 120" stroke="hsl(141 46% 36%)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="156" cy="150" rx="46" ry="26" fill="hsl(141 42% 52%)" transform="rotate(-28 156 150)"/>
+      <ellipse cx="244" cy="150" rx="46" ry="26" fill="hsl(141 42% 52%)" transform="rotate(28 244 150)"/>
+      <ellipse cx="164" cy="196" rx="40" ry="22" fill="hsl(141 46% 36%)" transform="rotate(-18 164 196)"/>
+      <ellipse cx="236" cy="196" rx="40" ry="22" fill="hsl(141 46% 36%)" transform="rotate(18 236 196)"/>
+      <ellipse cx="200" cy="116" rx="26" ry="38" fill="hsl(141 42% 52%)"/>
+</svg>

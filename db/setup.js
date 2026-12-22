@@ -1,0 +1,70 @@
+// One-command setup: apply schema, generate images, seed demo content.
+//   npm run setup
+// Needs DATABASE_URL in .env.local (or the environment). No psql required.
+
+const fs = require("fs");
+const path = require("path");
+const { Pool } = require("pg");
+
+const ROOT = path.join(__dirname, "..");
+
+// load .env.local
+if (!process.env.DATABASE_URL) {
+  const envPath = path.join(ROOT, ".env.local");
+  if (!fs.existsSync(envPath)) {
+    console.error("\nNo .env.local found.\nCopy .env.local.example to .env.local and set DATABASE_URL.\n");
+    process.exit(1);
+  }
+  for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
+  }
+}
+if (!process.env.DATABASE_URL) {
+  console.error("\nDATABASE_URL is not set in .env.local.\n");
+  process.exit(1);
+}
+
+const needsSsl = /sslmode=require|neon\.tech|supabase/.test(process.env.DATABASE_URL);
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+});
+
+async function run() {
+  const target = process.env.DATABASE_URL.replace(/:[^:@/]+@/, ":****@");
+  console.log("\nLoam setup\n  target: " + target + "\n");
+
+  // 1. schema
+  const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
+  const existing = await pool.query(
+    "SELECT count(*)::int AS c FROM information_schema.tables WHERE table_schema='public'"
+  );
+  if (existing.rows[0].c > 0) {
+    console.log("  schema: " + existing.rows[0].c + " tables already present, skipping");
+    console.log("          (drop the database first if you want a clean slate)");
+  } else {
+    await pool.query(schema);
+    const after = await pool.query(
+      "SELECT count(*)::int AS c FROM information_schema.tables WHERE table_schema='public'"
+    );
+    console.log("  schema: created " + after.rows[0].c + " tables");
+  }
+
+  // 2. product art
+  require("./make-images");
+
+  // 3. demo content
+  await pool.end();
+  await require("./seed-content").run();
+}
+
+run()
+  .then(() => {
+    console.log("\nReady. Start the dev server:\n  npm run dev\n");
+    process.exit(0);
+  })
+  .catch(e => {
+    console.error("\nSetup failed: " + e.message + "\n");
+    process.exit(1);
+  });

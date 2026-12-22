@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Self-Watering Planter, 10">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="hsl(10 30% 95%)"/><stop offset="1" stop-color="hsl(10 26% 87%)"/>
+  </linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <circle cx="200" cy="196" r="128" fill="hsl(10 28% 91%)"/>
+  
+      <path d="M136 150 L264 150 L246 254 Q244 266 232 266 L168 266 Q156 266 154 254 Z" fill="hsl(10 42% 52%)"/>
+      <rect x="128" y="132" width="144" height="26" rx="8" fill="hsl(10 46% 36%)"/>
+</svg>

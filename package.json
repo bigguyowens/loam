@@ -1,0 +1,48 @@
+{
+  "name": "loam",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "setup": "node db/setup.js",
+    "db:seed": "node db/seed.js",
+    "db:images": "node db/make-images.js"
+  },
+  "dependencies": {
+    "@apollo/client": "^4.1.6",
+    "@types/pg": "^8.16.0",
+    "@vercel/blob": "^2.3.1",
+    "bcryptjs": "^3.0.3",
+    "graphql": "^16.12.0",
+    "graphql-request": "^7.3.3",
+    "graphql-yoga": "^5.16.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.0.0",
+    "next": "^16.1.6",
+    "pg": "^8.18.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "recharts": "^3.7.0",
+    "resend": "^6.9.2",
+    "swiper": "^12.0.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.24",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.3",
+    "glob": "^13.0.6",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3"
+  },
+  "description": "A self-hosted ecommerce starter. Next.js, Postgres, and an admin that actually runs the site."
+}
