@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import { updateOrderStatusAction } from "@/app/actions/admin";
 import { OrderStatusTimeline } from "@/components/order-status-timeline";
+import { shippingFor } from "@/lib/commerce-config";
 
 const STATUSES = ["pending", "processing", "shipped", "completed", "cancelled"];
 const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
@@ -28,7 +29,7 @@ export function AdminOrderDetailClient({ order }: { order: any }) {
   const items: OrderItem[] = Array.isArray(order.items) ? order.items : [];
   const shipping: Shipping = order.shipping ?? {};
   const subtotal = items.reduce((s: number, i: OrderItem) => s + i.price * i.quantity, 0);
-  const shippingCost = subtotal >= 500 ? 0 : 29.99;
+  const shippingCost = shippingFor(subtotal);
   const tax = subtotal * 0.07;
 
   function handleStatus(e: React.ChangeEvent<HTMLSelectElement>) {

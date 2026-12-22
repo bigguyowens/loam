@@ -8,6 +8,7 @@ import { ReorderButton } from "@/components/reorder-button";
 import { ReturnRequestForm } from "@/components/return-request-form";
 import { getReturnForOrder } from "@/app/actions/returns";
 import { OrderStatusTimeline } from "@/components/order-status-timeline";
+import { shippingFor } from "@/lib/commerce-config";
 
 type OrderItem = { id: string; name: string; image: string; price: number; quantity: number; brand: string; sku: string; slug: string };
 type Shipping  = { firstName: string; lastName: string; email: string; phone: string; company: string; address: string; city: string; state: string; zip: string; country: string };
@@ -23,8 +24,7 @@ const STATUS_COLORS: Record<string, { bg: string; color: string; label: string }
 
 const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 const TAX_RATE = 0.07;
-const SHIPPING_THRESHOLD = 500;
-const SHIPPING_FEE = 29.99;
+
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -46,7 +46,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const discountAmount = Number(order.discount_amount ?? 0);
   const discountedSub = subtotal - discountAmount;
-  const shippingCost = discountedSub < SHIPPING_THRESHOLD ? SHIPPING_FEE : 0;
+  const shippingCost = shippingFor(discountedSub);
   const tax = discountedSub * TAX_RATE;
 
   return (

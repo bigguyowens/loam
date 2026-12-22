@@ -7,6 +7,7 @@ import { CompareBar } from "@/components/compare-bar";
 import { CompareModal } from "@/components/compare-modal";
 import type { Product, Category } from "@/lib/products";
 import Link from "next/link";
+import { PRICE_BUCKETS } from "@/lib/commerce-config";
 
 type Props = {
   category: Category;
@@ -102,14 +103,7 @@ export function CategoryPageClient({ category, products, subcategories, slug, ac
     setPriceRange([0, 99999]);
   }
 
-  const PRICE_BUCKETS: [number, number, string][] = [
-    [0,   50,    "Under $50"],
-    [50,  100,   "$50 – $100"],
-    [100, 250,   "$100 – $250"],
-    [250, 500,   "$250 – $500"],
-    [500, 99999, "$500+"],
-  ];
-
+  
   return (
     <div>
       {/* ── Sort / Filter / Toggle Bar ─────────────────────── */}

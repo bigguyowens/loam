@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/cart-context";
 import { ProductImage } from "@/components/product-image";
+import { shippingFor, amountToFreeShipping } from "@/lib/commerce-config";
 
 const fmt = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
@@ -14,7 +15,8 @@ export function CartDrawer() {
   const subtotal  = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const discount  = promo ? subtotal * (promo.discount_percent / 100) : 0;
   const discSub   = subtotal - discount;
-  const shipping  = discSub > 0 && discSub < 500 ? 29.99 : 0;
+  const shipping  = shippingFor(discSub);
+  const toFree    = amountToFreeShipping(discSub);
   const itemCount = items.reduce((t, i) => t + i.quantity, 0);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -29,11 +31,16 @@ export function CartDrawer() {
     return () => { document.body.style.overflow = ""; };
   }, [drawerOpen]);
 
+  const thumb: React.CSSProperties = {
+    position: "relative", flexShrink: 0, overflow: "hidden",
+    border: "var(--hair) solid var(--rule)", background: "var(--paper-sunk)",
+  };
+
   return (
     <>
       {/* Backdrop */}
       <div onClick={closeDrawer} style={{
-        position: "fixed", inset: 0, background: "rgba(0,0,0,0.55)",
+        position: "fixed", inset: 0, background: "rgba(31,29,24,0.45)",
         zIndex: 1100, opacity: drawerOpen ? 1 : 0,
         pointerEvents: drawerOpen ? "auto" : "none",
         transition: "opacity 0.3s ease",
@@ -43,150 +50,199 @@ export function CartDrawer() {
       <div ref={drawerRef} onMouseEnter={openDrawer} style={{
         position: "fixed", top: 0, right: 0, bottom: 0,
         width: 420, maxWidth: "100vw",
-        background: "#fff",
+        background: "var(--paper)",
+        borderLeft: "2px solid var(--ink)",
         zIndex: 1101,
         display: "flex", flexDirection: "column",
         transform: drawerOpen ? "translateX(0)" : "translateX(100%)",
         transition: "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1)",
-        boxShadow: "-8px 0 40px rgba(0,0,0,0.2)",
       }}>
 
-        {/* Header — black bar */}
+        {/* Header */}
         <div style={{
-          display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "16px 20px", background: "#0d0d0d", flexShrink: 0,
+          display: "flex", alignItems: "baseline", justifyContent: "space-between",
+          gap: 12, padding: "20px var(--gutter) 14px", flexShrink: 0,
+          borderBottom: "var(--hair) solid var(--rule-firm)",
         }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#f5c700" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-            <span style={{ fontWeight: 800, fontSize: 16, color: "#fff" }}>Your Cart</span>
+          <h2 style={{
+            fontFamily: "var(--font-heading)", fontSize: "var(--step-2)",
+            margin: 0, lineHeight: 1, letterSpacing: "var(--tracking-tight)",
+          }}>
+            Your order
+          </h2>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
             {itemCount > 0 && (
-              <span style={{ background: "#f5c700", color: "#000", borderRadius: 999, padding: "2px 8px", fontSize: 12, fontWeight: 800 }}>
-                {itemCount}
+              <span className="label" style={{ color: "var(--ink-faint)" }}>
+                {itemCount} {itemCount === 1 ? "item" : "items"}
               </span>
             )}
+            <button onClick={closeDrawer} aria-label="Close cart" style={{
+              background: "none", border: 0, cursor: "pointer", padding: 0,
+              color: "var(--ink-muted)", fontSize: 18, lineHeight: 1,
+            }}>✕</button>
           </div>
-          <button onClick={closeDrawer} style={{
-            background: "none", border: "none", cursor: "pointer",
-            color: "#6b6b6b", padding: 4, fontSize: 18, lineHeight: 1,
-          }}>✕</button>
         </div>
 
-        {/* Scrollable content */}
-        <div style={{ flex: 1, overflowY: "auto", padding: "16px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
+        {/* Items */}
+        <div style={{ flex: 1, overflowY: "auto", padding: "0 var(--gutter)" }}>
 
-          {/* Last added highlight */}
-          {lastAdded && (
-            <div style={{ background: "#fffbeb", border: "1px solid #f5c700", borderRadius: 10, padding: "12px 14px", marginBottom: 4 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
-                <span style={{ fontSize: 14 }}>✓</span>
-                <span style={{ fontSize: 12, fontWeight: 800, color: "#0d0d0d", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                  Added to Cart
-                </span>
-              </div>
-              <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                <div style={{ width: 56, height: 56, borderRadius: 8, overflow: "hidden", border: "1px solid #fde68a", flexShrink: 0, position: "relative", background: "#fff" }}>
+          {/* Just added — redundant when it's the cart's only line */}
+          {lastAdded && items.length > 1 && (
+            <div style={{
+              borderBottom: "var(--hair) solid var(--rule-firm)",
+              padding: "16px 0", background: "var(--paper-sunk)",
+              marginInline: "calc(-1 * var(--gutter))",
+              paddingInline: "var(--gutter)",
+            }}>
+              <p className="label" style={{ color: "var(--color-accent)", marginBottom: 12 }}>
+                ✓ Just added
+              </p>
+              <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+                <div style={{ ...thumb, width: 56, height: 56 }}>
                   <ProductImage src={lastAdded.image ?? ""} alt={lastAdded.name} fill sizes="56px" style={{ objectFit: "cover" }} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontSize: 13, fontWeight: 600, color: "#0d0d0d", margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{lastAdded.name}</p>
-                  <p style={{ fontSize: 12, color: "#6b6b6b", margin: "0 0 4px" }}>Qty: {lastAdded.quantity} · SKU: {lastAdded.sku}</p>
-                  <p style={{ fontSize: 14, fontWeight: 800, color: "#0d0d0d", margin: 0 }}>{fmt(lastAdded.price)}</p>
+                  <p style={{
+                    fontFamily: "var(--font-heading)", fontSize: "var(--step-0)",
+                    margin: "0 0 3px", lineHeight: 1.2,
+                  }}>
+                    {lastAdded.name}
+                  </p>
+                  <p className="label" style={{ color: "var(--ink-faint)" }}>
+                    Qty {lastAdded.quantity} · {fmt(lastAdded.price)}
+                  </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* All items */}
           {items.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "48px 0", color: "#9ca3af" }}>
-              <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}
-                style={{ margin: "0 auto 12px", display: "block", opacity: 0.3 }}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-              <p style={{ fontSize: 15, fontWeight: 700, color: "#0d0d0d", margin: "0 0 6px" }}>Your cart is empty</p>
-              <p style={{ fontSize: 13, color: "#9ca3af" }}>Add items to get started</p>
+            <div style={{ textAlign: "center", padding: "72px 0" }}>
+              <p style={{
+                fontFamily: "var(--font-heading)", fontSize: "var(--step-2)",
+                margin: "0 0 8px", color: "var(--ink)",
+              }}>
+                Nothing here yet
+              </p>
+              <p style={{ fontSize: "var(--step--1)", color: "var(--ink-muted)", margin: "0 0 24px" }}>
+                The catalogue is waiting.
+              </p>
+              <Link href="/products" onClick={closeDrawer} className="underlink label" style={{ color: "var(--ink)" }}>
+                Browse the catalogue →
+              </Link>
             </div>
           ) : (
-            <div>
-              <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#9ca3af", margin: "0 0 10px" }}>
-                All Items ({items.length})
+            <>
+              <p className="label" style={{ padding: "18px 0 10px", color: "var(--ink-faint)" }}>
+                In your order
               </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {items.map(item => (
-                  <div key={item.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 0", borderBottom: "1px solid #f1f1f1" }}>
-                    <div style={{ width: 48, height: 48, borderRadius: 8, overflow: "hidden", border: "1px solid #e5e5e5", flexShrink: 0, position: "relative", background: "#f9f9f9" }}>
-                      <ProductImage src={item.image ?? ""} alt={item.name} fill sizes="48px" style={{ objectFit: "cover" }} />
+                  <li key={item.id} style={{
+                    display: "flex", gap: 14, alignItems: "center",
+                    padding: "14px 0", borderTop: "var(--hair) solid var(--rule)",
+                  }}>
+                    <div style={{ ...thumb, width: 52, height: 52 }}>
+                      <ProductImage src={item.image ?? ""} alt={item.name} fill sizes="52px" style={{ objectFit: "cover" }} />
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontSize: 13, fontWeight: 600, color: "#0d0d0d", margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name}</p>
-                      <p style={{ fontSize: 12, color: "#6b6b6b", margin: 0 }}>Qty: {item.quantity} · {fmt(item.price * item.quantity)}</p>
+                      <p style={{
+                        fontFamily: "var(--font-heading)", fontSize: "var(--step-0)",
+                        margin: "0 0 3px", lineHeight: 1.2,
+                      }}>
+                        {item.name}
+                      </p>
+                      <p className="label" style={{ color: "var(--ink-faint)" }}>
+                        Qty {item.quantity} · {fmt(item.price * item.quantity)}
+                      </p>
                     </div>
-                    <button onClick={() => removeItem(item.id)}
-                      style={{ background: "none", border: "none", cursor: "pointer", color: "#d1d5db", padding: 4, fontSize: 16, lineHeight: 1, flexShrink: 0 }}
-                      onMouseEnter={e => (e.currentTarget.style.color = "#ef4444")}
-                      onMouseLeave={e => (e.currentTarget.style.color = "#d1d5db")}>
+                    <button onClick={() => removeItem(item.id)} aria-label={`Remove ${item.name}`}
+                      style={{
+                        background: "none", border: 0, cursor: "pointer", padding: 4,
+                        color: "var(--ink-faint)", fontSize: 15, lineHeight: 1, flexShrink: 0,
+                      }}
+                      onMouseEnter={e => (e.currentTarget.style.color = "var(--ink)")}
+                      onMouseLeave={e => (e.currentTarget.style.color = "var(--ink-faint)")}>
                       ✕
                     </button>
-                  </div>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </>
           )}
         </div>
 
         {/* Footer */}
         {items.length > 0 && (
-          <div style={{ flexShrink: 0, borderTop: "1px solid #e5e5e5", padding: "16px 20px", background: "#f9f9f9" }}>
-            {/* Promo */}
+          <div style={{
+            flexShrink: 0, borderTop: "2px solid var(--ink)",
+            padding: "16px var(--gutter) 20px", background: "var(--paper-raised)",
+          }}>
             {promo && discount > 0 && (
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#16a34a", fontWeight: 600, marginBottom: 6 }}>
-                <span>Promo ({promo.code})</span>
-                <span>−{fmt(discount)}</span>
+              <div style={{
+                display: "flex", justifyContent: "space-between",
+                paddingBottom: 10, marginBottom: 10,
+                borderBottom: "var(--hair) solid var(--rule)",
+              }}>
+                <span className="label" style={{ color: "var(--color-accent)" }}>Promo · {promo.code}</span>
+                <span style={{ fontFamily: "var(--font-heading)", color: "var(--color-accent)" }}>−{fmt(discount)}</span>
               </div>
             )}
 
-            {/* Shipping note */}
+            {/* Shipping progress */}
             {shipping > 0 ? (
-              <div style={{ fontSize: 12, color: "#6b6b6b", marginBottom: 10, background: "#fff", border: "1px solid #e5e5e5", borderRadius: 6, padding: "7px 10px" }}>
-                🚚 Add <strong>{fmt(500 - discSub)}</strong> more for free shipping
+              <div style={{ marginBottom: 14 }}>
+                <p className="label" style={{ color: "var(--ink-muted)", marginBottom: 6 }}>
+                  {fmt(toFree)} more for free shipping
+                </p>
+                <div style={{ height: 3, background: "var(--rule)" }}>
+                  <div style={{
+                    height: "100%", width: `${Math.min(100, (discSub / (discSub + toFree)) * 100)}%`,
+                    background: "var(--color-accent)", transition: "width 0.3s ease",
+                  }} />
+                </div>
               </div>
-            ) : discSub > 0 ? (
-              <div style={{ fontSize: 12, color: "#16a34a", fontWeight: 600, marginBottom: 10, background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 6, padding: "7px 10px" }}>
-                🎉 You qualify for free shipping!
-              </div>
-            ) : null}
+            ) : (
+              <p className="label" style={{ color: "var(--color-accent)", marginBottom: 14 }}>
+                ✓ Ships free
+              </p>
+            )}
 
             {/* Subtotal */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+            <div style={{
+              display: "flex", justifyContent: "space-between", alignItems: "baseline",
+              paddingTop: 12, marginBottom: 16,
+              borderTop: "var(--hair) solid var(--rule-firm)",
+            }}>
               <div>
-                <p style={{ margin: 0, fontSize: 12, color: "#6b6b6b", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em" }}>Subtotal</p>
-                <p style={{ margin: "2px 0 0", fontSize: 11, color: "#9ca3af" }}>Shipping & tax calculated at checkout</p>
+                <p className="label" style={{ margin: 0 }}>Subtotal</p>
+                <p style={{ margin: "4px 0 0", fontSize: "var(--step--2)", color: "var(--ink-faint)" }}>
+                  Tax calculated at checkout
+                </p>
               </div>
-              <span style={{ fontSize: 22, fontWeight: 900, color: "#0d0d0d" }}>{fmt(discSub)}</span>
+              <span style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-3)", lineHeight: 1 }}>
+                {fmt(discSub)}
+              </span>
             </div>
 
-            {/* Checkout — black + gold */}
             <Link href="/checkout" onClick={closeDrawer} style={{
-              display: "block", width: "100%", textAlign: "center",
-              padding: "13px 0", background: "#0d0d0d", color: "#f5c700",
-              borderRadius: 8, fontWeight: 800, fontSize: 15,
-              textDecoration: "none", marginBottom: 8, boxSizing: "border-box" as const,
-              letterSpacing: "-0.01em",
-            }}>
-              Checkout →
-            </Link>
-
-            {/* View cart — outlined */}
-            <Link href="/cart" onClick={closeDrawer} style={{
-              display: "block", width: "100%", textAlign: "center",
-              padding: "10px 0", background: "transparent", color: "#6b6b6b",
-              borderRadius: 8, fontWeight: 600, fontSize: 13,
-              textDecoration: "none", border: "1px solid #e5e5e5",
+              display: "block", textAlign: "center", padding: "15px 0",
+              background: "var(--color-primary)", color: "var(--paper)",
+              textDecoration: "none", marginBottom: 10,
+              fontSize: "var(--step--1)", fontWeight: 700,
+              textTransform: "uppercase", letterSpacing: "var(--tracking-label)",
               boxSizing: "border-box" as const,
             }}>
-              View Full Cart
+              Checkout
+            </Link>
+
+            <Link href="/cart" onClick={closeDrawer} className="label" style={{
+              display: "block", textAlign: "center", padding: "12px 0",
+              color: "var(--ink-muted)", textDecoration: "none",
+              border: "var(--hair) solid var(--rule-firm)",
+              boxSizing: "border-box" as const,
+            }}>
+              View full cart
             </Link>
           </div>
         )}

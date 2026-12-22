@@ -37,7 +37,7 @@ type CartContextValue = {
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-const LS_KEY = "bs_cart";
+const LS_KEY = "loam_cart";
 
 function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {

@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { acceptQuoteAction, declineQuoteAction, placeQuoteOrderAction } from "@/app/actions/quotes";
+import { shippingFor } from "@/lib/commerce-config";
 
 const TAX_RATE   = 0.07;
-const SHIP_FEE   = 29.99;
-const SHIP_THRESH = 500;
+
 const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 
 function Field({ label, name, placeholder, type = "text", required = true, span2 = false, defaultValue = "" }: {
@@ -43,7 +43,7 @@ export function QuoteActions({
   const [error, setError]     = useState<string | null>(null);
 
   const subtotal = items.reduce((s, i) => s + Number(i.quoted_price) * i.quantity, 0);
-  const shipping = subtotal < SHIP_THRESH ? SHIP_FEE : 0;
+  const shipping = shippingFor(subtotal);
   const tax      = subtotal * TAX_RATE;
   const total    = subtotal + shipping + tax;
 
@@ -124,7 +124,7 @@ export function QuoteActions({
         <div style={{ borderTop: "1px solid #f1f5f9", marginTop: 20, paddingTop: 16, display: "flex", flexDirection: "column", gap: 6, fontSize: 14, marginBottom: 20 }}>
           {[
             { label: "Subtotal (quoted prices)", val: fmt(subtotal) },
-            { label: `Shipping${subtotal >= SHIP_THRESH ? " (free)" : ""}`, val: shipping === 0 ? "Free" : fmt(shipping) },
+            { label: `Shipping${shipping === 0 ? " (free)" : ""}`, val: shipping === 0 ? "Free" : fmt(shipping) },
             { label: "Tax (7%)", val: fmt(tax) },
           ].map(r => (
             <div key={r.label} style={{ display: "flex", justifyContent: "space-between", color: "#64748b" }}>

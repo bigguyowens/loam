@@ -8,10 +8,10 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/cart-context";
 import { placeOrderAction } from "@/app/actions/orders";
 import { GeoPrefill } from "@/components/geo-prefill";
+import { shippingFor, amountToFreeShipping } from "@/lib/commerce-config";
 
 const DEFAULT_TAX_RATE = 0.07;
-const SHIPPING_THRESHOLD = 500;
-const SHIPPING_FEE = 29.99;
+
 const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 
 function Field({ label, name, placeholder, type = "text", required = true, colSpan2 = false, value, onChange }: {
@@ -61,7 +61,7 @@ export default function CheckoutPage() {
     const sub     = items.reduce((s, i) => s + i.price * i.quantity, 0);
     const disc    = promo ? sub * (promo.discount_percent / 100) : 0;
     const discSub = sub - disc;
-    const shp     = discSub > 0 && discSub < SHIPPING_THRESHOLD ? SHIPPING_FEE : 0;
+    const shp     = shippingFor(discSub);
     return { subtotal: sub, discount: disc, shipping: shp, tax: discSub * taxRate, total: discSub + shp + discSub * taxRate };
   }, [items, promo, taxRate]);
 
@@ -216,7 +216,7 @@ export default function CheckoutPage() {
                   <span>Total</span><span>{fmt(total)}</span>
                 </div>
                 {shipping > 0 && (
-                  <p style={{ fontSize: 11, color: "var(--color-muted)", margin: 0 }}>Add {fmt(SHIPPING_THRESHOLD - subtotal)} more for free shipping</p>
+                  <p style={{ fontSize: 11, color: "var(--color-muted)", margin: 0 }}>Add {fmt(amountToFreeShipping(subtotal))} more for free shipping</p>
                 )}
               </div>
 

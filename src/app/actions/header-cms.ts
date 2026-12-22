@@ -3,6 +3,7 @@
 import { query } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/commerce-config";
 
 export type PromoBar = {
   text: string;
@@ -33,7 +34,7 @@ export async function getHeaderCMS(): Promise<HeaderCMS> {
   );
   const map = Object.fromEntries(rows.map(r => [r.key, r.content]));
   return {
-    promo_bar:    (map.promo_bar    as PromoBar)    ?? { text: "Free shipping on orders $500+", link: "" },
+    promo_bar:    (map.promo_bar    as PromoBar)    ?? { text: `Free shipping over $${FREE_SHIPPING_THRESHOLD}`, link: "" },
     announcement: (map.announcement as Announcement) ?? { enabled: false, text: "", link: "", bgColor: "#f97316", textColor: "#ffffff" },
   };
 }

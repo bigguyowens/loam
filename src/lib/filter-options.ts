@@ -1,12 +1,7 @@
+import { PRICE_OPTIONS } from "@/lib/commerce-config";
 import type { Product } from "@/lib/products";
 
-export const PRICE_OPTIONS = [
-  { label: "All Prices",     value: ""           },
-  { label: "Under $25",      value: "under-25",   max: 25             },
-  { label: "$25 – $100",     value: "25-100",     min: 25,  max: 100  },
-  { label: "$100 – $500",    value: "100-500",    min: 100, max: 500  },
-  { label: "Over $500",      value: "over-500",   min: 500            },
-];
+export { PRICE_OPTIONS } from "@/lib/commerce-config";
 
 export function filterProductsByParams(
   products: Product[],

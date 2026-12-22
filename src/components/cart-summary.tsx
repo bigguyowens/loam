@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCart } from "@/context/cart-context";
+import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/commerce-config";
 
 const TAX_RATE = 0.07;
-const SHIPPING_THRESHOLD = 500;
-const SHIPPING_FEE = 29.99;
+
 
 export function CartSummary() {
   const { items, itemCount, promo, setPromo } = useCart();
@@ -20,7 +20,7 @@ export function CartSummary() {
     const sub      = items.reduce((s, i) => s + i.price * i.quantity, 0);
     const disc     = promo ? sub * (promo.discount_percent / 100) : 0;
     const discSub  = sub - disc;
-    const shp      = discSub > 0 && discSub < SHIPPING_THRESHOLD ? SHIPPING_FEE : 0;
+    const shp      = shippingFor(discSub);
     return { subtotal: sub, discount: disc, shipping: shp, tax: discSub * TAX_RATE, total: discSub + shp + discSub * TAX_RATE };
   }, [items, promo]);
 
@@ -95,7 +95,7 @@ export function CartSummary() {
           </div>
         )}
         <div className="flex justify-between text-[var(--color-muted)]"><span>Shipping</span><span>{shipping === 0 ? "Free" : fmt(shipping)}</span></div>
-        {shipping > 0 && <p className="text-[10px] text-[var(--color-muted)]">Free shipping on orders $500+</p>}
+        {shipping > 0 && <p className="text-[10px] text-[var(--color-muted)]">{`Free shipping on orders over $${FREE_SHIPPING_THRESHOLD}`}</p>}
         <div className="flex justify-between text-[var(--color-muted)]"><span>Tax (7%)</span><span>{fmt(tax)}</span></div>
         <div className="flex justify-between font-bold text-[var(--color-foreground)] border-t pt-2" style={{ borderColor: "var(--color-border)" }}>
           <span>Estimated Total</span><span>{fmt(total)}</span>

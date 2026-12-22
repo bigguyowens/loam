@@ -5,6 +5,7 @@ import { getSession } from "@/lib/auth";
 import { recordPromoUse } from "@/app/actions/promotions";
 import type { ValidatedPromo } from "@/app/actions/promotions";
 import { sendOrderConfirmation } from "@/lib/email";
+import { shippingFor } from "@/lib/commerce-config";
 
 export type OrderItem = {
   id: string; name: string; slug: string; image: string;
@@ -33,10 +34,46 @@ export async function placeOrderAction(
     const session = await getSession();
     const userId = session?.id ?? null;
 
-    // Compute discount server-side from promo — don't trust the client total blindly
-    const subtotal       = items.reduce((s, i) => s + i.price * i.quantity, 0);
+    // Re-price the whole order from the database. Item prices arrive from the
+    // browser (they are persisted in localStorage), so they are untrusted input:
+    // anything the client sends is treated as a request, never as a price.
+    const ids = items.map(i => Number(i.id)).filter(Number.isInteger);
+    if (ids.length !== items.length) return { success: false, error: "Cart contains an invalid item." };
+
+    const priced = await query<{ id: number; name: string; price: string; inventory: number }>(
+      `SELECT id, name, price, inventory FROM products WHERE id = ANY($1::int[])`,
+      [ids]
+    );
+    const byId = new Map(priced.map(p => [p.id, p]));
+
+    const verifiedItems: OrderItem[] = [];
+    for (const item of items) {
+      const row = byId.get(Number(item.id));
+      if (!row) return { success: false, error: `"${item.name}" is no longer available.` };
+
+      const qty = Math.floor(Number(item.quantity));
+      if (!Number.isInteger(qty) || qty < 1) return { success: false, error: `Invalid quantity for "${row.name}".` };
+      if (row.inventory < qty) return { success: false, error: `Only ${row.inventory} left of "${row.name}".` };
+
+      // Authoritative price, not the one the browser sent.
+      verifiedItems.push({ ...item, name: row.name, price: Number(row.price), quantity: qty });
+    }
+
+    const subtotal       = verifiedItems.reduce((s, i) => s + i.price * i.quantity, 0);
     const discountAmount = promo ? parseFloat((subtotal * (promo.discount_percent / 100)).toFixed(2)) : 0;
-    const verifiedTotal  = total; // caller already computed with same logic; stored as-is
+    const discountedSub  = subtotal - discountAmount;
+    const TAX            = 0.07;
+    const verifiedTotal  = parseFloat(
+      (discountedSub + shippingFor(discountedSub) + discountedSub * TAX).toFixed(2)
+    );
+
+    // `total` is what the browser displayed. It is never stored; it is only
+    // compared, so a mismatch surfaces a pricing drift instead of being billed.
+    if (Math.abs(verifiedTotal - total) > 0.01) {
+      console.warn(`[orders] client total ${total} != server total ${verifiedTotal}; using server total`);
+    }
+
+    items = verifiedItems;
 
     const rows = await query<{ id: number }>(
       `INSERT INTO orders (user_id, status, total, items, shipping, promo_id, promo_code, discount_amount, status_history, updated_at)
@@ -63,7 +100,7 @@ export async function placeOrderAction(
 
     // Send order confirmation email (fire-and-forget)
     const TAX_RATE = 0.07;
-    const SHIP_FEE = subtotal < 500 ? 29.99 : 0;
+    const SHIP_FEE = shippingFor(subtotal);
     const tax = parseFloat((subtotal * TAX_RATE).toFixed(2));
     sendOrderConfirmation({
       to: shipping.email,

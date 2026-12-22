@@ -4,6 +4,7 @@ import { query } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { sendQuoteReady } from "@/lib/email";
+import { shippingFor } from "@/lib/commerce-config";
 
 export type QuoteItemInput = {
   product_id: string;
@@ -195,7 +196,7 @@ export async function placeQuoteOrderAction(
 
     const subtotal = orderItems.reduce((s, i) => s + i.price * i.quantity, 0);
     const TAX_RATE = 0.07;
-    const SHIP_FEE = subtotal < 500 ? 29.99 : 0;
+    const SHIP_FEE = shippingFor(subtotal);
     const total    = subtotal + SHIP_FEE + subtotal * TAX_RATE;
 
     const [orderRow] = await query<{ id: number }>(`

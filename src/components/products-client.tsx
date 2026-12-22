@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { ProductCard } from "@/components/product-card";
 import { ProductListItem } from "@/components/product-list-item";
 import type { Product } from "@/lib/products";
+import { PRICE_BUCKETS } from "@/lib/commerce-config";
 
 type Props = {
   products: Product[];
@@ -20,13 +21,6 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "name",       label: "Name A–Z" },
 ];
 
-const PRICE_BUCKETS: [number, number, string][] = [
-  [0,   50,    "Under $50"],
-  [50,  100,   "$50 – $100"],
-  [100, 250,   "$100 – $250"],
-  [250, 500,   "$250 – $500"],
-  [500, 99999, "$500+"],
-];
 
 function FilterSection({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(true);
