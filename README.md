@@ -81,6 +81,19 @@ Nothing to edit in code.
 **Branding.** Admin → Theme sets colours and fonts. The logo lives in
 `src/components/header.tsx` and `src/components/footer.tsx`.
 
+**Store rules.** `src/lib/commerce-config.ts` holds the free-shipping
+threshold, the flat shipping rate, and the catalogue price-filter bands — in
+one place, read by the cart, checkout, order placement and the admin. Set the
+bands to straddle your own prices; bands above your highest price can never
+match anything.
+
+**The look.** Theme colours are the four values in the admin. The *feel* —
+hairline rules instead of shadows, square corners, the type scale — lives in
+`src/styles/tokens.css`. The demo is letterpress: paper stock, serif at
+editorial scale, no rounded corners anywhere. Change `--radius`, the
+`--step-*` scale and the `--rule-*` colours there and the whole site moves
+with it, admin included. Components reference tokens, not literal colours.
+
 ---
 
 ## Stack
@@ -99,7 +112,7 @@ No ORM is deliberate. Every query is visible, greppable, and yours to change.
 |---|---|
 | `npm run dev` | Dev server |
 | `npm run build` | Production build |
-| `npm run setup` | Schema, images, and demo content in one go |
+| `npm run setup` | Schema, images, demo content and locations in one go |
 | `npm run db:seed` | Re-seed demo content only |
 | `npm run db:images` | Regenerate product placeholder art |
 
