@@ -1,0 +1,18 @@
+# Normalise line endings. Without this, files committed from Windows carry
+# CRLF, and a shell script or Dockerfile with CRLF fails inside a Linux
+# container with "/bin/sh^M: bad interpreter" — which looks like a broken
+# image rather than a line-ending problem.
+* text=auto eol=lf
+
+# Leave binaries alone.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.pdf  binary
