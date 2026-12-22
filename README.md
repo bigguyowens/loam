@@ -4,7 +4,7 @@
 
 **A free, self-hosted ecommerce platform. Next.js, Postgres, and an admin that actually runs the store.**
 
-[**See the live demo →**](https://demo-loam.treemud.dev) &nbsp;·&nbsp; [**What this is →**](https://loam.treemud.dev)
+[**See the live demo →**](https://demo-loam.treemud.dev) &nbsp;·&nbsp; [**What this is →**](https://loam.treemud.dev) &nbsp;·&nbsp; [**Architecture →**](https://loam-architecture.treemud.dev)
 
 [![build](https://github.com/bigguyowens/loam/actions/workflows/build.yml/badge.svg)](https://github.com/bigguyowens/loam/actions/workflows/build.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
