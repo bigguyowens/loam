@@ -90,7 +90,7 @@ export function ReturnRequestForm({ orderId, items }: Props) {
         overflow: "hidden",
       }}>
         {/* Header */}
-        <div style={{ padding: "18px 24px", borderBottom: "1px solid var(--rule)", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="on-dark" style={{ padding: "18px 24px", borderBottom: "1px solid var(--rule)", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
             <h2 style={{ color: "var(--paper)", fontSize: 17, fontWeight: 900, margin: 0 }}>Request a Return</h2>
             <p style={{ color: "var(--ink-muted)", fontSize: 12, margin: "3px 0 0" }}>Order #{orderId}</p>

@@ -37,7 +37,7 @@ export function AdminThemeWrapper({ children }: { children: React.ReactNode }) {
 
         {/* Mobile hamburger button — fixed top-left, CSS shows/hides */}
         <button
-          className="mobile-menu-btn"
+          className="on-dark mobile-menu-btn"
           onClick={() => setSidebarOpen(o => !o)}
           aria-label="Toggle menu"
           style={{

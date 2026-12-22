@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
     <main style={{ background: "var(--paper-raised)", minHeight: "100vh" }}>
 
       {/* Hero */}
-      <div style={{ background: "var(--ink)", padding: "56px 24px 48px", textAlign: "center" }}>
+      <div className="on-dark" style={{ background: "var(--ink)", padding: "56px 24px 48px", textAlign: "center" }}>
         <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--color-accent)", margin: "0 0 12px" }}>Legal</p>
         <h1 style={{ fontSize: 36, fontWeight: 900, color: "var(--paper)", margin: "0 0 12px" }}>Privacy &amp; Security Policy</h1>
         <p style={{ color: "var(--ink-faint)", fontSize: 15, margin: 0 }}>
@@ -224,7 +224,7 @@ export default function PrivacyPolicyPage() {
         </Section>
 
         {/* Contact box */}
-        <div style={{ background: "var(--ink)", borderRadius: 0, padding: "28px 32px", color: "var(--rule)" }}>
+        <div className="on-dark" style={{ background: "var(--ink)", borderRadius: 0, padding: "28px 32px", color: "var(--rule)" }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--paper)", margin: "0 0 8px" }}>Contact Our Privacy Team</h2>
           <p style={{ margin: "0 0 20px", color: "var(--ink-faint)", fontSize: 14, lineHeight: 1.7 }}>
             For privacy requests, data inquiries, or security concerns:

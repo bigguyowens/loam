@@ -63,7 +63,7 @@ export default async function HomePage() {
                 </p>
 
                 <div style={{ display: "flex", gap: 28, alignItems: "center", marginTop: 40, flexWrap: "wrap" }}>
-                  <Link href={hero.cta_link} style={{
+                  <Link className="on-dark" href={hero.cta_link} style={{
                     background: "var(--color-primary)", color: "var(--paper)",
                     padding: "16px 34px", textDecoration: "none",
                     fontSize: "var(--step--1)", fontWeight: 700,

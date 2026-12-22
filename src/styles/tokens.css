@@ -48,6 +48,12 @@
   --info:      #3b5a79;   --info-bg:  #e4ebf2;
   --neutral:   #6b6358;   --neutral-bg: #eeeae1;
 
+  /* Text on a dark ground (hero bars, the admin rail, inverted panels).
+     The --ink-* ramp is for paper; using it on dark makes text vanish. */
+  --on-dark:       #f7f4ed;
+  --on-dark-muted: rgba(247, 244, 237, 0.72);
+  --on-dark-faint: rgba(247, 244, 237, 0.48);
+
   /* Geometry - letterpress has no rounded corners */
   --radius: 0px;
   --hair:   1px;
@@ -56,6 +62,19 @@
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --band:   clamp(3.5rem, 8vw, 7rem);
   --max:    1240px;
+}
+
+/* Rebind the ink ramp inside a dark region.
+   Put this on any element with a dark background and the --ink-* tokens
+   its children already use resolve to legible light values instead. */
+.on-dark {
+  --ink:       var(--on-dark);
+  --ink-body:  var(--on-dark-muted);
+  --ink-muted: var(--on-dark-muted);
+  --ink-faint: var(--on-dark-faint);
+  --rule:      rgba(247, 244, 237, 0.18);
+  --rule-firm: rgba(247, 244, 237, 0.3);
+  color: var(--on-dark);
 }
 
 /* ── Primitives ─────────────────────────────────────────────────────────── */

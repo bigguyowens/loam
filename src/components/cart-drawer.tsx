@@ -225,7 +225,7 @@ export function CartDrawer() {
               </span>
             </div>
 
-            <Link href="/checkout" onClick={closeDrawer} style={{
+            <Link className="on-dark" href="/checkout" onClick={closeDrawer} style={{
               display: "block", textAlign: "center", padding: "15px 0",
               background: "var(--color-primary)", color: "var(--paper)",
               textDecoration: "none", marginBottom: 10,

@@ -75,7 +75,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
         overflow: "hidden",
       }}>
         {/* Header */}
-        <div style={{
+        <div className="on-dark" style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
           padding: "18px 24px", borderBottom: "1px solid var(--rule)", flexShrink: 0,
           background: "var(--ink)",
@@ -90,7 +90,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
           </div>
           <button
             onClick={onClose}
-            style={{ background: "var(--rule)", border: "none", borderRadius: 0, width: 34, height: 34, cursor: "pointer", color: "var(--paper)", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}
+            style={{ background: "transparent", border: "var(--hair) solid var(--rule-firm)", borderRadius: 0, width: 34, height: 34, cursor: "pointer", color: "var(--ink)", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
           >
             ✕
           </button>
@@ -217,7 +217,7 @@ export function CompareModal({ items, onClose, onRemove }: Props) {
               {allSpecKeys.length > 0 && (
                 <>
                   <tr>
-                    <td colSpan={items.length + 1} style={{ padding: "10px 20px", background: "var(--ink)" }}>
+                    <td className="on-dark" colSpan={items.length + 1} style={{ padding: "10px 20px", background: "var(--ink)" }}>
                       <span style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--color-accent)" }}>
                         Specifications
                       </span>

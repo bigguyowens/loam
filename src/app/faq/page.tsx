@@ -10,7 +10,7 @@ export default async function FaqPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper-raised)" }}>
       {/* Hero */}
-      <div style={{ background: "var(--ink)", padding: "56px 24px 48px" }}>
+      <div className="on-dark" style={{ background: "var(--ink)", padding: "56px 24px 48px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
           <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--color-accent)", margin: "0 0 12px" }}>
             Help Center
@@ -58,7 +58,7 @@ export default async function FaqPage() {
           <p style={{ margin: "0 0 20px", color: "var(--ink-muted)", fontSize: 15 }}>
             Our team is available Mon–Fri 7am–6pm. We typically respond within a few hours.
           </p>
-          <Link href="/contact" style={{
+          <Link className="on-dark" href="/contact" style={{
             display: "inline-block", padding: "10px 24px", background: "var(--ink)",
             color: "var(--paper)", borderRadius: 0, fontWeight: 600, fontSize: 14, textDecoration: "none",
           }}>

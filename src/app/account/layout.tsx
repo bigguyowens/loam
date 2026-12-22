@@ -13,7 +13,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
       <ImpersonationBanner />
 
       {/* Shared header */}
-      <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px" }}>
           <h1 style={{ color: "var(--paper)", fontSize: 22, fontWeight: 700, margin: 0 }}>My Account</h1>
           <p style={{ color: "var(--ink-muted)", fontSize: 14, margin: "4px 0 0" }}>

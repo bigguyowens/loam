@@ -106,9 +106,10 @@ export function ProductCard({ product, compareItems, onToggleCompare }: ProductC
               quantity={quantity}
               style={{
                 flex: 1, background: "var(--color-primary)", color: "var(--paper)",
-                padding: "10px 12px", border: 0, cursor: "pointer",
+                padding: "10px 8px", border: 0, cursor: "pointer",
                 fontSize: "var(--step--2)", fontWeight: 700,
-                textTransform: "uppercase", letterSpacing: "var(--tracking-label)",
+                textTransform: "uppercase", letterSpacing: "0.06em",
+                whiteSpace: "nowrap",
               } as React.CSSProperties}
             />
           </div>

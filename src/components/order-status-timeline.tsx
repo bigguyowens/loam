@@ -195,7 +195,7 @@ export function OrderStatusTimeline({ status, statusHistory, compact = false }: 
               }}>
                 {step.label}
                 {isCurrent && !compact && (
-                  <span style={{ marginLeft: 5, fontSize: 9, fontWeight: 800,
+                  <span className="on-dark" style={{ marginLeft: 5, fontSize: 9, fontWeight: 800,
                     background: "var(--ink)", color: "var(--color-accent)",
                     padding: "1px 5px", borderRadius: 0,
                     verticalAlign: "middle", textTransform: "uppercase",

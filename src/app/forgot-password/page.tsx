@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
           <p style={{ fontSize: 13, color: "var(--ink-faint)", margin: "0 0 28px" }}>
             The link expires in 1 hour. Check your spam folder if you don't see it.
           </p>
-          <Link href="/login" style={{ display: "inline-block", padding: "10px 28px",
+          <Link className="on-dark" href="/login" style={{ display: "inline-block", padding: "10px 28px",
             background: "var(--ink)", color: "var(--color-accent)", borderRadius: 0,
             fontSize: 14, fontWeight: 800, textDecoration: "none" }}>
             Back to Login

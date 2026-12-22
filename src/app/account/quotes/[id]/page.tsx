@@ -40,7 +40,7 @@ export default async function AccountQuoteDetailPage({ params }: { params: Promi
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
-      <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "24px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
             <Link href="/account/quotes" style={{ color: "var(--ink-muted)", fontSize: 13, textDecoration: "none" }}>← My Quotes</Link>

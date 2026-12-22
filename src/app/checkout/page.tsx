@@ -103,7 +103,7 @@ export default function CheckoutPage() {
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <GeoPrefill onGeoReady={handleGeoReady} />
       {/* Header */}
-      <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px" }}>
           <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-faint)", margin: "0 0 4px" }}>Secure Checkout</p>
           <h1 style={{ color: "var(--paper)", fontSize: 22, fontWeight: 700, margin: 0 }}>Complete Your Order</h1>

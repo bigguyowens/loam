@@ -78,7 +78,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: Pr
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
 
       {/* Hero */}
-      <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)", padding: "48px 24px" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)", padding: "48px 24px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-accent)", margin: "0 0 8px" }}>Loam</p>
           <h1 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "var(--paper)", margin: "0 0 10px", lineHeight: 1.1 }}>News & Updates</h1>

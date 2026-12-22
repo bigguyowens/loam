@@ -10,7 +10,7 @@ export default function GuestReturnsPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper-raised)" }}>
       {/* Hero */}
-      <div style={{ background: "var(--ink)", borderBottom: "3px solid var(--color-accent)", padding: "48px 24px", textAlign: "center" }}>
+      <div className="on-dark" style={{ background: "var(--ink)", borderBottom: "3px solid var(--color-accent)", padding: "48px 24px", textAlign: "center" }}>
         <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--color-accent)", margin: "0 0 10px" }}>
           Returns & Exchanges
         </p>

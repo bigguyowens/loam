@@ -44,7 +44,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
 
       {/* Header */}
-      <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px" }}>
           <h1 style={{ color: "var(--paper)", fontSize: 22, fontWeight: 700, margin: 0 }}>Order Confirmed</h1>
           <p style={{ color: "var(--ink-muted)", fontSize: 14, margin: "4px 0 0" }}>

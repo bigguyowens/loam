@@ -39,7 +39,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
 
       {/* Hero bar */}
-      <div className="relative overflow-hidden border-b" style={{ background: "var(--color-primary)", minHeight: 110 }}>
+      <div className="relative overflow-hidden border-b on-dark" style={{ background: "var(--color-primary)", minHeight: 110 }}>
         {category.image && (
           <Image src={category.image} alt={category.name} fill className="object-cover opacity-20" />
         )}

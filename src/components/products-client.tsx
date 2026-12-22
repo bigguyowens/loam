@@ -148,7 +148,7 @@ export function ProductsClient({ products, categories }: Props) {
         <div style={{ border: "var(--hair) solid var(--rule-firm)", padding: "80px 24px", textAlign: "center", background: "var(--paper-raised)" }}>
           <p style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-2)", margin: "0 0 10px" }}>Nothing matches</p>
           <p style={{ fontSize: "var(--step--1)", color: "var(--ink-muted)", margin: "0 0 20px" }}>Try loosening a filter.</p>
-          <button onClick={clearFilters} className="label" style={{ background: "var(--color-primary)", color: "var(--paper)", border: 0, padding: "12px 26px", cursor: "pointer" }}>
+          <button onClick={clearFilters} className="label on-dark" style={{ background: "var(--color-primary)", color: "var(--paper)", border: 0, padding: "12px 26px", cursor: "pointer" }}>
             Clear filters
           </button>
         </div>
@@ -250,7 +250,7 @@ export function ProductsClient({ products, categories }: Props) {
 
         {/* Drawer footer */}
         <div style={{ padding: "16px 20px", borderTop: "2px solid var(--ink)", flexShrink: 0, background: "var(--paper-raised)" }}>
-          <button onClick={() => setDrawerOpen(false)} className="label" style={{ width: "100%", background: "var(--color-primary)", color: "var(--paper)", border: 0, padding: "14px", cursor: "pointer" }}>
+          <button onClick={() => setDrawerOpen(false)} className="label on-dark" style={{ width: "100%", background: "var(--color-primary)", color: "var(--paper)", border: 0, padding: "14px", cursor: "pointer" }}>
             Show {filtered.length} {filtered.length === 1 ? "item" : "items"}
           </button>
         </div>

@@ -43,7 +43,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
     <div style={{ background: "var(--color-background)", minHeight: "100vh" }}>
 
       {/* Hero */}
-      <div style={{ background: "var(--color-primary)", borderBottom: "4px solid var(--color-accent)", padding: "56px 24px" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "4px solid var(--color-accent)", padding: "56px 24px" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <p style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-accent)", marginBottom: 12 }}>{hero.badge}</p>
           <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 900, color: "var(--paper)", margin: "0 0 14px", lineHeight: 1.1 }}>{hero.headline}</h1>
@@ -144,7 +144,7 @@ export function ContactPageClient({ cms }: { cms: ContactCMS }) {
 
           {/* Hours */}
           {hours.length > 0 && (
-            <div style={{ background: "var(--color-primary)", borderRadius: 0, padding: "24px", color: "var(--paper)" }}>
+            <div className="on-dark" style={{ background: "var(--color-primary)", borderRadius: 0, padding: "24px", color: "var(--paper)" }}>
               <h3 style={{ fontSize: 14, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-faint)", margin: "0 0 14px" }}>Business Hours</h3>
               {hours.map((row, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: i < hours.length - 1 ? "1px solid var(--rule)" : "none" }}>

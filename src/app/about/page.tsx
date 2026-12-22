@@ -50,7 +50,7 @@ export default async function AboutPage() {
 
       {/* ── Hero ──────────────────────────────────────── */}
       {heroOn && (
-        <div style={{ position: "relative", overflow: "hidden", background: "var(--color-primary)", minHeight: 360, display: "flex", alignItems: "center" }}>
+        <div className="on-dark" style={{ position: "relative", overflow: "hidden", background: "var(--color-primary)", minHeight: 360, display: "flex", alignItems: "center" }}>
           <div style={{ position: "absolute", inset: 0, opacity: 0.08, backgroundImage: "repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%)", backgroundSize: "20px 20px" }} />
           {hero.bg_image && (
             <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "45%", opacity: 0.15, backgroundImage: `url(${hero.bg_image})`, backgroundSize: "cover", backgroundPosition: "center" }} />
@@ -189,7 +189,7 @@ export default async function AboutPage() {
 
       {/* ── CTA ────────────────────────────────────────── */}
       {ctaOn && cta.headline && (
-        <div style={{ background: "var(--color-primary)", padding: "56px 24px", textAlign: "center" }}>
+        <div className="on-dark" style={{ background: "var(--color-primary)", padding: "56px 24px", textAlign: "center" }}>
           <h2 style={{ fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 900, color: "var(--paper)", margin: "0 0 12px" }}>{cta.headline}</h2>
           {cta.subtext && <p style={{ fontSize: 15, color: "var(--ink-muted)", maxWidth: 480, margin: "0 auto 24px" }}>{cta.subtext}</p>}
           <div className="about-cta-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>

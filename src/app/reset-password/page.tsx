@@ -22,7 +22,7 @@ export default async function ResetPasswordPage({
           <p style={{ fontSize: 14, color: "var(--ink-muted)", margin: "0 0 24px", lineHeight: 1.6 }}>
             This password reset link is invalid or missing. Please request a new one.
           </p>
-          <Link href="/forgot-password" style={{ display: "inline-block", padding: "10px 24px",
+          <Link className="on-dark" href="/forgot-password" style={{ display: "inline-block", padding: "10px 24px",
             background: "var(--ink)", color: "var(--color-accent)", borderRadius: 0,
             fontSize: 14, fontWeight: 800, textDecoration: "none" }}>
             Request New Link
@@ -51,7 +51,7 @@ export default async function ResetPasswordPage({
             {validation.error}
             {validation.expired && " Reset links expire after 1 hour."}
           </p>
-          <Link href="/forgot-password" style={{ display: "inline-block", padding: "10px 24px",
+          <Link className="on-dark" href="/forgot-password" style={{ display: "inline-block", padding: "10px 24px",
             background: "var(--ink)", color: "var(--color-accent)", borderRadius: 0,
             fontSize: 14, fontWeight: 800, textDecoration: "none", marginRight: 10 }}>
             Request New Link

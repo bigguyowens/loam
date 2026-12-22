@@ -35,7 +35,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
 
       {/* Hero */}
-      <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 36px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
             <Link href="/blog" style={{ color: "var(--ink-muted)", textDecoration: "none", fontSize: 13 }}>← News & Updates</Link>

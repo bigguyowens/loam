@@ -85,7 +85,7 @@ function HeroEditor({ data, onChange }: { data: Record<string, string>; onChange
         <input style={inp} value={data.bg_image ?? ""} onChange={e => set("bg_image", e.target.value)} />
       </Field>
       {/* Preview */}
-      <div style={{ borderRadius: 0, overflow: "hidden", background: "var(--ink)", padding: "24px", marginTop: 4, position: "relative" }}>
+      <div className="on-dark" style={{ borderRadius: 0, overflow: "hidden", background: "var(--ink)", padding: "24px", marginTop: 4, position: "relative" }}>
         <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-accent)", margin: "0 0 8px" }}>{data.tag || "Tag"}</p>
         <p style={{ color: "var(--paper)", fontWeight: 800, fontSize: 18, margin: "0 0 8px", lineHeight: 1.2 }}>{data.headline || "Headline…"}</p>
         <p style={{ color: "var(--ink-muted)", fontSize: 13, margin: "0 0 14px" }}>{data.subtext || "Subtext…"}</p>
@@ -224,7 +224,7 @@ function CtaEditor({ data, onChange }: { data: Record<string, string>; onChange:
         <Field label="Secondary Button Link"><input style={inp} value={data.cta_secondary_link ?? ""} onChange={e => set("cta_secondary_link", e.target.value)} /></Field>
       </div>
       {/* Preview */}
-      <div style={{ background: "var(--ink)", borderRadius: 0, padding: "24px", textAlign: "center", marginTop: 4 }}>
+      <div className="on-dark" style={{ background: "var(--ink)", borderRadius: 0, padding: "24px", textAlign: "center", marginTop: 4 }}>
         <p style={{ color: "var(--paper)", fontWeight: 800, fontSize: 16, margin: "0 0 8px" }}>{data.headline || "Headline…"}</p>
         <p style={{ color: "var(--ink-muted)", fontSize: 13, margin: "0 0 16px" }}>{data.subtext || "Subtext…"}</p>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>

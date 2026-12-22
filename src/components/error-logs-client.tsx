@@ -158,7 +158,7 @@ export function ErrorLogsClient({ logs: initial }: { logs: ErrorLog[] }) {
                     {log.stack && (
                       <div style={{ marginTop: 12 }}>
                         <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-faint)", marginBottom: 6 }}>Stack Trace</p>
-                        <pre style={{ background: "var(--ink)", color: "var(--rule)", padding: "12px 16px", borderRadius: 0, fontSize: 11, overflow: "auto", maxHeight: 200, margin: 0, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
+                        <pre className="on-dark" style={{ background: "var(--ink)", color: "var(--on-dark-muted)", padding: "12px 16px", borderRadius: 0, fontSize: 11, overflow: "auto", maxHeight: 200, margin: 0, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
                           {log.stack}
                         </pre>
                       </div>

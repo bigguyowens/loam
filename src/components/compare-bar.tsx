@@ -28,7 +28,7 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
           to   { transform: translateY(0);    opacity: 1; }
         }
       `}</style>
-      <div style={{
+      <div className="on-dark" style={{
         position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 300,
         background: "var(--ink)", borderTop: "3px solid var(--color-accent)",
         animation: "compareSlideUp 0.25s cubic-bezier(0.4,0,0.2,1)",
@@ -55,7 +55,7 @@ export function CompareBar({ items, onRemove, onClear, onCompare }: Props) {
                 padding: "6px 10px", border: "1px solid color-mix(in srgb, var(--color-accent) 30%, transparent)",
                 minWidth: 0, flex: "0 0 auto", maxWidth: 200,
               }}>
-                <div style={{ position: "relative", width: 40, height: 40, flexShrink: 0, borderRadius: 0, overflow: "hidden", background: "var(--ink)" }}>
+                <div className="on-dark" style={{ position: "relative", width: 40, height: 40, flexShrink: 0, borderRadius: 0, overflow: "hidden", background: "var(--ink)" }}>
                   <ProductImage src={item.image} alt={item.name} fill style={{ objectFit: "contain" }} />
                 </div>
                 <span style={{ fontSize: 12, fontWeight: 600, color: "var(--paper)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>

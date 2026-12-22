@@ -23,7 +23,7 @@ export function WishlistNavIcon() {
       style={{
         position: "relative", display: "flex", alignItems: "center", justifyContent: "center",
         width: 36, height: 36, borderRadius: 0,
-        border: "1px solid var(--rule-firm)", color: "var(--paper)",
+        border: "1px solid var(--rule-firm)", color: "var(--ink)",
         textDecoration: "none", flexShrink: 0,
       }}
     >

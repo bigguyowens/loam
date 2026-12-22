@@ -44,7 +44,7 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
 
   return (
     <aside
-      className={`admin-sidebar-wrap sidebar-drawer${sidebarOpen ? " open" : ""}`}
+      className={`on-dark admin-sidebar-wrap sidebar-drawer${sidebarOpen ? " open" : ""}`}
       style={{
         width: 220, flexShrink: 0, background: "var(--ink)", minHeight: "100vh",
         display: "flex", flexDirection: "column", position: "sticky", top: 0, height: "100vh",

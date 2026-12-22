@@ -52,7 +52,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   return (
     <div>
       {/* Order header bar */}
-      <div style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)", margin: "0 0 20px", borderRadius: 0, overflow: "hidden" }}>
+      <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)", margin: "0 0 20px", borderRadius: 0, overflow: "hidden" }}>
         <div style={{ padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <Link href="/account/orders" style={{ color: "var(--ink-muted)", textDecoration: "none", fontSize: 13 }}>← Orders</Link>

@@ -58,7 +58,7 @@ export function ConsentBanner({ isLoggedIn }: { isLoggedIn: boolean }) {
       }} />
 
       {/* Banner */}
-      <div
+      <div className="on-dark"
         role="dialog"
         aria-label="Privacy consent"
         aria-live="polite"

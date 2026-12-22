@@ -291,7 +291,7 @@ function BulkImportModal({ onClose, onImported }: { onClose: () => void; onImpor
         <div style={{ background: "var(--paper-raised)", borderRadius: 0, padding: 16, marginBottom: 20, border: "1px solid var(--rule)" }}>
           <p style={{ fontSize: 13, fontWeight: 700, margin: "0 0 6px" }}>Step 1 — Download the template</p>
           <p style={{ fontSize: 12, color: "var(--ink-muted)", margin: "0 0 12px" }}>Fill in your products using the Excel template. See the Instructions tab for guidance.</p>
-          <a href="/api/admin/products/sample" download style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: 0, background: "var(--ink)", color: "var(--paper)", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+          <a className="on-dark" href="/api/admin/products/sample" download style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: 0, background: "var(--ink)", color: "var(--paper)", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
             ⬇ Download Template
           </a>
         </div>
