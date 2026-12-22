@@ -9,57 +9,57 @@ export default async function ProductsPage() {
   const categories = [...new Set(products.map(p => p.category))].sort();
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
+    <div style={{ minHeight: "100vh", background: "var(--paper)", color: "var(--ink)" }}>
 
-      {/* Page header */}
-      <div className="border-b bg-white" style={{ borderColor: "var(--color-border)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "24px 20px" }}>
-          <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-muted)] mb-1">Catalog</p>
-          <h1 className="text-2xl font-bold text-[var(--color-foreground)]">All Products</h1>
-          <p className="text-sm text-[var(--color-muted)] mt-1">{products.length} products</p>
+      {/* Page head */}
+      <header className="grain" style={{ borderBottom: "var(--hair) solid var(--rule-firm)" }}>
+        <div className="wrap" style={{ paddingBlock: "clamp(2rem, 5vw, 3.5rem)" }}>
+          <p className="label" style={{ marginBottom: 14 }}>The catalogue</p>
+          <h1 className="display" style={{ fontSize: "var(--step-4)", marginBottom: 14 }}>
+            Everything we grow
+          </h1>
+          <p className="label" style={{ color: "var(--ink-faint)" }}>
+            {products.length} items · {CATEGORIES.length} categories
+          </p>
         </div>
-      </div>
+      </header>
 
-      <main style={{ maxWidth: 1280, margin: "0 auto", padding: "24px 20px" }}>
+      <main className="wrap" style={{ paddingBlock: "clamp(1.75rem, 4vw, 2.75rem)" }}>
 
-        {/* ── Shop by Category ── */}
-        <section style={{ marginBottom: 28 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-            <h2 style={{ fontSize: 15, fontWeight: 800, margin: 0, color: "#0f172a" }}>Shop by Category</h2>
-            <Link href="/categories" style={{ fontSize: 12, color: "var(--color-accent)", textDecoration: "none", fontWeight: 700 }}>
-              View All →
+        {/* Departments index */}
+        <section style={{ marginBottom: "clamp(1.75rem, 4vw, 2.75rem)" }}>
+          <div style={{
+            display: "flex", alignItems: "baseline", justifyContent: "space-between",
+            gap: 16, paddingBottom: 14, marginBottom: 18,
+            borderBottom: "var(--hair) solid var(--ink)", flexWrap: "wrap",
+          }}>
+            <h2 className="display" style={{ fontSize: "var(--step-2)" }}>By department</h2>
+            <Link href="/categories" className="underlink label" style={{ color: "var(--ink)" }}>
+              All categories →
             </Link>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8 }}>
-            {CATEGORIES.map(cat => (
-              <Link
-                key={cat.slug}
-                href={`/categories/${cat.slug}`}
-                style={{
-                  background: "white",
-                  border: "1px solid #e2e8f0",
-                  borderRadius: 8,
-                  padding: "14px 10px",
-                  textDecoration: "none",
-                  textAlign: "center",
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: "#374151",
-                  lineHeight: 1.3,
-                  transition: "all 0.15s",
-                  boxShadow: "0 1px 2px rgba(0,0,0,0.04)",
-                }}
-                onMouseEnter={undefined}
-              >
-                {cat.label}
+
+          <div className="dept-index">
+            {CATEGORIES.map((cat, i) => (
+              <Link key={cat.slug} href={`/categories/${cat.slug}`} className="dept-chip" style={{
+                textDecoration: "none", color: "var(--ink)",
+                borderTop: "2px solid var(--ink)", paddingTop: 12, display: "block",
+              }}>
+                <span className="label" style={{ color: "var(--ink-faint)" }}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span style={{
+                  display: "block", fontFamily: "var(--font-heading)",
+                  fontSize: "var(--step-1)", lineHeight: 1.15, marginTop: 6,
+                }}>
+                  {cat.label}
+                </span>
               </Link>
             ))}
           </div>
         </section>
 
-        {/* ── Product listing ── */}
         <ProductsClient products={products} categories={categories} />
-
       </main>
     </div>
   );

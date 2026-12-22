@@ -14,15 +14,21 @@ type ProductCardProps = {
   onToggleCompare?: (id: string) => void;
 };
 
-function StarRating({ rating }: { rating: number }) {
+/** Rating as a specimen mark: filled squares, not stars. */
+function RatingMarks({ rating, count }: { rating: number; count: number }) {
   return (
-    <div className="flex items-center gap-0.5">
-      {[1,2,3,4,5].map((star) => (
-        <svg key={star} className="h-3.5 w-3.5" fill={rating >= star ? "var(--color-accent)" : "none"} stroke="var(--color-accent)" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-        </svg>
-      ))}
-    </div>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+      <span style={{ display: "inline-flex", gap: 2 }} aria-label={`${rating} out of 5`}>
+        {[1, 2, 3, 4, 5].map(n => (
+          <span key={n} style={{
+            width: 6, height: 6,
+            background: rating >= n ? "var(--color-accent)" : "transparent",
+            border: `1px solid ${rating >= n ? "var(--color-accent)" : "var(--rule-firm)"}`,
+          }} />
+        ))}
+      </span>
+      <span className="label" style={{ color: "var(--ink-faint)" }}>{count.toLocaleString()}</span>
+    </span>
   );
 }
 
@@ -30,76 +36,111 @@ export function ProductCard({ product, compareItems, onToggleCompare }: ProductC
   const priceLabel = new Intl.NumberFormat("en-US", { style: "currency", currency: product.currency }).format(product.price);
   const [quantity, setQuantity] = useState(1);
   const isComparing = compareItems?.has(product.id) ?? false;
+  const lowStock = product.inventory < 20 && product.inventory > 0;
 
   return (
-    <article className="flex flex-col rounded bg-white border hover:shadow-lg transition-shadow" style={{ borderColor: isComparing ? "#f97316" : "var(--color-border)", boxShadow: isComparing ? "0 0 0 2px rgba(249,115,22,0.25)" : undefined }}>
-      {/* Image */}
-      <Link href={`/products/${product.slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-t bg-gray-50">
+    <article className="plate" style={{
+      display: "flex", flexDirection: "column",
+      borderColor: isComparing ? "var(--color-accent)" : undefined,
+      outline: isComparing ? "1px solid var(--color-accent)" : undefined,
+      transition: "border-color 0.2s ease",
+    }}>
+      {/* Plate */}
+      <Link href={`/products/${product.slug}`} style={{
+        position: "relative", display: "block", aspectRatio: "4 / 3",
+        overflow: "hidden", background: "var(--paper-sunk)",
+        borderBottom: "var(--hair) solid var(--rule)",
+      }}>
         <ProductImage
           src={product.image}
           alt={product.name}
           fill
-          className="object-cover transition-transform duration-300 hover:scale-103"
+          style={{ objectFit: "cover" }}
           sizes="(min-width: 1024px) 25vw, 50vw"
           priority={product.featured}
         />
         {product.featured && (
-          <span className="absolute left-2 top-2 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white" style={{ background: "var(--color-accent)" }}>
-            Featured
+          <span className="label" style={{
+            position: "absolute", top: 10, left: 10, color: "var(--color-accent)",
+          }}>
+            ❋ Featured
           </span>
         )}
-        {product.inventory < 20 && product.inventory > 0 && (
-          <span className="absolute right-2 top-2 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide bg-yellow-500 text-white">
-            Low Stock
+        {lowStock && (
+          <span className="label" style={{
+            position: "absolute", top: 10, right: 10, color: "var(--ink-muted)",
+          }}>
+            {product.inventory} left
           </span>
         )}
-        {/* Wishlist heart */}
-        <div className="absolute bottom-2 right-2" onClick={e => e.preventDefault()}>
+        <span style={{ position: "absolute", bottom: 8, right: 8 }} onClick={e => e.preventDefault()}>
           <WishlistButton productId={product.id} size="sm" />
-        </div>
+        </span>
       </Link>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted)] mb-1">{product.subcategory || product.category}</p>
-        <Link href={`/products/${product.slug}`}>
-          <h3 className="text-sm font-semibold text-[var(--color-foreground)] leading-snug hover:text-[var(--color-accent)] line-clamp-2 mb-2">
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", padding: "16px 18px 18px" }}>
+        <p className="label" style={{ marginBottom: 8 }}>
+          {product.subcategory || product.category}
+        </p>
+
+        <Link href={`/products/${product.slug}`} style={{ textDecoration: "none", color: "var(--ink)" }}>
+          <h3 style={{
+            fontFamily: "var(--font-heading)", fontSize: "var(--step-1)",
+            lineHeight: 1.15, letterSpacing: "var(--tracking-tight)",
+            margin: "0 0 8px",
+            display: "-webkit-box", WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical" as const, overflow: "hidden",
+          }}>
             {product.name}
           </h3>
         </Link>
-        <p className="text-xs text-[var(--color-muted)] mb-1">{product.brand} &nbsp;·&nbsp; {product.sku}</p>
 
-        {/* Rating */}
-        <div className="flex items-center gap-1.5 mb-3">
-          <StarRating rating={product.rating} />
-          <span className="text-xs text-[var(--color-muted)]">({product.ratingCount.toLocaleString()})</span>
+        <p className="label" style={{ color: "var(--ink-faint)", marginBottom: 10 }}>
+          {product.brand} · {product.sku}
+        </p>
+
+        <div style={{ marginBottom: 14 }}>
+          <RatingMarks rating={product.rating} count={product.ratingCount} />
         </div>
 
-        <div className="mt-auto">
-          {/* Price */}
-          <div className="flex items-baseline gap-2 mb-3">
-            <span className="text-xl font-bold text-[var(--color-foreground)]">{priceLabel}</span>
-            <span className="text-xs text-[var(--color-muted)]">/ {product.unit}</span>
+        <div style={{ marginTop: "auto" }}>
+          <div style={{
+            display: "flex", alignItems: "baseline", justifyContent: "space-between",
+            paddingTop: 12, marginBottom: 14,
+            borderTop: "var(--hair) solid var(--rule)",
+          }}>
+            <span style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-2)", lineHeight: 1 }}>
+              {priceLabel}
+            </span>
+            <span className="label" style={{ color: "var(--ink-faint)" }}>{product.unit}</span>
           </div>
 
-          {/* Add to cart */}
-          <div className="flex gap-2">
+          <div style={{ display: "flex", gap: 8 }}>
             <QuantitySelector value={quantity} onChange={setQuantity} size="sm" max={product.inventory} />
             <AddToCartButton
               product={product}
               quantity={quantity}
-              className="flex-1 rounded px-3 py-2 text-sm font-bold text-white hover:opacity-90"
-              style={{ background: "var(--color-accent)" } as React.CSSProperties}
+              style={{
+                flex: 1, background: "var(--color-primary)", color: "var(--paper)",
+                padding: "10px 12px", border: 0, cursor: "pointer",
+                fontSize: "var(--step--2)", fontWeight: 700,
+                textTransform: "uppercase", letterSpacing: "var(--tracking-label)",
+              } as React.CSSProperties}
             />
           </div>
-          {/* Compare checkbox */}
+
           {onToggleCompare && (
-            <label style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 8, cursor: "pointer", fontSize: 12, fontWeight: 600, color: isComparing ? "#f97316" : "#64748b", userSelect: "none" }}>
+            <label className="label" style={{
+              display: "flex", alignItems: "center", gap: 8, marginTop: 10,
+              cursor: "pointer", userSelect: "none",
+              color: isComparing ? "var(--color-accent)" : "var(--ink-faint)",
+            }}>
               <input
                 type="checkbox"
                 checked={isComparing}
                 onChange={() => onToggleCompare(product.id)}
-                style={{ accentColor: "#f97316", width: 14, height: 14, cursor: "pointer" }}
+                style={{ accentColor: "var(--color-accent)", width: 13, height: 13, cursor: "pointer" }}
               />
               Compare
             </label>

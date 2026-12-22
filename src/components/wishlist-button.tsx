@@ -82,13 +82,16 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
         onClick={handleOpen}
         title={isWishlisted ? "In your wishlist" : "Add to wishlist"}
         style={{
-          width: btnSize, height: btnSize, borderRadius: "50%", border: "none",
-          background: isWishlisted ? "#fee2e2" : "rgba(0,0,0,0.06)",
+          width: btnSize, height: btnSize, borderRadius: 0,
+          border: "var(--hair) solid var(--rule-firm)",
+          background: "var(--paper)",
           display: "flex", alignItems: "center", justifyContent: "center",
           cursor: "pointer", transition: "all 0.15s", flexShrink: 0,
         }}
       >
-        <svg width={iconSize} height={iconSize} viewBox="0 0 24 24" fill={isWishlisted ? "#dc2626" : "none"} stroke={isWishlisted ? "#dc2626" : "#6b7280"} strokeWidth={2}>
+        <svg width={iconSize} height={iconSize} viewBox="0 0 24 24"
+          fill={isWishlisted ? "var(--color-accent)" : "none"}
+          stroke={isWishlisted ? "var(--color-accent)" : "var(--ink-muted)"} strokeWidth={1.75}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
         </svg>
       </button>
@@ -96,11 +99,11 @@ export function WishlistButton({ productId, initialLists = [], initialActive = [
       {open && (
         <div style={{
           position: "absolute", top: "calc(100% + 6px)", right: 0, zIndex: 100,
-          background: "white", borderRadius: 8, boxShadow: "0 8px 32px rgba(0,0,0,0.15)",
-          border: "1px solid #e5e7eb", minWidth: 220, overflow: "hidden",
+          background: "var(--paper-raised)", borderRadius: 0,
+          border: "var(--hair) solid var(--ink)", minWidth: 220, overflow: "hidden",
         }}>
-          <div style={{ padding: "10px 14px", borderBottom: "1px solid #f3f4f6", fontSize: 12, fontWeight: 700, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-            Save to List
+          <div className="label" style={{ padding: "11px 14px", borderBottom: "var(--hair) solid var(--rule)", color: "var(--ink-muted)" }}>
+            Save to list
           </div>
 
           {loading ? (

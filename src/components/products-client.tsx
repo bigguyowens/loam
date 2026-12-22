@@ -25,11 +25,11 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 function FilterSection({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(true);
   return (
-    <div style={{ borderBottom: "1px solid #e2e8f0" }}>
-      <button onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 0", background: "none", border: "none", cursor: "pointer", fontSize: 13, fontWeight: 700, color: "#0f172a" }}>
+    <div style={{ borderBottom: "var(--hair) solid var(--rule)" }}>
+      <button onClick={() => setOpen(o => !o)} className="label" style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "15px 0", background: "none", border: "none", cursor: "pointer", color: "var(--ink)" }}>
         {title}
-        <svg width="14" height="14" fill="none" viewBox="0 0 10 6" stroke="currentColor" strokeWidth={2.5}
-          style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0deg)", flexShrink: 0, color: "#94a3b8" }}>
+        <svg width="12" height="12" fill="none" viewBox="0 0 10 6" stroke="currentColor" strokeWidth={2}
+          style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0deg)", flexShrink: 0, color: "var(--ink-faint)" }}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M1 1l4 4 4-4" />
         </svg>
       </button>
@@ -86,31 +86,32 @@ export function ProductsClient({ products, categories }: Props) {
   return (
     <div>
       {/* ── Sort / Filter / Toggle Bar ── */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20, background: "white", borderRadius: 8, border: "1px solid #e2e8f0", padding: "10px 16px", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 22, background: "var(--paper-raised)", border: "var(--hair) solid var(--rule-firm)", padding: "10px 16px", flexWrap: "wrap" }}>
 
         {/* Filter button */}
         <button
           onClick={() => setDrawerOpen(true)}
-          style={{ display: "flex", alignItems: "center", gap: 7, padding: "7px 14px", borderRadius: 6, border: "1px solid #d1d5db", background: hasFilters ? "#fff7ed" : "white", color: hasFilters ? "var(--color-accent)" : "#374151", fontSize: 13, fontWeight: 700, cursor: "pointer", transition: "all 0.15s" }}
+          className="label"
+          style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", border: "var(--hair) solid var(--rule-firm)", background: hasFilters ? "var(--paper-sunk)" : "transparent", color: hasFilters ? "var(--color-accent)" : "var(--ink)", cursor: "pointer", transition: "all 0.15s" }}
         >
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z" />
           </svg>
           Filter
           {filterCount > 0 && (
-            <span style={{ background: "var(--color-accent)", color: "white", borderRadius: 9999, fontSize: 11, fontWeight: 800, padding: "1px 6px" }}>
+            <span className="label" style={{ color: "var(--color-accent)" }}>
               {filterCount}
             </span>
           )}
         </button>
 
-        <div style={{ width: 1, height: 24, background: "#e2e8f0" }} />
+        <div style={{ width: "var(--hair)", height: 20, background: "var(--rule-firm)" }} />
 
         {/* Result count */}
-        <span style={{ fontSize: 13, color: "#64748b" }}>
-          <strong style={{ color: "#0f172a" }}>{filtered.length}</strong> of {products.length} products
+        <span className="label" style={{ color: "var(--ink-muted)" }}>
+          <strong style={{ color: "var(--ink)" }}>{filtered.length}</strong> of {products.length} items
           {hasFilters && (
-            <button onClick={clearFilters} style={{ marginLeft: 10, fontSize: 12, color: "var(--color-accent)", fontWeight: 700, background: "none", border: "none", cursor: "pointer", padding: 0, textDecoration: "underline" }}>
+            <button onClick={clearFilters} className="label" style={{ marginLeft: 12, color: "var(--color-accent)", background: "none", border: 0, cursor: "pointer", padding: 0, textDecoration: "underline" }}>
               Clear filters
             </button>
           )}
@@ -118,17 +119,17 @@ export function ProductsClient({ products, categories }: Props) {
 
         {/* Sort */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto" }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: "#64748b", whiteSpace: "nowrap" }}>Sort by:</label>
+          <label className="label" style={{ color: "var(--ink-faint)", whiteSpace: "nowrap" }}>Sort</label>
           <select value={sort} onChange={e => setSort(e.target.value as SortKey)}
-            style={{ fontSize: 13, border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 10px", background: "white", color: "#0f172a", cursor: "pointer" }}>
+            style={{ fontSize: "var(--step--1)", border: "var(--hair) solid var(--rule-firm)", borderRadius: 0, padding: "7px 10px", background: "var(--paper)", color: "var(--ink)", cursor: "pointer", fontFamily: "inherit" }}>
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
         </div>
 
         {/* Grid/List toggle */}
-        <div style={{ display: "flex", border: "1px solid #e2e8f0", borderRadius: 6, overflow: "hidden" }}>
+        <div style={{ display: "flex", border: "var(--hair) solid var(--rule-firm)" }}>
           {(["grid", "list"] as const).map(v => (
-            <button key={v} onClick={() => setView(v)} title={v} style={{ padding: "6px 10px", background: view === v ? "#f1f5f9" : "white", border: "none", cursor: "pointer", display: "flex", alignItems: "center", color: view === v ? "var(--color-accent)" : "#94a3b8" }}>
+            <button key={v} onClick={() => setView(v)} title={v} style={{ padding: "7px 10px", background: view === v ? "var(--paper-sunk)" : "transparent", border: 0, cursor: "pointer", display: "flex", alignItems: "center", color: view === v ? "var(--ink)" : "var(--ink-faint)" }}>
               {v === "list" ? (
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
               ) : (
@@ -144,10 +145,11 @@ export function ProductsClient({ products, categories }: Props) {
 
       {/* ── Products ── */}
       {filtered.length === 0 ? (
-        <div style={{ background: "white", borderRadius: 8, border: "1px solid #e2e8f0", padding: "80px 24px", textAlign: "center" }}>
-          <p style={{ color: "#94a3b8", fontSize: 15, margin: "0 0 14px" }}>No products match your filters.</p>
-          <button onClick={clearFilters} style={{ background: "var(--color-accent)", color: "white", border: "none", borderRadius: 6, padding: "9px 22px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
-            Clear Filters
+        <div style={{ border: "var(--hair) solid var(--rule-firm)", padding: "80px 24px", textAlign: "center", background: "var(--paper-raised)" }}>
+          <p style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-2)", margin: "0 0 10px" }}>Nothing matches</p>
+          <p style={{ fontSize: "var(--step--1)", color: "var(--ink-muted)", margin: "0 0 20px" }}>Try loosening a filter.</p>
+          <button onClick={clearFilters} className="label" style={{ background: "var(--color-primary)", color: "var(--paper)", border: 0, padding: "12px 26px", cursor: "pointer" }}>
+            Clear filters
           </button>
         </div>
       ) : view === "list" ? (
@@ -155,40 +157,40 @@ export function ProductsClient({ products, categories }: Props) {
           {filtered.map(p => <ProductListItem key={p.id} product={p} />)}
         </div>
       ) : (
-        <div style={{ display: "grid", gap: 18, gridTemplateColumns: "repeat(4, 1fr)" }}>
+        <div className="product-grid">
           {filtered.map(p => <ProductCard key={p.id} product={p} />)}
         </div>
       )}
 
       {/* ── Filter Drawer ── */}
       {drawerOpen && (
-        <div onClick={() => setDrawerOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 200 }} />
+        <div onClick={() => setDrawerOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(31,29,24,0.45)", zIndex: 200 }} />
       )}
 
       <div style={{
         position: "fixed", top: 0, left: 0, bottom: 0, width: 320, maxWidth: "90vw",
-        background: "white", zIndex: 201, boxShadow: "4px 0 32px rgba(0,0,0,0.15)",
+        background: "var(--paper)", zIndex: 201, borderRight: "2px solid var(--ink)",
         transform: drawerOpen ? "translateX(0)" : "translateX(-100%)",
         transition: "transform 0.28s cubic-bezier(0.4,0,0.2,1)",
         display: "flex", flexDirection: "column",
       }}>
         {/* Drawer header */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 20px", borderBottom: "1px solid #e2e8f0", flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 20px", borderBottom: "var(--hair) solid var(--rule-firm)", flexShrink: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 16, fontWeight: 800, color: "#0f172a" }}>Filter</span>
+            <span style={{ fontFamily: "var(--font-heading)", fontSize: "var(--step-2)", color: "var(--ink)", lineHeight: 1 }}>Filter</span>
             {filterCount > 0 && (
-              <span style={{ background: "var(--color-accent)", color: "white", borderRadius: 9999, fontSize: 11, fontWeight: 800, padding: "2px 8px" }}>
+              <span className="label" style={{ color: "var(--color-accent)" }}>
                 {filterCount} active
               </span>
             )}
           </div>
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
             {hasFilters && (
-              <button onClick={clearFilters} style={{ fontSize: 12, color: "var(--color-accent)", fontWeight: 700, background: "none", border: "none", cursor: "pointer" }}>
-                Clear All
+              <button onClick={clearFilters} className="label" style={{ color: "var(--color-accent)", background: "none", border: 0, cursor: "pointer" }}>
+                Clear all
               </button>
             )}
-            <button onClick={() => setDrawerOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#64748b", display: "flex", padding: 4 }}>
+            <button onClick={() => setDrawerOpen(false)} style={{ background: "none", border: 0, cursor: "pointer", color: "var(--ink-muted)", display: "flex", padding: 4 }}>
               <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -202,8 +204,8 @@ export function ProductsClient({ products, categories }: Props) {
           {/* Category */}
           <FilterSection title="Category">
             {categories.map(cat => (
-              <label key={cat} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: selectedCategories.has(cat) ? "var(--color-accent)" : "#374151", fontWeight: selectedCategories.has(cat) ? 700 : 400 }}>
-                <input type="checkbox" checked={selectedCategories.has(cat)} onChange={() => toggleSet(selectedCategories, setSelectedCategories, cat)} style={{ accentColor: "var(--color-accent)", width: 15, height: 15 }} />
+              <label key={cat} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 0", cursor: "pointer", fontSize: "var(--step--1)", color: selectedCategories.has(cat) ? "var(--color-accent)" : "var(--ink-body)", fontWeight: selectedCategories.has(cat) ? 700 : 400 }}>
+                <input type="checkbox" checked={selectedCategories.has(cat)} onChange={() => toggleSet(selectedCategories, setSelectedCategories, cat)} style={{ accentColor: "var(--color-accent)", width: 14, height: 14 }} />
                 {cat}
               </label>
             ))}
@@ -213,8 +215,8 @@ export function ProductsClient({ products, categories }: Props) {
           {brands.length > 1 && (
             <FilterSection title="Brand">
               {brands.map(brand => (
-                <label key={brand} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: selectedBrands.has(brand) ? "var(--color-accent)" : "#374151", fontWeight: selectedBrands.has(brand) ? 700 : 400 }}>
-                  <input type="checkbox" checked={selectedBrands.has(brand)} onChange={() => toggleSet(selectedBrands, setSelectedBrands, brand)} style={{ accentColor: "var(--color-accent)", width: 15, height: 15 }} />
+                <label key={brand} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 0", cursor: "pointer", fontSize: "var(--step--1)", color: selectedBrands.has(brand) ? "var(--color-accent)" : "var(--ink-body)", fontWeight: selectedBrands.has(brand) ? 700 : 400 }}>
+                  <input type="checkbox" checked={selectedBrands.has(brand)} onChange={() => toggleSet(selectedBrands, setSelectedBrands, brand)} style={{ accentColor: "var(--color-accent)", width: 14, height: 14 }} />
                   {brand}
                 </label>
               ))}
@@ -224,7 +226,7 @@ export function ProductsClient({ products, categories }: Props) {
           {/* Rating */}
           <FilterSection title="Customer Rating">
             {[4, 3, 2, 1].map(r => (
-              <label key={r} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: minRating === r ? "var(--color-accent)" : "#374151", fontWeight: minRating === r ? 700 : 400 }}>
+              <label key={r} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 0", cursor: "pointer", fontSize: "var(--step--1)", color: minRating === r ? "var(--color-accent)" : "var(--ink-body)", fontWeight: minRating === r ? 700 : 400 }}>
                 <input type="radio" name="rating" checked={minRating === r} onChange={() => setMinRating(minRating === r ? 0 : r)} style={{ accentColor: "var(--color-accent)" }} />
                 {"★".repeat(r)}{"☆".repeat(5 - r)} & Up
               </label>
@@ -236,7 +238,7 @@ export function ProductsClient({ products, categories }: Props) {
             {PRICE_BUCKETS.map(([min, max, label]) => {
               const active = priceRange[0] === min && priceRange[1] === max;
               return (
-                <label key={label} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", cursor: "pointer", fontSize: 14, color: active ? "var(--color-accent)" : "#374151", fontWeight: active ? 700 : 400 }}>
+                <label key={label} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 0", cursor: "pointer", fontSize: "var(--step--1)", color: active ? "var(--color-accent)" : "var(--ink-body)", fontWeight: active ? 700 : 400 }}>
                   <input type="radio" name="price" checked={active} onChange={() => setPriceRange(active ? [0, 99999] : [min, max])} style={{ accentColor: "var(--color-accent)" }} />
                   {label}
                 </label>
@@ -247,9 +249,9 @@ export function ProductsClient({ products, categories }: Props) {
         </div>
 
         {/* Drawer footer */}
-        <div style={{ padding: "16px 20px", borderTop: "1px solid #e2e8f0", flexShrink: 0 }}>
-          <button onClick={() => setDrawerOpen(false)} style={{ width: "100%", background: "var(--color-accent)", color: "white", border: "none", borderRadius: 8, padding: "12px", fontSize: 14, fontWeight: 700, cursor: "pointer" }}>
-            Show {filtered.length} Results
+        <div style={{ padding: "16px 20px", borderTop: "2px solid var(--ink)", flexShrink: 0, background: "var(--paper-raised)" }}>
+          <button onClick={() => setDrawerOpen(false)} className="label" style={{ width: "100%", background: "var(--color-primary)", color: "var(--paper)", border: 0, padding: "14px", cursor: "pointer" }}>
+            Show {filtered.length} {filtered.length === 1 ? "item" : "items"}
           </button>
         </div>
       </div>

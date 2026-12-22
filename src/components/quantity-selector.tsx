@@ -14,44 +14,50 @@ export function QuantitySelector({
   size = "md",
 }: QuantitySelectorProps) {
   const isSmall = size === "sm";
-  const btnSize  = isSmall ? { width: 28, height: 28, fontSize: 16 } : { width: 36, height: 36, fontSize: 18 };
-  const inputW   = isSmall ? 36 : 44;
+  const dim      = isSmall ? 34 : 40;
+  const inputW   = isSmall ? 34 : 42;
   const fontSize = isSmall ? 13 : 15;
 
   const btnStyle = (disabled: boolean): React.CSSProperties => ({
-    width: btnSize.width,
-    height: btnSize.height,
-    fontSize: btnSize.fontSize,
-    fontWeight: 600,
+    width: dim,
+    height: dim,
+    fontSize: isSmall ? 15 : 17,
     lineHeight: 1,
-    background: disabled ? "#f8fafc" : "white",
-    color: disabled ? "#cbd5e1" : "#374151",
-    border: "1px solid #d1d5db",
+    background: "transparent",
+    color: disabled ? "var(--ink-faint)" : "var(--ink)",
+    border: "none",
     cursor: disabled ? "not-allowed" : "pointer",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     flexShrink: 0,
-    transition: "background 0.1s, color 0.1s",
+    transition: "background 0.1s",
     userSelect: "none" as const,
+    fontFamily: "var(--font-heading)",
   });
 
+  const hover = (el: HTMLElement, on: boolean, disabled: boolean) => {
+    el.style.background = on && !disabled ? "var(--paper-sunk)" : "transparent";
+  };
+
   return (
-    <div style={{ display: "inline-flex", alignItems: "stretch", borderRadius: 6, overflow: "hidden", border: "1px solid #d1d5db", boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}>
-      {/* Minus */}
+    <div style={{
+      display: "inline-flex", alignItems: "stretch",
+      border: "var(--hair) solid var(--rule-firm)",
+      background: "var(--paper)",
+    }}>
       <button
         type="button"
         aria-label="Decrease quantity"
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
-        style={{ ...btnStyle(value <= min), borderRadius: 0, border: "none", borderRight: "1px solid #d1d5db" }}
-        onMouseEnter={e => { if (value > min) (e.currentTarget as HTMLElement).style.background = "#f1f5f9"; }}
-        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = value <= min ? "#f8fafc" : "white"; }}
+        style={{ ...btnStyle(value <= min), borderRight: "var(--hair) solid var(--rule)" }}
+        onMouseEnter={e => hover(e.currentTarget, true, value <= min)}
+        onMouseLeave={e => hover(e.currentTarget, false, value <= min)}
       >
         −
       </button>
 
-      {/* Input */}
       <input
         type="number"
         min={min}
@@ -63,27 +69,26 @@ export function QuantitySelector({
         }}
         style={{
           width: inputW,
-          height: btnSize.height,
+          height: dim,
           textAlign: "center",
           fontSize,
-          fontWeight: 700,
-          color: "#0f172a",
+          fontFamily: "var(--font-heading)",
+          color: "var(--ink)",
           border: "none",
           outline: "none",
-          background: "white",
+          background: "transparent",
           MozAppearance: "textfield" as never,
         }}
       />
 
-      {/* Plus */}
       <button
         type="button"
         aria-label="Increase quantity"
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
-        style={{ ...btnStyle(value >= max), borderRadius: 0, border: "none", borderLeft: "1px solid #d1d5db" }}
-        onMouseEnter={e => { if (value < max) (e.currentTarget as HTMLElement).style.background = "#f1f5f9"; }}
-        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = value >= max ? "#f8fafc" : "white"; }}
+        style={{ ...btnStyle(value >= max), borderLeft: "var(--hair) solid var(--rule)" }}
+        onMouseEnter={e => hover(e.currentTarget, true, value >= max)}
+        onMouseLeave={e => hover(e.currentTarget, false, value >= max)}
       >
         +
       </button>

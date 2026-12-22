@@ -4,6 +4,7 @@
 @import "../styles/tokens.css";
 @import "../styles/home.css";
 @import "../styles/chrome.css";
+@import "../styles/catalogue.css";
 
 html { scroll-behavior: smooth; }
 

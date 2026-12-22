@@ -28,9 +28,17 @@ export function AddToCartButton({
       disabled={isOutOfStock}
       className={`cursor-pointer ${className ?? ""}`.trim()}
       style={{
-        background: isOutOfStock ? "#9ca3af" : "var(--color-accent)",
-        color: "#fff",
+        background: "var(--color-accent)",
+        color: "var(--paper)",
         ...style,
+        // Disabled and confirmed states win over any caller styling.
+        ...(isOutOfStock && {
+          background: "transparent",
+          color: "var(--ink-faint)",
+          border: "var(--hair) solid var(--rule-firm)",
+          cursor: "not-allowed",
+        }),
+        ...(status === "added" && { background: "var(--color-primary)" }),
       }}
       onClick={() => {
         if (isOutOfStock) return;
