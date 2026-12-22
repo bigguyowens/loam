@@ -47,6 +47,13 @@ COPY --from=build --chown=nextjs:nodejs /app/public           ./public
 # `docker compose exec` instead of a separate checkout on the host.
 COPY --from=build --chown=nextjs:nodejs /app/db               ./db
 
+# Next bundles server dependencies into its compiled output instead of
+# leaving them in node_modules, so the app can use bcryptjs while a plain
+# `require("bcryptjs")` from db/seed.js finds nothing. pg survives tracing;
+# bcryptjs does not. It has no dependencies of its own, so copying the one
+# folder is enough to make the seed scripts runnable in the container.
+COPY --from=build --chown=nextjs:nodejs /app/node_modules/bcryptjs ./node_modules/bcryptjs
+
 USER nextjs
 
 # Bind to all interfaces: the Cloudflare tunnel reaches this from another
