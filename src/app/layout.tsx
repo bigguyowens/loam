@@ -58,6 +58,7 @@ function darken(hex: string, amount = 15): string {
 // public demo and a real install. NEXT_PUBLIC_ would bake it in.
 const demoMode = process.env.DEMO_MODE === "true";
 const REPO_URL = process.env.REPO_URL ?? "https://github.com/bigguyowens/loam";
+const PROJECT_URL = process.env.PROJECT_URL ?? "https://loam.treemud.dev";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [session, theme, navCategories, chrome] = await Promise.all([
@@ -107,7 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className={`${geistSans.variable} antialiased`}>
         <CartProvider isLoggedIn={!!session}>
           <ErrorBoundary>
-            {demoMode && <DemoBar repoUrl={REPO_URL} />}
+            {demoMode && <DemoBar repoUrl={REPO_URL} projectUrl={PROJECT_URL} />}
             <SiteChrome session={session} categories={navCategories} chrome={chrome} />
             {children}
             <SiteFooter categories={navCategories} />

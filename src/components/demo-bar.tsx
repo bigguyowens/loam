@@ -17,7 +17,7 @@ import { SKINS, DEFAULT_SKIN, findSkin, findPalette } from "@/lib/skins";
 const LS_SKIN = "loam_demo_skin";
 const LS_PALETTE = "loam_demo_palette";
 
-export function DemoBar({ repoUrl }: { repoUrl: string }) {
+export function DemoBar({ repoUrl, projectUrl }: { repoUrl: string; projectUrl: string }) {
   const [skinId, setSkinId] = useState(DEFAULT_SKIN);
   const [paletteId, setPaletteId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -118,6 +118,11 @@ export function DemoBar({ repoUrl }: { repoUrl: string }) {
             Theme: {skin.label} · {activePalette.label} {open ? "▴" : "▾"}
           </button>
         )}
+
+        <a href={projectUrl} target="_blank" rel="noopener noreferrer"
+          style={{ ...chip(false), textDecoration: "none", display: "inline-block" }}>
+          About Loam
+        </a>
 
         <a href={repoUrl} target="_blank" rel="noopener noreferrer"
           style={{ ...chip(false), textDecoration: "none", display: "inline-block" }}>
