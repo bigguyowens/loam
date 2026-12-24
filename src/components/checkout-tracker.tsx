@@ -13,12 +13,16 @@ import { trackCheckoutStart } from "@/app/actions/funnel";
  *
  * Renders nothing and never blocks.
  */
-export function CheckoutTracker({ valueCents }: { valueCents?: number }) {
+export function CheckoutTracker({ valueCents, ready = true }: { valueCents?: number; ready?: boolean }) {
   const fired = useRef(false);
   useEffect(() => {
-    if (fired.current) return;
+    // Wait for the cart to hydrate. It loads from localStorage after the
+    // first paint, so firing on mount records a total of zero for every
+    // checkout - a column of wrong numbers, which is worse than none.
+    // `ready` goes true once, and the ref keeps it to one event.
+    if (!ready || fired.current) return;
     fired.current = true;
     trackCheckoutStart(valueCents).catch(() => {});
-  }, [valueCents]);
+  }, [valueCents, ready]);
   return null;
 }

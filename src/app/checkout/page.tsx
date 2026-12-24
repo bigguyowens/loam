@@ -38,7 +38,7 @@ function Field({ label, name, placeholder, type = "text", required = true, colSp
 }
 
 export default function CheckoutPage() {
-  const { items, clearCart, promo } = useCart();
+  const { items, clearCart, promo, hydrated } = useCart();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError]           = useState<string | null>(null);
@@ -103,7 +103,7 @@ export default function CheckoutPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <GeoPrefill onGeoReady={handleGeoReady} />
-      <CheckoutTracker valueCents={Math.round(total * 100)} />
+      <CheckoutTracker valueCents={Math.round(total * 100)} ready={hydrated} />
       {/* Header */}
       <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px" }}>
