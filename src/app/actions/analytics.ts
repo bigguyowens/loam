@@ -8,6 +8,21 @@ export type TopProduct      = { name: string; revenue: number; units: number };
 export type CategoryRevenue = { category: string; revenue: number };
 export type OrderBucket     = { bucket: string; count: number };
 export type CustomerGrowth  = { month: string; count: number };
+
+/**
+ * The conversion funnel, counted in distinct visitors over 30 days.
+ *
+ * Read the top stage carefully: `viewed` is people who opened a product
+ * page, NOT everyone who reached the site. Loam records events at four
+ * commerce moments only, so a visitor who lands on the homepage and leaves
+ * produces no row at all. This is a product-view-to-purchase funnel, and
+ * calling it a visit-to-purchase funnel would overstate conversion.
+ *
+ * Site-wide traffic needs ANALYTICS_SCRIPT_URL or the edge.
+ */
+export type Funnel = {
+  viewed: number; carted: number; checkout: number; purchased: number;
+};
 export type KpiTrend = {
   rev_cur: number; rev_prev: number;
   ord_cur: number; ord_prev: number;
@@ -24,7 +39,7 @@ export async function getAnalytics() {
   const [
     kpiRows, daily30, monthly12, topProducts,
     byCat, buckets, custGrowth, statusRows,
-    viewedProducts, recentOrders, lowStock,
+    viewedProducts, recentOrders, lowStock, funnelRows,
   ] = await Promise.all([
 
     safe(query<KpiTrend>(`
@@ -126,6 +141,20 @@ export async function getAnalytics() {
       SELECT id, name, inventory, category FROM products
       WHERE inventory < 20 AND inventory > 0 ORDER BY inventory ASC LIMIT 6
     `)),
+
+    // Distinct visitors per stage. A store upgraded from an older Loam has
+    // no store_events table until `npm run setup` is re-run, so this is the
+    // one query here that is EXPECTED to fail on some installs - safe()
+    // turns that into zeroes and the dashboard says so, rather than 500ing.
+    safe(query<Funnel>(`
+      SELECT
+        COUNT(DISTINCT visitor_id) FILTER (WHERE event = 'product_view')   ::int AS viewed,
+        COUNT(DISTINCT visitor_id) FILTER (WHERE event = 'add_to_cart')    ::int AS carted,
+        COUNT(DISTINCT visitor_id) FILTER (WHERE event = 'checkout_start') ::int AS checkout,
+        COUNT(DISTINCT visitor_id) FILTER (WHERE event = 'order_placed')   ::int AS purchased
+      FROM store_events
+      WHERE created_at >= NOW() - INTERVAL '30 days'
+    `), [{ viewed: 0, carted: 0, checkout: 0, purchased: 0 }]),
   ]);
 
   return {
@@ -140,5 +169,6 @@ export async function getAnalytics() {
     viewedProducts,
     recentOrders,
     lowStock,
+    funnel: funnelRows[0] ?? { viewed: 0, carted: 0, checkout: 0, purchased: 0 },
   };
 }

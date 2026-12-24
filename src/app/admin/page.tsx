@@ -25,6 +25,7 @@ export default async function AdminDashboard() {
         viewedProducts={data.viewedProducts}
         recentOrders={data.recentOrders}
         lowStock={data.lowStock}
+        funnel={data.funnel}
       />
     </div>
   );

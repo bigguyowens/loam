@@ -58,6 +58,21 @@ async function run() {
     console.log("  schema: created " + after.rows[0].c + " tables");
   }
 
+  // 1b. additive schema, applied every time
+  //
+  // The block above skips schema.sql entirely once any table exists, so a
+  // table added later would never reach a store that is already running.
+  // ensure.sql is additive and idempotent by rule, so it is safe to run on
+  // every setup - that is how an existing store picks up new tables.
+  const ensurePath = path.join(__dirname, "ensure.sql");
+  if (fs.existsSync(ensurePath)) {
+    const ensure = fs
+      .readFileSync(ensurePath, "utf8")
+      .replace(/^[ \t]*\\[a-z]+.*$/gim, "");
+    await pool.query(ensure);
+    console.log("  additive schema: applied (ensure.sql)");
+  }
+
   // 2. product art
   require("./make-images");
 

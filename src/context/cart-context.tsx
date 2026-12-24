@@ -5,6 +5,7 @@ import {
   useEffect, useRef, useCallback, useState,
 } from "react";
 import type { Product } from "@/lib/products";
+import { trackAddToCart } from "@/app/actions/funnel";
 
 export type CartItem = Product & { quantity: number };
 export type AppliedPromo = { id: number; code: string; discount_percent: number; description: string };
@@ -191,6 +192,14 @@ export function CartProvider({ children, isLoggedIn }: { children: React.ReactNo
       dispatch({ type: "ADD_ITEM", product, quantity });
       setLastAdded({ ...product, quantity });
       openDrawer();
+      // Funnel only. A guest cart lives in localStorage and never reaches
+      // the server, so without this the middle of the funnel would miss
+      // every anonymous shopper. Not awaited: the drawer must not wait on
+      // analytics, and a failure here must not break adding to a cart.
+      void trackAddToCart(
+        String(product.id),
+        Math.round(Number(product.price) * 100) * quantity,
+      ).catch(() => {});
     },
     updateItemQuantity: (productId, quantity)   => dispatch({ type: "UPDATE_QUANTITY", productId, quantity }),
     removeItem:         (productId)             => dispatch({ type: "REMOVE_ITEM",     productId }),

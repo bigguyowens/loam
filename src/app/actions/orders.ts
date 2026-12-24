@@ -6,6 +6,7 @@ import { recordPromoUse } from "@/app/actions/promotions";
 import type { ValidatedPromo } from "@/app/actions/promotions";
 import { sendOrderConfirmation } from "@/lib/email";
 import { shippingFor } from "@/lib/commerce-config";
+import { recordEvent } from "@/lib/events";
 
 export type OrderItem = {
   id: string; name: string; slug: string; image: string;
@@ -119,6 +120,15 @@ export async function placeOrderAction(
     if (promo) {
       await recordPromoUse(promo.id, userId, orderId);
     }
+
+    // Bottom of the conversion funnel. Uses the server's own verified total,
+    // not the figure the browser sent, so the funnel's revenue agrees with
+    // the orders table. recordEvent never throws.
+    await recordEvent("order_placed", {
+      orderId,
+      userId,
+      valueCents: Math.round(verifiedTotal * 100),
+    });
 
     // Send order confirmation email (fire-and-forget)
     const TAX_RATE = 0.07;

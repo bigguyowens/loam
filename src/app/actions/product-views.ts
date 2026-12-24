@@ -2,6 +2,7 @@
 
 import { query } from "@/lib/db";
 import { getSession } from "@/lib/auth";
+import { recordEvent } from "@/lib/events";
 
 // Only client-callable server action lives here.
 // Data-fetching functions (getSimilarProducts, getRecentlyViewedProducts, adminGetProductViews)
@@ -9,6 +10,15 @@ import { getSession } from "@/lib/auth";
 
 export async function recordProductView(productId: string): Promise<void> {
   const session = await getSession();
+
+  // Funnel first, and for everyone. product_views below is a signed-in
+  // personalisation feature ("recently viewed"); store_events is the
+  // traffic record, and anonymous shoppers are most of the traffic.
+  await recordEvent("product_view", {
+    productId,
+    userId: session?.id ?? null,
+  });
+
   if (!session) return;
   try {
     await query(`

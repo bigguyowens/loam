@@ -7,7 +7,7 @@ import {
 } from "recharts";
 import type {
   DailyRevenue, MonthlyRevenue, TopProduct, CategoryRevenue,
-  OrderBucket, CustomerGrowth, KpiTrend,
+  OrderBucket, CustomerGrowth, KpiTrend, Funnel,
 } from "@/app/actions/analytics";
 import Link from "next/link";
 
@@ -79,11 +79,82 @@ function Card({ title, subtitle, children, action }: { title: string; subtitle?:
   );
 }
 
+// ── Conversion funnel ─────────────────────────────────────────────────────────
+//
+// One measure at ordered stages, so bar LENGTH carries the value and every
+// bar is the same colour. Colouring the stages differently would imply they
+// are separate categories that add up; they are nested subsets of each other.
+function FunnelCard({ funnel }: { funnel: Funnel }) {
+  const stages = [
+    { label: "Viewed a product", value: funnel.viewed },
+    { label: "Added to cart",    value: funnel.carted },
+    { label: "Started checkout", value: funnel.checkout },
+    { label: "Ordered",          value: funnel.purchased },
+  ];
+  const top = stages[0].value;
+  const rate = top ? (funnel.purchased / top) * 100 : 0;
+  const pct = (n: number) => (top ? (n / top) * 100 : 0);
+
+  return (
+    <Card
+      title="Conversion funnel"
+      subtitle="Distinct visitors, last 30 days. Counted by your own server — no cookies, no third party."
+      action={
+        <div style={{ textAlign: "right" }}>
+          <p style={{ fontSize: 26, fontWeight: 900, margin: 0, color: "var(--ad-text)", lineHeight: 1 }}>
+            {rate.toFixed(1)}%
+          </p>
+          <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ad-muted2)", margin: "4px 0 0" }}>
+            view → order
+          </p>
+        </div>
+      }
+    >
+      {top === 0 ? (
+        <p style={{ color: "var(--ad-muted2)", fontSize: 13, padding: "28px 0", margin: 0 }}>
+          Nothing recorded yet. New events appear as shoppers browse. If this store
+          was upgraded from an earlier version of Loam, run <code>npm run setup</code> once
+          to create the <code>store_events</code> table.
+        </p>
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {stages.map((s, i) => {
+            const prev = i === 0 ? null : stages[i - 1].value;
+            const lost = prev === null ? 0 : prev - s.value;
+            return (
+              <div key={s.label}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 5 }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ad-text)" }}>{s.label}</span>
+                  <span style={{ fontSize: 12, color: "var(--ad-muted2)" }}>
+                    <b style={{ color: "var(--ad-text)" }}>{s.value.toLocaleString()}</b>
+                    {" · "}{pct(s.value).toFixed(1)}%
+                    {prev !== null && lost > 0 && (
+                      <span style={{ color: "var(--bad)" }}>{"  −"}{lost.toLocaleString()} dropped</span>
+                    )}
+                  </span>
+                </div>
+                <div style={{ height: 10, background: "var(--ad-surface2)", borderRadius: 5, overflow: "hidden" }}>
+                  <div style={{ width: `${Math.max(pct(s.value), s.value > 0 ? 1.5 : 0)}%`, height: "100%", background: "var(--color-accent)", borderRadius: 5 }} />
+                </div>
+              </div>
+            );
+          })}
+          <p style={{ fontSize: 11.5, color: "var(--ad-muted2)", margin: "6px 0 0", lineHeight: 1.5 }}>
+            The top stage is shoppers who opened a product page, not everyone who
+            reached the site — Loam only records these four commerce moments.
+            Site-wide traffic needs <code>ANALYTICS_SCRIPT_URL</code>.
+          </p>
+        </div>
+      )}
+    </Card>
+  );
+}
+
 // ── Main dashboard ────────────────────────────────────────────────────────────
 export function DashboardCharts({
   kpi: kpiRaw, daily30: daily30Raw, monthly12: monthly12Raw, topProducts: topProductsRaw, byCat: byCatRaw,
   buckets: bucketsRaw, custGrowth: custGrowthRaw, statusRows: statusRowsRaw, viewedProducts: viewedProductsRaw,
-  recentOrders: recentOrdersRaw, lowStock: lowStockRaw,
+  recentOrders: recentOrdersRaw, lowStock: lowStockRaw, funnel: funnelRaw,
 }: {
   kpi: KpiTrend;
   daily30: DailyRevenue[];
@@ -96,6 +167,7 @@ export function DashboardCharts({
   viewedProducts: { name: string; views: number }[];
   recentOrders: { id: number; status: string; total: number; created_at: string; first_name: string; last_name: string }[];
   lowStock: { id: string; name: string; inventory: number; category: string }[];
+  funnel: Funnel;
 }) {
   // Null-safe all props — production can return null if a query errors
   const kpi           = kpiRaw           ?? { rev_cur:0, rev_prev:0, ord_cur:0, ord_prev:0, cust_total:0, cust_new:0, open_quotes:0, pending_apps:0, views_30:0, promo_savings:0 };
@@ -107,6 +179,7 @@ export function DashboardCharts({
   const custGrowth    = custGrowthRaw    ?? [];
   const statusRows    = statusRowsRaw    ?? [];
   const viewedProducts= viewedProductsRaw?? [];
+  const funnel        = funnelRaw        ?? { viewed: 0, carted: 0, checkout: 0, purchased: 0 };
   const recentOrders  = recentOrdersRaw  ?? [];
   const lowStock      = lowStockRaw      ?? [];
 
@@ -187,6 +260,9 @@ export function DashboardCharts({
           </AreaChart>
         </ResponsiveContainer>
       </Card>
+
+      {/* ── Conversion funnel ── */}
+      <FunnelCard funnel={funnel} />
 
       {/* ── Row: Order status donut + Top products bar ── */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: 20 }}>

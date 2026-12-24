@@ -229,6 +229,48 @@ requested.
 
 ---
 
+## Analytics
+
+The admin dashboard shows a conversion funnel — product viewed, added to cart, checkout
+started, ordered — alongside revenue, top products and the rest. It works out of the box,
+with nothing to configure and no third party involved.
+
+**What is recorded.** Four events, written by your own server to your own Postgres, in a
+`store_events` table. Each row holds the event, a visitor id, and optionally the product,
+order and value.
+
+**What a "visitor id" is.** A truncated SHA-256 of a server-side salt that rotates every
+day, plus the visitor's IP address and user agent. The raw IP and user agent are hashed
+and thrown away, never stored. Because the salt rotates, the same person is a different id
+tomorrow — daily counts are accurate, and following somebody across days is impossible by
+construction.
+
+**No cookie is set for this.** Nothing is written to the visitor's device, so the funnel
+adds no consent obligation of its own and no banner.
+
+**Known crawlers are dropped** before a row is written. Without that, bots inflate the top
+of the funnel and conversion reads far worse than reality.
+
+One honest limit: the top of the funnel is people who opened a *product page*, not
+everybody who reached the site. Loam only records these four commerce moments, so somebody
+who lands on the homepage and leaves produces no row at all, and referrers are not captured.
+For site-wide traffic and referrers, point `ANALYTICS_SCRIPT_URL` and `ANALYTICS_WEBSITE_ID`
+at an endpoint you control — a self-hosted [Umami](https://umami.is) or
+[Plausible](https://plausible.io) keeps that data on your own box too. Both are unset by
+default, and a fresh install of Loam sends nothing to anyone, including us.
+
+**Upgrading an existing store.** `db/schema.sql` only applies to an empty database, so new
+tables reach existing stores through `db/ensure.sql`, which runs on every `npm run setup`
+and is additive and idempotent by rule. If your dashboard says the funnel has nothing
+recorded, run setup once:
+
+```bash
+npm run setup          # Path B
+docker compose exec loam node db/setup.js   # Path A
+```
+
+---
+
 ## Self-hosting
 
 The published image is `ghcr.io/bigguyowens/loam:latest`, 341 MB. Running it with

@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/cart-context";
 import { placeOrderAction } from "@/app/actions/orders";
 import { GeoPrefill } from "@/components/geo-prefill";
+import { CheckoutTracker } from "@/components/checkout-tracker";
 import { shippingFor, amountToFreeShipping } from "@/lib/commerce-config";
 
 const DEFAULT_TAX_RATE = 0.07;
@@ -102,6 +103,7 @@ export default function CheckoutPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <GeoPrefill onGeoReady={handleGeoReady} />
+      <CheckoutTracker valueCents={Math.round(total * 100)} />
       {/* Header */}
       <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px" }}>
