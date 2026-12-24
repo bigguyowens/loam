@@ -60,6 +60,12 @@ const demoMode = process.env.DEMO_MODE === "true";
 const REPO_URL = process.env.REPO_URL ?? "https://github.com/bigguyowens/loam";
 const PROJECT_URL = process.env.PROJECT_URL ?? "https://loam.treemud.dev";
 
+// Optional, opt-in analytics. Both are unset by default, so a fresh install
+// of Loam sends nothing to anyone - you have to name your own endpoint. Any
+// tool using the script + data-website-id shape works (Umami, Plausible...).
+const ANALYTICS_SCRIPT_URL = process.env.ANALYTICS_SCRIPT_URL;
+const ANALYTICS_WEBSITE_ID = process.env.ANALYTICS_WEBSITE_ID;
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [session, theme, navCategories, chrome] = await Promise.all([
     getSession(),
@@ -104,6 +110,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </>
         )}
         <style dangerouslySetInnerHTML={{ __html: themeCSS }} />
+        {ANALYTICS_SCRIPT_URL && ANALYTICS_WEBSITE_ID && (
+          <script
+            defer
+            src={ANALYTICS_SCRIPT_URL}
+            data-website-id={ANALYTICS_WEBSITE_ID}
+          />
+        )}
       </head>
       <body className={`${geistSans.variable} antialiased`}>
         <CartProvider isLoggedIn={!!session}>
