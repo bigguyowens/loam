@@ -116,7 +116,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </div>
 
-      {session && <RecentlyViewedTracker productId={product.id} />}
+      {/* Rendered for everyone, not just signed-in shoppers. It records the
+          funnel's product_view for all visitors; the recently-viewed row it
+          also writes is still gated on a session inside the action. Gating
+          the component itself would make the funnel blind to anonymous
+          traffic, which is most traffic. */}
+      <RecentlyViewedTracker productId={product.id} />
 
       <main style={{ maxWidth: 1280, margin: "0 auto", padding: "32px 16px" }}>
 
