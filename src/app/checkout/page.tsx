@@ -94,7 +94,9 @@ export default function CheckoutPage() {
     if (result.success && result.redirectUrl) {
       // Off to the payment provider. Deliberately NOT clearing the cart:
       // nothing has been paid yet, and if they come back having cancelled,
-      // an empty cart would be a worse outcome than a stale one.
+      // an empty cart would be a worse outcome than a stale one. On a
+      // successful payment the provider returns them to
+      // /order-confirmation/<id>?paid=1, and ClearCartOnPaid empties it there.
       window.location.href = result.redirectUrl;
       return;
     }

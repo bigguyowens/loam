@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ProductImage } from "@/components/product-image";
+import { ClearCartOnPaid } from "@/components/clear-cart-on-paid";
 import { query } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { notFound } from "next/navigation";
@@ -19,8 +20,14 @@ const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
   cancelled:  { bg: "var(--bad-bg)", color: "var(--bad)" },
 };
 
-export default async function OrderConfirmationPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function OrderConfirmationPage(
+  { params, searchParams }: {
+    params: Promise<{ id: string }>;
+    searchParams: Promise<{ paid?: string }>;
+  },
+) {
   const { id } = await params;
+  const { paid } = await searchParams;
   const session = await getSession();
 
   const rows = await query<OrderRow>(
@@ -42,6 +49,8 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
+
+      {paid === "1" && <ClearCartOnPaid />}
 
       {/* Header */}
       <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>

@@ -173,7 +173,10 @@ export async function placeOrderAction(
         shippingCents: Math.round(SHIP_FEE * 100),
         taxCents: Math.round((tax - discountAmount * TAX_RATE) * 100),
         currency: "usd",
-        successUrl: `${base}/order-confirmation/${orderId}`,
+        // ?paid=1 tells the confirmation page this is a return from the
+        // payment page, so it empties the cart. Without the marker, reopening
+        // this URL later from order history would clear a cart in progress.
+        successUrl: `${base}/order-confirmation/${orderId}?paid=1`,
         cancelUrl: `${base}/checkout?cancelled=${orderId}`,
         customerEmail: shipping.email,
       });
