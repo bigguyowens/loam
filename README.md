@@ -272,8 +272,21 @@ Loam's exactly.
 webhook is an HMAC, so `src/lib/stripe.ts` does both with `fetch` and `node:crypto`. Swap
 that file for the official library if you'd rather; nothing else needs to change.
 
-Not built yet: the embedded card form. The admin offers the choice and currently falls back
-to redirect, which is also the option that keeps your PCI obligation at its lightest.
+**Two checkout UIs, operator's choice.** *Redirect* sends the shopper to a page Stripe
+hosts. *Embedded* keeps them on your checkout and mounts Stripe's card form inline. Both
+end at the same place and both rely on the same webhook. Embedded needs a publishable key;
+without one, Loam falls back to redirect rather than rendering a form that can't load.
+
+Either way the card fields are an iframe served by Stripe, and Loam's JavaScript can't read
+them — that's the point, and it's what keeps you on the lightest PCI questionnaire. Embedded
+does mean the shopper's browser loads `js.stripe.com`, which is worth knowing if you care
+about third-party requests. It is loaded on demand: a store with payments switched off never
+contacts Stripe at all.
+
+There's no npm package behind this either. `@stripe/stripe-js` is a wrapper around a script
+tag, so `src/lib/stripe-js.ts` is that wrapper in about forty lines. Stripe.js itself has to
+come from Stripe's domain — bundling or self-hosting it breaks the iframe guarantee above and
+is against their terms.
 
 ---
 

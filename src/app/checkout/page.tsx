@@ -9,6 +9,7 @@ import { useCart } from "@/context/cart-context";
 import { placeOrderAction } from "@/app/actions/orders";
 import { GeoPrefill } from "@/components/geo-prefill";
 import { CheckoutTracker } from "@/components/checkout-tracker";
+import { EmbeddedCheckoutForm } from "@/components/embedded-checkout";
 import { shippingFor, amountToFreeShipping } from "@/lib/commerce-config";
 
 const DEFAULT_TAX_RATE = 0.07;
@@ -48,6 +49,13 @@ export default function CheckoutPage() {
   const [geoZip, setGeoZip]         = useState("");
   const [geoCountry, setGeoCountry] = useState("");
   const [geoDetected, setGeoDetected] = useState(false);
+
+  // Set only when the operator has chosen the embedded card form. Once this
+  // holds a secret the page stops being a form and becomes the card form:
+  // the order already exists and is holding stock, so sending the shopper
+  // back to edit their address would orphan it.
+  const [embedded, setEmbedded] =
+    useState<{ clientSecret: string; publishableKey: string; orderId: number } | null>(null);
 
   const handleGeoReady = useCallback((data: { city: string; region: string; zip: string; country: string; taxRate: number }) => {
     setGeoCity(data.city);
@@ -91,6 +99,21 @@ export default function CheckoutPage() {
     }));
 
     const result = await placeOrderAction(orderItems, shipping, total, promo);
+
+    if (result.success && result.clientSecret) {
+      // Stay on this page and let Stripe render its card form here. The cart
+      // is left alone for the same reason as the redirect path below: the
+      // shopper has not paid yet. Stripe returns them to
+      // /order-confirmation/<id>?paid=1 and the clear happens there.
+      setEmbedded({
+        clientSecret: result.clientSecret,
+        publishableKey: result.publishableKey,
+        orderId: result.orderId,
+      });
+      setSubmitting(false);
+      return;
+    }
+
     if (result.success && result.redirectUrl) {
       // Off to the payment provider. Deliberately NOT clearing the cart:
       // nothing has been paid yet, and if they come back having cancelled,
@@ -108,6 +131,52 @@ export default function CheckoutPage() {
       setError(result.error);
       setSubmitting(false);
     }
+  }
+
+  // ── Pay step, embedded card form ──────────────────────────────────
+  //
+  // A separate screen rather than a panel inside the form, because by this
+  // point the order exists and holds stock. Re-submitting the shipping form
+  // would create a second order, so the form has to be gone, not disabled.
+  if (embedded) {
+    return (
+      <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
+        <div className="on-dark" style={{ background: "var(--color-primary)", borderBottom: "3px solid var(--color-accent)" }}>
+          <div style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px" }}>
+            <p style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--ink-faint)", margin: "0 0 4px" }}>Secure Checkout</p>
+            <h1 style={{ color: "var(--paper)", fontSize: 22, fontWeight: 700, margin: 0 }}>
+              Payment &mdash; Order #{embedded.orderId}
+            </h1>
+          </div>
+        </div>
+
+        <main style={{ maxWidth: 680, margin: "0 auto", padding: "28px 16px", display: "flex", flexDirection: "column", gap: 16 }}>
+          {error && (
+            <div style={{ background: "var(--bad-bg)", border: "1px solid var(--bad)", borderRadius: "var(--radius)", padding: "12px 16px", color: "var(--bad)", fontSize: 14 }}>
+              {error}
+            </div>
+          )}
+
+          <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: "20px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid var(--color-border)" }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text-muted)" }}>Amount due</span>
+              <strong style={{ fontSize: 20 }}>{fmt(total)}</strong>
+            </div>
+
+            <EmbeddedCheckoutForm
+              clientSecret={embedded.clientSecret}
+              publishableKey={embedded.publishableKey}
+              onError={setError}
+            />
+          </div>
+
+          <p style={{ fontSize: 12, color: "var(--ink-muted)", textAlign: "center", margin: 0 }}>
+            Card details go straight to Stripe and never touch this server.
+            Your order is held for 30 minutes.
+          </p>
+        </main>
+      </div>
+    );
   }
 
   return (

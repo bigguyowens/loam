@@ -30,8 +30,26 @@ class OutOfStock extends Error {
   }
 }
 
+/**
+ * Three shapes of success, told apart by which field is present. The absent
+ * fields are spelled out as `?: undefined` rather than left off, because
+ * that is what lets `if (result.clientSecret)` narrow the union - without
+ * them TypeScript refuses the property access entirely.
+ *
+ * The publishable key rides along with the embedded variant. It is public by
+ * design: it ships in client-side JavaScript on every Stripe integration
+ * there is. The secret key never leaves the server.
+ */
 export type PlaceOrderResult =
-  | { success: true; orderId: number; redirectUrl?: string }
+  /** No payment provider: the order is captured and we are done. */
+  | { success: true; orderId: number;
+      redirectUrl?: undefined; clientSecret?: undefined; publishableKey?: undefined }
+  /** Hosted checkout: send the browser to Stripe. */
+  | { success: true; orderId: number; redirectUrl: string;
+      clientSecret?: undefined; publishableKey?: undefined }
+  /** Embedded checkout: the browser mounts Stripe's card form inline. */
+  | { success: true; orderId: number; clientSecret: string; publishableKey: string;
+      redirectUrl?: undefined }
   | { success: false; error: string };
 
 export async function placeOrderAction(
@@ -161,7 +179,14 @@ export async function placeOrderAction(
     // half-finished checkout.
     if (payments.provider === "stripe" && payments.secretKey) {
       const base = (process.env.SITE_URL || "").replace(/\/$/, "");
-      const session = await createCheckoutSession({
+
+      // ?paid=1 tells the confirmation page the shopper is arriving from a
+      // payment attempt, so it empties the cart. Without the marker,
+      // reopening this URL later from order history would clear a cart in
+      // progress. Both UIs come back to the same place.
+      const back = `${base}/order-confirmation/${orderId}?paid=1`;
+
+      const common = {
         secretKey: payments.secretKey,
         orderId,
         // Prices here are the server's verified ones, never the browser's.
@@ -173,13 +198,21 @@ export async function placeOrderAction(
         shippingCents: Math.round(SHIP_FEE * 100),
         taxCents: Math.round((tax - discountAmount * TAX_RATE) * 100),
         currency: "usd",
-        // ?paid=1 tells the confirmation page this is a return from the
-        // payment page, so it empties the cart. Without the marker, reopening
-        // this URL later from order history would clear a cart in progress.
-        successUrl: `${base}/order-confirmation/${orderId}?paid=1`,
-        cancelUrl: `${base}/checkout?cancelled=${orderId}`,
         customerEmail: shipping.email,
-      });
+      };
+
+      // The operator picks the UI. Embedded needs a publishable key to run
+      // Stripe.js in the browser; without one, fall back to the hosted page
+      // rather than rendering a card form that cannot mount.
+      const wantsEmbedded =
+        payments.checkoutUi === "embedded" && !!payments.publishableKey;
+
+      const session = await createCheckoutSession(
+        wantsEmbedded
+          ? { ...common, ui: "embedded", returnUrl: back }
+          : { ...common, ui: "hosted", successUrl: back,
+              cancelUrl: `${base}/checkout?cancelled=${orderId}` },
+      );
 
       if (!session.ok) {
         await markOrderPaymentFailed(orderId);
@@ -192,7 +225,11 @@ export async function placeOrderAction(
 
       // No confirmation email yet. The order is not paid, and the webhook
       // sends it once the money actually lands.
-      return { success: true, orderId, redirectUrl: session.url };
+      return session.ui === "embedded"
+        ? { success: true, orderId,
+            clientSecret: session.clientSecret,
+            publishableKey: payments.publishableKey! }
+        : { success: true, orderId, redirectUrl: session.url };
     }
 
     // Send order confirmation email (fire-and-forget)

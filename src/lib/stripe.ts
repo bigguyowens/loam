@@ -30,13 +30,23 @@ export type CreateSessionArgs = {
   shippingCents: number;
   taxCents: number;
   currency: string;
-  successUrl: string;
-  cancelUrl: string;
   customerEmail?: string | null;
-};
+} & (
+  /**
+   * The two checkout UIs take different URLs, and Stripe rejects the session
+   * outright if you send the wrong pair. Splitting the argument type means
+   * the wrong combination will not compile, so that mistake cannot reach the
+   * API and come back as a 400 at the moment a shopper is trying to pay.
+   */
+  | { ui: "hosted";   successUrl: string; cancelUrl: string }
+  | { ui: "embedded"; returnUrl: string }
+);
 
 export type CreateSessionResult =
-  | { ok: true; id: string; url: string; expiresAt: Date }
+  /** Hosted: send the shopper to `url`. */
+  | { ok: true; ui: "hosted";   id: string; url: string; expiresAt: Date }
+  /** Embedded: hand `clientSecret` to Stripe.js in the browser. */
+  | { ok: true; ui: "embedded"; id: string; clientSecret: string; expiresAt: Date }
   | { ok: false; error: string };
 
 /**
@@ -57,13 +67,27 @@ export async function createCheckoutSession(a: CreateSessionArgs): Promise<Creat
 
   const params: Record<string, string | number | undefined | null> = {
     mode: "payment",
-    success_url: a.successUrl,
-    cancel_url: a.cancelUrl,
     expires_at: expires,
     client_reference_id: String(a.orderId),
     "metadata[order_id]": String(a.orderId),
     customer_email: a.customerEmail || undefined,
   };
+
+  if (a.ui === "embedded") {
+    // Embedded takes a single return_url and refuses success_url/cancel_url.
+    //
+    // It is a weaker signal than hosted's success_url. A declined card keeps
+    // the shopper in the embedded form to retry rather than redirecting, and
+    // abandoning means closing the tab, so in practice reaching return_url
+    // means the session completed. But asynchronous methods can land there
+    // still `processing`, so nothing downstream should treat arrival as
+    // proof of payment - the webhook remains the only source of truth.
+    params.ui_mode = "embedded";
+    params.return_url = a.returnUrl;
+  } else {
+    params.success_url = a.successUrl;
+    params.cancel_url = a.cancelUrl;
+  }
 
   // Products, then shipping and tax as their own lines. Sending tax as a
   // line item rather than using Stripe Tax is deliberate: Loam has already
@@ -97,12 +121,25 @@ export async function createCheckoutSession(a: CreateSessionArgs): Promise<Creat
     });
 
     const json = await res.json() as {
-      id?: string; url?: string; error?: { message?: string } };
+      id?: string; url?: string; client_secret?: string; error?: { message?: string } };
 
-    if (!res.ok || !json.id || !json.url) {
+    if (!res.ok || !json.id) {
       return { ok: false, error: json.error?.message ?? `Stripe returned ${res.status}` };
     }
-    return { ok: true, id: json.id, url: json.url, expiresAt: new Date(expires * 1000) };
+
+    const expiresAt = new Date(expires * 1000);
+
+    if (a.ui === "embedded") {
+      if (!json.client_secret) {
+        return { ok: false, error: "Stripe created the session but returned no client secret" };
+      }
+      return { ok: true, ui: "embedded", id: json.id, clientSecret: json.client_secret, expiresAt };
+    }
+
+    if (!json.url) {
+      return { ok: false, error: "Stripe created the session but returned no checkout URL" };
+    }
+    return { ok: true, ui: "hosted", id: json.id, url: json.url, expiresAt };
   } catch (e) {
     return { ok: false, error: (e as Error)?.message ?? "Could not reach Stripe" };
   }
