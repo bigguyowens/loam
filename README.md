@@ -296,6 +296,19 @@ Skipping the ORM is deliberate. Every query is visible, greppable, and yours to 
 
 ---
 
+## Getting in touch
+
+**loam@treemud.dev** — questions, bug reports, "can I use this commercially" (yes), or
+telling me something in here is wrong.
+
+Found a security problem? Please don't open a public issue. See [SECURITY.md](SECURITY.md).
+
+Loam is maintained by one person as a side project. That shapes what you should expect:
+replies come when they come, and there is no support contract behind any of this. The
+licence means you never have to wait for me — the code is yours to fix.
+
+---
+
 ## Licence
 
 MIT. Use it, sell what you build with it, no attribution required.
