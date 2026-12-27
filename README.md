@@ -229,6 +229,54 @@ requested.
 
 ---
 
+## Payments
+
+Stripe, or nothing at all. Both are supported deliberately.
+
+**With no provider configured** — the default, and what the demo runs — checkout captures
+the order, reserves stock, emails a confirmation, and collects no money. For a store that
+invoices on account or takes payment on collection, that is the whole job.
+
+**With Stripe configured**, placing an order sends the customer to Stripe Checkout and the
+order waits at `awaiting_payment` until a webhook confirms it.
+
+### Setting it up
+
+1. Go to **/admin/payments**, choose Stripe, and paste your keys. They're encrypted at rest
+   with AES-256-GCM. Or set `STRIPE_SECRET_KEY` and friends in the environment, which always
+   wins over the database — the right answer for a serious deployment.
+2. In Stripe, add a webhook pointing at `https://your-store/api/webhooks/stripe`, subscribed
+   to `checkout.session.completed`, `checkout.session.expired`,
+   `checkout.session.async_payment_succeeded` and `checkout.session.async_payment_failed`.
+3. Paste the signing secret (`whsec_…`) back into the admin.
+
+The admin page tells you what's still missing rather than failing quietly, including the
+case where your key says `live` but the mode says `test`.
+
+### Things worth knowing
+
+**The webhook is the only thing that marks an order paid.** The redirect back from Stripe is
+a convenience for the customer — it can be closed, lost, or simply typed into the address
+bar by anyone. Without a webhook secret, Loam takes payments it can never confirm.
+
+**Stock is held for 30 minutes.** It's reserved the moment the order is created, because
+that's the only way two people can't buy the last unit. Abandoned checkouts are swept and
+the stock returned — opportunistically when the next order is placed, so there's no job
+runner to install. Very quiet stores can drive `/api/payments/sweep` from cron instead.
+
+**Totals come from your database, never the browser.** The line items sent to Stripe are
+re-priced server-side, with shipping and tax as their own lines so Stripe's total matches
+Loam's exactly.
+
+**There is no Stripe SDK.** Creating a session is one form-encoded POST and verifying a
+webhook is an HMAC, so `src/lib/stripe.ts` does both with `fetch` and `node:crypto`. Swap
+that file for the official library if you'd rather; nothing else needs to change.
+
+Not built yet: the embedded card form. The admin offers the choice and currently falls back
+to redirect, which is also the option that keeps your PCI obligation at its lightest.
+
+---
+
 ## Analytics
 
 The admin dashboard shows a conversion funnel — product viewed, added to cart, checkout

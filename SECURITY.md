@@ -59,3 +59,27 @@ Stated plainly so nobody spends their evening writing these up:
 - **Prices are re-read from the database** on order placement, so a tampered cart can't
   change what you're charged — that one is deliberate and tested. If you find a path
   around it, that *is* a vulnerability and I want to hear about it.
+
+## Payments
+
+Worth stating separately, because it's the part where a bug costs real money.
+
+Loam never sees a card number. With Stripe configured, the customer is sent to Stripe's
+own hosted checkout; card details do not touch the application or its database.
+
+An order is marked paid by the webhook handler and nowhere else, behind signature
+verification with a timestamp tolerance against replay, and behind an idempotency table so
+a redelivered event can't pay an order twice. Line items sent to Stripe are re-priced
+server-side.
+
+Stripe credentials pasted into the admin are encrypted at rest with AES-256-GCM, keyed from
+`JWT_SECRET`. Be clear-eyed about what that buys: it protects a leaked database dump or a
+read-only SQL injection, because the key lives in the environment rather than the database.
+It does **not** protect a fully compromised host, where an attacker has both. Set
+`STRIPE_SECRET_KEY` in the environment if that distinction matters to you — it takes
+precedence and the database field can stay empty.
+
+Specifically in scope and worth your time: a way to mark an order paid without a valid
+webhook signature, a way to replay a webhook for a second effect, a way to make Stripe's
+total differ from the order total, a way to read a stored secret back out through the
+admin, or a way to make the stock sweeper release inventory from a live checkout.

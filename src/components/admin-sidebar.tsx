@@ -26,6 +26,7 @@ const NAV: NavItem[] = [
   { type: "link",      label: "Promotions",    href: "/admin/promotions",   icon: "🎟️" },
   { type: "link",      label: "Contact Forms", href: "/admin/contact",      icon: "✉️"  },
   { type: "link",      label: "Returns",       href: "/admin/returns",     icon: "↩️"  },
+  { type: "link",      label: "Payments",      href: "/admin/payments",     icon: "💳" },
   { type: "separator", label: "Content" },
   { type: "link",      label: "Theme",         href: "/admin/theme",        icon: "🎨" },
   { type: "link",      label: "Homepage",      href: "/admin/homepage",     icon: "🏠" },

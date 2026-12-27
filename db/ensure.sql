@@ -57,3 +57,74 @@ CREATE INDEX IF NOT EXISTS store_events_event_created_at_idx
 -- Counting distinct visitors per day is the funnel's first number.
 CREATE INDEX IF NOT EXISTS store_events_visitor_idx
     ON public.store_events (visitor_id, created_at DESC);
+
+-- ─────────────────────────────────────────────────────────────────────────
+-- payment_settings - one row, like site_theme
+--
+-- The secret key and webhook secret are encrypted at rest (AES-256-GCM,
+-- key derived from JWT_SECRET). The publishable key is plaintext because
+-- it is published to every browser by design.
+--
+-- An env var always wins over what is stored here, so a serious deployment
+-- keeps secrets out of the database entirely and a casual one can paste
+-- keys into the admin without touching a config file.
+-- ─────────────────────────────────────────────────────────────────────────
+
+CREATE TABLE IF NOT EXISTS public.payment_settings (
+    id                       integer PRIMARY KEY DEFAULT 1,
+    provider                 text NOT NULL DEFAULT 'none',     -- none | stripe
+    mode                     text NOT NULL DEFAULT 'test',     -- test | live
+    checkout_ui              text NOT NULL DEFAULT 'redirect', -- redirect | embedded
+    publishable_key          text,
+    secret_key_encrypted     text,
+    webhook_secret_encrypted text,
+    updated_at               timestamp without time zone DEFAULT now() NOT NULL,
+    CONSTRAINT payment_settings_single_row CHECK (id = 1)
+);
+
+INSERT INTO public.payment_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+-- ─────────────────────────────────────────────────────────────────────────
+-- Payment state on orders.
+--
+-- 'unpaid' is the default and is what every existing order keeps: it means
+-- no payment was ever required, which is how Loam behaved before Stripe
+-- existed and how it still behaves when no provider is configured.
+--
+--   unpaid            no payment collected, order stands (invoice, pickup)
+--   awaiting_payment  stock held, customer is at the payment page
+--   paid              confirmed by webhook, never by the browser redirect
+--   expired           abandoned; the sweeper returned the stock
+--   failed            the provider told us it did not go through
+-- ─────────────────────────────────────────────────────────────────────────
+
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS payment_status   text NOT NULL DEFAULT 'unpaid';
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS payment_provider text;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS payment_ref      text;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS payment_intent   text;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS paid_at          timestamp without time zone;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS payment_expires_at timestamp without time zone;
+
+CREATE INDEX IF NOT EXISTS orders_payment_ref_idx
+    ON public.orders (payment_ref);
+
+-- The sweeper's only query: unpaid orders past their hold.
+CREATE INDEX IF NOT EXISTS orders_payment_expiry_idx
+    ON public.orders (payment_expires_at)
+    WHERE payment_status = 'awaiting_payment';
+
+-- ─────────────────────────────────────────────────────────────────────────
+-- payment_events - webhook idempotency
+--
+-- Stripe retries a webhook until it gets a 2xx, and will happily deliver
+-- the same event twice. The primary key is the provider's own event id, so
+-- a replay hits a duplicate-key error and is ignored instead of marking an
+-- order paid a second time or releasing stock twice.
+-- ─────────────────────────────────────────────────────────────────────────
+
+CREATE TABLE IF NOT EXISTS public.payment_events (
+    id          text PRIMARY KEY,
+    type        text NOT NULL,
+    order_id    integer,
+    received_at timestamp without time zone DEFAULT now() NOT NULL
+);

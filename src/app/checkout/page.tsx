@@ -91,6 +91,14 @@ export default function CheckoutPage() {
     }));
 
     const result = await placeOrderAction(orderItems, shipping, total, promo);
+    if (result.success && result.redirectUrl) {
+      // Off to the payment provider. Deliberately NOT clearing the cart:
+      // nothing has been paid yet, and if they come back having cancelled,
+      // an empty cart would be a worse outcome than a stale one.
+      window.location.href = result.redirectUrl;
+      return;
+    }
+
     if (result.success) {
       clearCart();
       router.push(`/order-confirmation/${result.orderId}`);

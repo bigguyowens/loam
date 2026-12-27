@@ -7,6 +7,9 @@ import type { ValidatedPromo } from "@/app/actions/promotions";
 import { sendOrderConfirmation } from "@/lib/email";
 import { shippingFor } from "@/lib/commerce-config";
 import { recordEvent } from "@/lib/events";
+import { getPaymentConfig } from "@/lib/payments";
+import { createCheckoutSession, SESSION_TTL_SECONDS } from "@/lib/stripe";
+import { sweepExpiredOrders, markOrderPaymentFailed } from "@/lib/order-payments";
 
 export type OrderItem = {
   id: string; name: string; slug: string; image: string;
@@ -28,7 +31,7 @@ class OutOfStock extends Error {
 }
 
 export type PlaceOrderResult =
-  | { success: true; orderId: number }
+  | { success: true; orderId: number; redirectUrl?: string }
   | { success: false; error: string };
 
 export async function placeOrderAction(
@@ -42,6 +45,15 @@ export async function placeOrderAction(
   try {
     const session = await getSession();
     const userId = session?.id ?? null;
+
+    // Give back stock held by checkouts nobody finished. Done here rather
+    // than on a timer so a bare `docker compose up` needs no job runner;
+    // see sweepExpiredOrders for why that is safe to run concurrently.
+    // It must happen BEFORE the stock check below, or a shopper can be
+    // told something is sold out while an abandoned cart is still holding
+    // the last one.
+    const payments = await getPaymentConfig();
+    if (payments.provider !== "none") await sweepExpiredOrders();
 
     // Re-price the whole order from the database. Item prices arrive from the
     // browser (they are persisted in localStorage), so they are untrusted input:
@@ -98,9 +110,12 @@ export async function placeOrderAction(
         if (!taken.length) throw new OutOfStock(item.name);
       }
 
+      const takingCard = payments.provider === "stripe";
       const rows = await q<{ id: number }>(
-        `INSERT INTO orders (user_id, status, total, items, shipping, promo_id, promo_code, discount_amount, status_history, updated_at)
-         VALUES ($1, 'pending', $2, $3, $4, $5, $6, $7, $8, NOW())
+        `INSERT INTO orders (user_id, status, total, items, shipping, promo_id, promo_code,
+                             discount_amount, status_history, updated_at,
+                             payment_status, payment_provider, payment_expires_at)
+         VALUES ($1, 'pending', $2, $3, $4, $5, $6, $7, $8, NOW(), $9, $10, $11)
          RETURNING id`,
         [
           userId,
@@ -111,6 +126,9 @@ export async function placeOrderAction(
           promo?.code ?? null,
           discountAmount,
           JSON.stringify([{ status: "pending", timestamp: new Date().toISOString() }]),
+          takingCard ? "awaiting_payment" : "unpaid",
+          takingCard ? "stripe" : null,
+          takingCard ? new Date(Date.now() + SESSION_TTL_SECONDS * 1000) : null,
         ]
       );
       return rows[0].id;
@@ -130,10 +148,51 @@ export async function placeOrderAction(
       valueCents: Math.round(verifiedTotal * 100),
     });
 
-    // Send order confirmation email (fire-and-forget)
     const TAX_RATE = 0.07;
     const SHIP_FEE = shippingFor(subtotal);
     const tax = parseFloat((subtotal * TAX_RATE).toFixed(2));
+
+    // ── Card payment, if a provider is configured ─────────────────────
+    //
+    // Stock is already reserved and the order already exists. What follows
+    // only decides where the customer goes next. If Stripe is unreachable
+    // the order stays, unpaid and holding stock, and the sweeper releases
+    // it in thirty minutes - the shopper sees an error rather than a
+    // half-finished checkout.
+    if (payments.provider === "stripe" && payments.secretKey) {
+      const base = (process.env.SITE_URL || "").replace(/\/$/, "");
+      const session = await createCheckoutSession({
+        secretKey: payments.secretKey,
+        orderId,
+        // Prices here are the server's verified ones, never the browser's.
+        lines: items.map(i => ({
+          name: i.name,
+          unitAmountCents: Math.round(i.price * 100),
+          quantity: i.quantity,
+        })),
+        shippingCents: Math.round(SHIP_FEE * 100),
+        taxCents: Math.round((tax - discountAmount * TAX_RATE) * 100),
+        currency: "usd",
+        successUrl: `${base}/order-confirmation/${orderId}`,
+        cancelUrl: `${base}/checkout?cancelled=${orderId}`,
+        customerEmail: shipping.email,
+      });
+
+      if (!session.ok) {
+        await markOrderPaymentFailed(orderId);
+        return { success: false, error: `Payment could not be started: ${session.error}` };
+      }
+
+      await query(
+        `UPDATE orders SET payment_ref = $2, payment_expires_at = $3 WHERE id = $1`,
+        [orderId, session.id, session.expiresAt]);
+
+      // No confirmation email yet. The order is not paid, and the webhook
+      // sends it once the money actually lands.
+      return { success: true, orderId, redirectUrl: session.url };
+    }
+
+    // Send order confirmation email (fire-and-forget)
     sendOrderConfirmation({
       to: shipping.email,
       firstName: shipping.firstName,
