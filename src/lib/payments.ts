@@ -19,6 +19,30 @@ import { decryptSecret, maskSecret } from "@/lib/secrets";
 export type CheckoutUi = "redirect" | "embedded";
 export type PaymentMode = "test" | "live";
 
+/**
+ * Demo mode - the same DEMO_MODE flag that renders the demo bar.
+ *
+ * Read per call rather than captured at module load, so a test can flip it.
+ */
+const inDemoMode = () => process.env.DEMO_MODE === "true";
+
+/**
+ * True for a Stripe key that can move real money.
+ *
+ * Restricted keys (rk_live_) count. They are scoped, not harmless, and a
+ * scoped key with charge permission charges real cards exactly like sk_live_.
+ */
+export const isLiveKey = (key: string | null | undefined): boolean =>
+  !!key && /^(sk|rk)_live_/.test(key);
+
+/**
+ * Whether a key must be refused outright rather than merely warned about.
+ *
+ * Exported as a plain function so it can be tested without a database.
+ */
+export const liveKeyRefused = (key: string | null | undefined, demo: boolean): boolean =>
+  demo && isLiveKey(key);
+
 /** Server-side view. Contains live secrets; never return this to a browser. */
 export type PaymentConfig = {
   provider: "none" | "stripe";
@@ -27,6 +51,10 @@ export type PaymentConfig = {
   publishableKey: string | null;
   secretKey: string | null;
   webhookSecret: string | null;
+  /** DEMO_MODE is on: live keys are refused, not merely flagged. */
+  demoMode: boolean;
+  /** A live key was present and has been discarded because of demo mode. */
+  liveKeyRefused: boolean;
   /** Where each value came from, so the admin page can explain itself. */
   source: { secretKey: "env" | "database" | "unset";
             webhookSecret: "env" | "database" | "unset" };
@@ -40,6 +68,8 @@ export type PaymentConfigPublic = {
   publishableKey: string | null;
   secretKeyMasked: string | null;
   webhookSecretSet: boolean;
+  demoMode: boolean;
+  liveKeyRefused: boolean;
   source: PaymentConfig["source"];
   /** True when a stored secret exists but will not decrypt - JWT_SECRET changed. */
   storedSecretUnreadable: boolean;
@@ -79,9 +109,25 @@ export async function getPaymentConfig(): Promise<PaymentConfig> {
   const dbSecret = decryptSecret(row?.secret_key_encrypted);
   const dbHook   = decryptSecret(row?.webhook_secret_encrypted);
 
-  const secretKey    = envSecret ?? dbSecret;
+  const candidateSecret = envSecret ?? dbSecret;
   const webhookSecret = envHook ?? dbHook;
   const publishableKey = envPublic ?? row?.publishable_key ?? null;
+
+  // ── Demo mode: refuse a live key rather than warn about it ──────────
+  //
+  // The admin form will not save one, but that is not the only way a key
+  // arrives. It can come from the container's environment, a database
+  // restore, or a copy of production's settings table. A public demo must
+  // never be one environment variable away from charging a real card, so
+  // the check lives here, where every caller already reads its keys from.
+  //
+  // Discarded, not rewritten. Silently swapping a live key for test mode
+  // would be worse: the operator would believe payments were configured.
+  // This way `provider` is "none", nothing can be charged, and the admin
+  // says exactly why.
+  const demoMode = inDemoMode();
+  const refused = liveKeyRefused(candidateSecret, demoMode);
+  const secretKey = refused ? null : candidateSecret;
 
   // A provider is only "on" once there is actually a key to use. Someone
   // can flip the dropdown to Stripe and save before pasting a key; that
@@ -91,14 +137,18 @@ export async function getPaymentConfig(): Promise<PaymentConfig> {
 
   return {
     provider,
-    mode: (row?.mode === "live" ? "live" : "test"),
+    // Demo mode is test mode by definition: a live key never survives above,
+    // so reporting "live" here could only ever mislead.
+    mode: (!demoMode && row?.mode === "live" ? "live" : "test"),
     checkoutUi: (row?.checkout_ui === "embedded" ? "embedded" : "redirect"),
     publishableKey,
     secretKey,
     webhookSecret,
+    demoMode,
+    liveKeyRefused: refused,
     source: {
-      secretKey:     envSecret ? "env" : dbSecret ? "database" : "unset",
-      webhookSecret: envHook   ? "env" : dbHook   ? "database" : "unset",
+      secretKey:     refused ? "unset" : envSecret ? "env" : dbSecret ? "database" : "unset",
+      webhookSecret: envHook ? "env" : dbHook ? "database" : "unset",
     },
   };
 }
@@ -114,8 +164,15 @@ export async function getPaymentConfigPublic(): Promise<PaymentConfigPublic> {
     !!row?.secret_key_encrypted && decryptSecret(row.secret_key_encrypted) === null;
 
   const blockers: string[] = [];
+
+  // Ahead of everything else: a refused live key is the reason nothing else
+  // matters, and the operator needs to read that first.
+  if (cfg.liveKeyRefused) blockers.push(
+    "A LIVE key was found and has been ignored because this store is running in demo mode "
+    + "(DEMO_MODE=true). Nothing can be charged. Use a test key, or unset DEMO_MODE on a real store.");
+
   if (row?.provider === "stripe") {
-    if (!cfg.secretKey) blockers.push("No secret key. Paste one below or set STRIPE_SECRET_KEY.");
+    if (!cfg.secretKey && !cfg.liveKeyRefused) blockers.push("No secret key. Paste one below or set STRIPE_SECRET_KEY.");
     if (!cfg.webhookSecret) blockers.push(
       "No webhook signing secret. Without it Loam cannot confirm a payment, and orders will sit unpaid.");
     if (!cfg.publishableKey && cfg.checkoutUi === "embedded") blockers.push(
@@ -135,6 +192,8 @@ export async function getPaymentConfigPublic(): Promise<PaymentConfigPublic> {
     publishableKey: cfg.publishableKey,
     secretKeyMasked: maskSecret(cfg.secretKey),
     webhookSecretSet: !!cfg.webhookSecret,
+    demoMode: cfg.demoMode,
+    liveKeyRefused: cfg.liveKeyRefused,
     source: cfg.source,
     storedSecretUnreadable,
     ready: cfg.provider === "stripe" && blockers.length === 0,

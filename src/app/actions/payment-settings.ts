@@ -3,7 +3,7 @@
 import { query } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { encryptSecret } from "@/lib/secrets";
-import { getPaymentConfigPublic, type PaymentConfigPublic } from "@/lib/payments";
+import { getPaymentConfigPublic, isLiveKey, type PaymentConfigPublic } from "@/lib/payments";
 import { revalidatePath } from "next/cache";
 
 export type { PaymentConfigPublic };
@@ -32,6 +32,21 @@ export async function savePaymentSettings(
 ): Promise<{ ok: boolean; error?: string }> {
   const session = await getSession();
   if (!session || session.role !== "admin") return { ok: false, error: "Unauthorized" };
+
+  // Demo mode refuses live credentials at the door. getPaymentConfig would
+  // discard such a key anyway, so storing it would only leave a live secret
+  // sitting encrypted in a demo database for no benefit. Refuse instead, and
+  // say which switch to flip.
+  const demo = process.env.DEMO_MODE === "true";
+  if (demo && isLiveKey(input.secretKey.trim())) {
+    return { ok: false, error:
+      "This store runs in demo mode, so live keys are refused. Use a test key (sk_test_…), "
+      + "or unset DEMO_MODE if this is a real store." };
+  }
+  if (demo && input.mode === "live") {
+    return { ok: false, error:
+      "Live mode is not available while DEMO_MODE is on." };
+  }
 
   // Blank fields must not silently delete working credentials - the admin
   // form never renders the stored secret back, so "empty" is the normal

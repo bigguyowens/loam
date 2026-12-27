@@ -288,6 +288,18 @@ tag, so `src/lib/stripe-js.ts` is that wrapper in about forty lines. Stripe.js i
 come from Stripe's domain — bundling or self-hosting it breaks the iframe guarantee above and
 is against their terms.
 
+**`DEMO_MODE=true` makes a live charge impossible.** Set it on a public demo and live keys are
+refused outright rather than warned about: the admin won't save one, the mode selector loses
+its live option, and `getPaymentConfig` discards any live key it finds and reports no provider
+at all. That last layer is the one that counts — the form isn't the only way a key arrives. A
+container environment variable, a database restore, or a copy of a production settings table
+all skip the form, and a demo should never be one `STRIPE_SECRET_KEY=` away from billing
+someone. A refused key fails closed: no provider, no session, no charge, and a blocker in the
+admin saying exactly which switch to flip.
+
+Test keys are unaffected — demo mode exists so the full payment path can be exercised with
+`4242 4242 4242 4242` and nothing else.
+
 ---
 
 ## Analytics

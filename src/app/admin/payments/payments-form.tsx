@@ -56,6 +56,16 @@ export function PaymentsForm({ initial }: { initial: PaymentConfigPublic }) {
   return (
     <div style={{ maxWidth: 720 }}>
       <Card title="Status">
+        {initial.demoMode && (
+          <p style={{ ...note, margin: "0 0 10px", padding: "8px 12px",
+                      background: "var(--info-bg)", color: "var(--info)",
+                      border: "1px solid var(--info)", borderRadius: "var(--radius)" }}>
+            <b>Demo mode.</b> <code>DEMO_MODE=true</code> is set, so live keys are refused and
+            mode is locked to test. Nothing here can charge a real card. Test cards work
+            normally &mdash; use <code>4242 4242 4242 4242</code> with any future expiry and CVC.
+          </p>
+        )}
+
         {provider === "none" ? (
           <p style={{ ...note, margin: 0 }}>
             No payment provider. Checkout still works: an order is captured and stock is
@@ -93,10 +103,18 @@ export function PaymentsForm({ initial }: { initial: PaymentConfigPublic }) {
           <div>
             <label style={label}>Mode</label>
             <select value={mode} onChange={e => setMode(e.target.value as "test" | "live")}
-                    style={{ ...input, fontFamily: "inherit" }}>
+                    style={{ ...input, fontFamily: "inherit" }}
+                    disabled={initial.demoMode}>
               <option value="test">Test</option>
-              <option value="live">Live — real cards</option>
+              {/* Offering a control that the server will refuse is worse than
+                  not offering it. In demo mode live is simply not a choice. */}
+              {!initial.demoMode && <option value="live">Live — real cards</option>}
             </select>
+            {initial.demoMode && (
+              <p style={{ ...note, margin: "6px 0 0" }}>
+                Locked to test by <code>DEMO_MODE</code>.
+              </p>
+            )}
           </div>
         </div>
 
@@ -104,13 +122,15 @@ export function PaymentsForm({ initial }: { initial: PaymentConfigPublic }) {
           <label style={label}>Checkout style</label>
           <select value={checkoutUi} onChange={e => setCheckoutUi(e.target.value as "redirect" | "embedded")}
                   style={{ ...input, fontFamily: "inherit" }}>
-            <option value="redirect">Redirect to Stripe (recommended)</option>
-            <option value="embedded">Embedded card form — not built yet</option>
+            <option value="redirect">Redirect to Stripe</option>
+            <option value="embedded">Embedded card form — stays on your site</option>
           </select>
           <p style={note}>
-            Redirect sends the customer to Stripe&apos;s own page, so card details never touch
-            your server and your PCI obligation stays at its lightest.
-            The embedded form is not implemented yet; selecting it currently falls back to redirect.
+            Either way the card fields are an iframe served by Stripe, so card details never
+            touch your server and your PCI obligation stays at its lightest. Redirect sends the
+            customer to Stripe&apos;s own page. Embedded keeps them on your checkout and loads
+            Stripe&apos;s form inline, which needs a publishable key below — without one it
+            falls back to redirect rather than showing a form that cannot load.
           </p>
         </div>
       </Card>
