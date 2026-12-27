@@ -47,7 +47,13 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
     <aside
       className={`on-dark admin-sidebar-wrap sidebar-drawer${sidebarOpen ? " open" : ""}`}
       style={{
-        width: 220, flexShrink: 0, background: "var(--ink)", minHeight: "100vh",
+        // NOT var(--ink). This element carries `on-dark`, which rebinds --ink
+        // to --on-dark (#f7f4ed) for its subtree - including itself. Painting
+        // the background with it produced a cream panel wearing light-on-dark
+        // text tokens, so every inactive nav label rendered cream-on-cream and
+        // the logo lost two of its three letters. --color-primary is dark in
+        // every skin and is what the storefront's dark bands already use.
+        width: 220, flexShrink: 0, background: "var(--color-primary)", minHeight: "100vh",
         display: "flex", flexDirection: "column", position: "sticky", top: 0, height: "100vh",
       }}
     >
@@ -106,7 +112,10 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
             {session.firstName[0]}{session.lastName[0]}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ color: "var(--rule)", fontSize: 12, fontWeight: 600, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            {/* --rule is a hairline border colour: inside on-dark it is cream
+                at 18% opacity, which is invisible as text. --ink-body is the
+                token meant for this and rebinds to a legible light value. */}
+            <p style={{ color: "var(--ink-body)", fontSize: 12, fontWeight: 600, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {session.firstName} {session.lastName}
             </p>
           </div>
