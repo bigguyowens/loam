@@ -82,7 +82,13 @@ export async function createCheckoutSession(a: CreateSessionArgs): Promise<Creat
     // means the session completed. But asynchronous methods can land there
     // still `processing`, so nothing downstream should treat arrival as
     // proof of payment - the webhook remains the only source of truth.
-    params.ui_mode = "embedded";
+    // "embedded_page", not "embedded". Stripe renamed the value and newer
+    // API versions reject the old one outright:
+    //   "The ui_mode value `embedded` is no longer supported."
+    // Nothing in a unit test can catch this - it is a contract with a remote
+    // API - so tests/stripe-params.test.ts pins the literal to stop it
+    // drifting back, and the real check is a live call.
+    params.ui_mode = "embedded_page";
     params.return_url = a.returnUrl;
   } else {
     params.success_url = a.successUrl;
