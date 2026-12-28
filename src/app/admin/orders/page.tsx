@@ -5,11 +5,15 @@ type OrderRow = {
   id: number; status: string; total: number; created_at: string;
   first_name: string | null; last_name: string | null; email: string | null;
   item_count: number;
+  payment_status: string | null; payment_provider: string | null;
 };
 
 export default async function AdminOrdersPage() {
+  // payment_status alongside status: an operator needs both to answer
+  // "can I ship this?", and until now this screen only showed fulfilment.
   const orders = await query<OrderRow>(
     `SELECT o.id, o.status, o.total, o.created_at,
+            o.payment_status, o.payment_provider,
             u.first_name, u.last_name, u.email,
             jsonb_array_length(o.items) AS item_count
      FROM orders o

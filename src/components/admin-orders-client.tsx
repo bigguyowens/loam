@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { updateOrderStatusAction } from "@/app/actions/admin";
+import { PaymentStatusBadge, paymentWorthShowing } from "@/components/payment-status-badge";
 
 const STATUSES = ["pending", "processing", "shipped", "completed", "cancelled"];
 
@@ -18,6 +19,7 @@ type OrderRow = {
   id: number; status: string; total: number; created_at: string;
   first_name: string | null; last_name: string | null; email: string | null;
   item_count: number;
+  payment_status: string | null; payment_provider: string | null;
 };
 
 function StatusSelect({ orderId, status }: { orderId: number; status: string }) {
@@ -87,14 +89,14 @@ export function AdminOrdersClient({ orders }: { orders: OrderRow[] }) {
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
         <thead>
           <tr style={{ background: "var(--paper-raised)" }}>
-            {["Order", "Customer", "Date", "Items", "Total", "Status", ""].map(h => (
+            {["Order", "Customer", "Date", "Items", "Total", "Payment", "Status", ""].map(h => (
               <th key={h} style={{ padding: "10px 16px", textAlign: "left", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--ink-faint)" }}>{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {filtered.length === 0 ? (
-            <tr><td colSpan={7} style={{ padding: "32px 16px", textAlign: "center", color: "var(--ink-faint)" }}>No orders found</td></tr>
+            <tr><td colSpan={8} style={{ padding: "32px 16px", textAlign: "center", color: "var(--ink-faint)" }}>No orders found</td></tr>
           ) : filtered.map(o => (
             <tr key={o.id} style={{ borderTop: "1px solid var(--paper-sunk)" }}>
               <td style={{ padding: "12px 16px", fontWeight: 700 }}>#{o.id}</td>
@@ -111,6 +113,11 @@ export function AdminOrdersClient({ orders }: { orders: OrderRow[] }) {
               </td>
               <td style={{ padding: "12px 16px", color: "var(--ink-muted)" }}>{o.item_count}</td>
               <td style={{ padding: "12px 16px", fontWeight: 700 }}>${Number(o.total).toFixed(2)}</td>
+              <td style={{ padding: "12px 16px" }}>
+                {paymentWorthShowing(o.payment_status, o.payment_provider)
+                  ? <PaymentStatusBadge status={o.payment_status} size="small" />
+                  : <span style={{ color: "var(--ink-faint)" }}>—</span>}
+              </td>
               <td style={{ padding: "12px 16px" }}><StatusSelect orderId={o.id} status={o.status} /></td>
               <td style={{ padding: "12px 16px" }}>
                 <Link href={`/admin/orders/${o.id}`} style={{ color: "var(--color-accent)", textDecoration: "none", fontSize: 12, fontWeight: 600 }}>View →</Link>

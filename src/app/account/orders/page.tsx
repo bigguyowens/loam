@@ -3,7 +3,13 @@ import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { redirect } from "next/navigation";
 
-type OrderRow = { id: number; status: string; total: number; created_at: string; items: { name: string }[] };
+import { PaymentStatusBadge, paymentWorthShowing } from "@/components/payment-status-badge";
+
+type OrderRow = {
+  id: number; status: string; total: number; created_at: string;
+  items: { name: string }[];
+  payment_status: string | null; payment_provider: string | null;
+};
 
 const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
   pending:    { bg: "var(--warn-bg)", color: "var(--warn)" },
@@ -20,7 +26,8 @@ export default async function OrderHistoryPage() {
   if (!session) redirect("/login");
 
   const orders = await query<OrderRow>(
-    `SELECT id, status, total, created_at, items FROM orders WHERE user_id = $1 ORDER BY created_at DESC`,
+    `SELECT id, status, total, created_at, items, payment_status, payment_provider
+       FROM orders WHERE user_id = $1 ORDER BY created_at DESC`,
     [session.id]
   );
 
@@ -56,6 +63,12 @@ export default async function OrderHistoryPage() {
                         <span style={{ padding: "2px 10px", borderRadius: "var(--radius)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", background: style.bg, color: style.color }}>
                           {order.status}
                         </span>
+                        {/* Fulfilment and payment are independent. Showing
+                            only the first let a shipped-but-unconfirmed
+                            order look entirely settled. */}
+                        {paymentWorthShowing(order.payment_status, order.payment_provider) && (
+                          <PaymentStatusBadge status={order.payment_status} />
+                        )}
                       </div>
                       <p style={{ color: "var(--color-muted)", fontSize: 13, margin: 0 }}>
                         {new Date(order.created_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
