@@ -119,7 +119,8 @@ export function AdminSidebar({ session }: { session: SessionUser }) {
               {session.firstName} {session.lastName}
             </p>
           </div>
-          <form action={logoutAction}>
+          {/* An admin leaving the dashboard expects the login page. */}
+          <form action={logoutAction.bind(null, "/login")}>
             <button type="submit" title="Sign out" style={{ background: "none", border: "none", color: "var(--ad-muted)", cursor: "pointer", fontSize: 14, padding: 0 }}>⏻</button>
           </form>
         </div>

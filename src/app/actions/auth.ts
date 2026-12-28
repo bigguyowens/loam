@@ -73,7 +73,20 @@ export async function loginAction(
 }
 
 // ── Logout ────────────────────────────────────────────────
-export async function logoutAction() {
+
+/**
+ * Where to land after signing out depends on who is signing out. An admin
+ * leaving the dashboard expects the login page. A shopper who was browsing
+ * expects to still be in the shop, not staring at a login form they did not
+ * ask for - so the storefront binds "/" instead.
+ *
+ * Only relative paths are honoured. The target reaches this as a bound
+ * argument, which is signed and not user-editable, but an open redirect is
+ * cheap to prevent and expensive to discover later.
+ */
+export async function logoutAction(redirectTo: string = "/login") {
   await clearSessionCookie();
-  redirect("/login");
+  const safe = redirectTo.startsWith("/") && !redirectTo.startsWith("//")
+    ? redirectTo : "/login";
+  redirect(safe);
 }

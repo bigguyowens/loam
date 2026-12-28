@@ -69,7 +69,9 @@ export function AccountSidebar({ user }: { user: SessionUser }) {
 
         {/* Sign out */}
         <div style={{ padding: "12px 16px", borderTop: "1px solid var(--color-border)" }}>
-          <form action={logoutAction}>
+          {/* A shopper signing out belongs back in the shop, not on a login
+              form they did not ask for. */}
+          <form action={logoutAction.bind(null, "/")}>
             <button type="submit" style={{
               width: "100%", padding: "8px 0", borderRadius: "var(--radius)",
               border: "1px solid var(--color-border)", background: "transparent",

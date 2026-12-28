@@ -8,6 +8,7 @@ import type { HeaderCMS } from "@/app/actions/header-cms";
 import { useCart } from "@/context/cart-context";
 import { HeaderSearch } from "@/components/header-search";
 import { WishlistNavIcon } from "@/components/wishlist-nav-icon";
+import { logoutAction } from "@/app/actions/auth";
 
 export function Header({ session, categories = [], chrome }: {
   session: SessionUser | null;
@@ -58,8 +59,25 @@ export function Header({ session, categories = [], chrome }: {
           <nav style={{ display: "flex", gap: 20 }} className="hdr-util">
             {session ? (
               <>
-                <Link href="/account" style={utilLink}>{session.firstName}</Link>
+                {/* A bare first name here reads as one more nav item -
+                    "MICHAEL  ORDERS  CONTACT" tells a shopper nothing about
+                    whether they are signed in. Say it, and give them the way
+                    back out: signing out previously meant finding the
+                    account dashboard first. */}
+                <Link href="/account" style={{ ...utilLink, color: "var(--ink-body)" }}>
+                  <span style={{ fontWeight: 400, color: "var(--ink-faint)" }}>Signed in · </span>
+                  {session.firstName}
+                </Link>
                 <Link href="/account/orders" style={utilLink}>Orders</Link>
+                <form action={logoutAction.bind(null, "/")} style={{ display: "contents" }}>
+                  <button type="submit" style={{
+                    ...utilLink, background: "none", border: "none", padding: 0,
+                    cursor: "pointer", font: "inherit",
+                    fontSize: "var(--step--2)", fontWeight: 700,
+                  }}>
+                    Sign out
+                  </button>
+                </form>
               </>
             ) : (
               <>
