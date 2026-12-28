@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/cart-context";
 import { placeOrderAction } from "@/app/actions/orders";
+import { settleOrderPayment } from "@/app/actions/settle-payment";
 import { GeoPrefill } from "@/components/geo-prefill";
 import { CheckoutTracker } from "@/components/checkout-tracker";
 import { EmbeddedCheckoutForm } from "@/components/embedded-checkout";
@@ -135,15 +136,25 @@ export function CheckoutClient(
     if (result.success && result.clientSecret && result.returnUrl) {
       const confirmed = await cardRef.current?.confirm(result.clientSecret, result.returnUrl);
       if (confirmed && !confirmed.ok) {
-        // The order stays, unpaid, holding stock until the sweeper releases
-        // it. The shopper can correct the card and try again; a second
-        // attempt reuses the same Intent via its idempotency key.
+        // Declined, or the shopper cancelled an authentication step. Stay
+        // here with the error so they can correct the card; the order waits,
+        // unpaid, until the sweeper releases its stock.
         setError(confirmed.error);
         setSubmitting(false);
         return;
       }
-      // Success with a card normally navigates to return_url and never gets
-      // here. Methods that need no redirect do, so send them on ourselves.
+
+      // The browser says it finished. That is not the same as paid, and its
+      // word is not good enough to confirm an order on - so ask the server,
+      // which asks Stripe. Only a confirmed payment reaches the
+      // confirmation page.
+      const settled = await settleOrderPayment(result.orderId);
+      if (!settled.paid) {
+        setError(settled.error);
+        setSubmitting(false);
+        return;
+      }
+
       clearCart();
       router.push(`/order-confirmation/${result.orderId}?paid=1`);
       return;

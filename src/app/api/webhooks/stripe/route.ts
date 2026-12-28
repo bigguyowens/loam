@@ -31,7 +31,7 @@ import {
   markOrderPaid, markOrderPaymentFailed,
   recordPaymentEvent, findOrderByPaymentRef,
 } from "@/lib/order-payments";
-import { sendOrderConfirmation } from "@/lib/email";
+import { sendPaidConfirmation } from "@/lib/order-email";
 import { query } from "@/lib/db";
 
 // Signature verification needs the exact bytes Stripe sent, so this route
@@ -139,37 +139,6 @@ export async function POST(req: NextRequest) {
  * order was final the moment it was placed, but a card order is not worth
  * confirming until the money actually arrives.
  */
-async function sendPaidConfirmation(orderId: number) {
-  try {
-    const rows = await query<{
-      items: { name: string; sku?: string; quantity: number; price: number }[];
-      shipping: { email: string; firstName: string; address: string; city: string; state: string; zip: string };
-      total: string; discount_amount: string; promo_code: string | null;
-    }>(`SELECT items, shipping, total, discount_amount, promo_code
-          FROM orders WHERE id = $1 LIMIT 1`, [orderId]);
-    const o = rows[0];
-    if (!o?.shipping?.email) return;
-
-    const items = Array.isArray(o.items) ? o.items : [];
-    const subtotal = items.reduce((s, i) => s + Number(i.price) * Number(i.quantity), 0);
-
-    await sendOrderConfirmation({
-      to: o.shipping.email,
-      firstName: o.shipping.firstName,
-      orderId,
-      items: items.map(i => ({ name: i.name, sku: i.sku ?? "", quantity: i.quantity, price: i.price })),
-      subtotal,
-      discount: Number(o.discount_amount ?? 0),
-      shipping: 0,
-      tax: 0,
-      total: Number(o.total),
-      shippingAddress: {
-        address: o.shipping.address, city: o.shipping.city,
-        state: o.shipping.state, zip: o.shipping.zip,
-      },
-      promoCode: o.promo_code ?? undefined,
-    });
-  } catch (e) {
-    console.error("[stripe] confirmation email failed:", (e as Error)?.message);
-  }
-}
+// Moved to src/lib/order-email.ts. The server can now also be the first to
+// learn a payment succeeded, by asking Stripe directly at checkout, so both
+// routes send the same receipt from the same place.

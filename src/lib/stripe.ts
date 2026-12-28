@@ -213,6 +213,63 @@ export async function createPaymentIntent(a: CreateIntentArgs): Promise<CreateIn
   }
 }
 
+/**
+ * Ask Stripe what actually happened, rather than waiting to be told.
+ *
+ * The webhook is the backstop: it arrives even if the shopper closes the
+ * tab, and it is signed. But it is a push, and a push can be late or - as
+ * this project found the hard way - never subscribed to at all. At the one
+ * moment that matters, the instant before Loam decides whether a purchase
+ * succeeded, it can simply pull the answer from the source.
+ *
+ * Both paths converge on the same markOrderPaid, which is idempotent, so a
+ * webhook arriving afterwards changes nothing.
+ */
+export type ProviderOutcome =
+  | { ok: true; paid: boolean; status: string; intentId: string | null }
+  | { ok: false; error: string };
+
+export async function retrievePaymentIntent(
+  secretKey: string, intentId: string,
+): Promise<ProviderOutcome> {
+  try {
+    const res = await fetch(`${API}/payment_intents/${intentId}`, {
+      headers: { Authorization: `Bearer ${secretKey}` },
+    });
+    const j = await res.json() as { id?: string; status?: string; error?: { message?: string } };
+    if (!res.ok || !j.status) {
+      return { ok: false, error: j.error?.message ?? `Stripe returned ${res.status}` };
+    }
+    return { ok: true, paid: j.status === "succeeded", status: j.status, intentId: j.id ?? intentId };
+  } catch (e) {
+    return { ok: false, error: (e as Error)?.message ?? "Could not reach Stripe" };
+  }
+}
+
+export async function retrieveCheckoutSession(
+  secretKey: string, sessionId: string,
+): Promise<ProviderOutcome> {
+  try {
+    const res = await fetch(`${API}/checkout/sessions/${sessionId}`, {
+      headers: { Authorization: `Bearer ${secretKey}` },
+    });
+    const j = await res.json() as {
+      payment_status?: string; status?: string;
+      payment_intent?: string | null; error?: { message?: string } };
+    if (!res.ok || !j.payment_status) {
+      return { ok: false, error: j.error?.message ?? `Stripe returned ${res.status}` };
+    }
+    return {
+      ok: true,
+      paid: j.payment_status === "paid",
+      status: j.payment_status,
+      intentId: typeof j.payment_intent === "string" ? j.payment_intent : null,
+    };
+  } catch (e) {
+    return { ok: false, error: (e as Error)?.message ?? "Could not reach Stripe" };
+  }
+}
+
 /** Releases an Intent whose order was abandoned, so it cannot be confirmed later. */
 export async function cancelPaymentIntent(secretKey: string, intentId: string): Promise<void> {
   try {
