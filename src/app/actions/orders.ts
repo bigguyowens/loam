@@ -7,8 +7,8 @@ import type { ValidatedPromo } from "@/app/actions/promotions";
 import { sendOrderConfirmation } from "@/lib/email";
 import { shippingFor } from "@/lib/commerce-config";
 import { recordEvent } from "@/lib/events";
-import { getPaymentConfig } from "@/lib/payments";
-import { createCheckoutSession, SESSION_TTL_SECONDS } from "@/lib/stripe";
+import { getPaymentConfig, uiNeedsPublishableKey } from "@/lib/payments";
+import { createCheckoutSession, createPaymentIntent, SESSION_TTL_SECONDS } from "@/lib/stripe";
 import { sweepExpiredOrders, markOrderPaymentFailed } from "@/lib/order-payments";
 
 export type OrderItem = {
@@ -47,9 +47,17 @@ export type PlaceOrderResult =
   /** Hosted checkout: send the browser to Stripe. */
   | { success: true; orderId: number; redirectUrl: string;
       clientSecret?: undefined; publishableKey?: undefined }
-  /** Embedded checkout: the browser mounts Stripe's card form inline. */
+  /**
+   * Inline card form. Two layouts arrive here:
+   *
+   *   embedded    - a Checkout Session secret, rendered on a second screen.
+   *   single_page - a Payment Intent secret, confirmed in place. It carries
+   *                 `returnUrl` because the browser, not Stripe's own UI,
+   *                 is the thing performing the confirmation and has to be
+   *                 told where to send the shopper afterwards.
+   */
   | { success: true; orderId: number; clientSecret: string; publishableKey: string;
-      redirectUrl?: undefined }
+      returnUrl?: string; redirectUrl?: undefined }
   | { success: false; error: string };
 
 export async function placeOrderAction(
@@ -201,14 +209,46 @@ export async function placeOrderAction(
         customerEmail: shipping.email,
       };
 
-      // The operator picks the UI. Embedded needs a publishable key to run
-      // Stripe.js in the browser; without one, fall back to the hosted page
-      // rather than rendering a card form that cannot mount.
-      const wantsEmbedded =
-        payments.checkoutUi === "embedded" && !!payments.publishableKey;
+      // The operator picks the layout. Both inline layouts need a
+      // publishable key to run Stripe.js; without one, fall back to the
+      // hosted page rather than rendering a card form that cannot mount.
+      const canRunStripeJs =
+        uiNeedsPublishableKey(payments.checkoutUi) && !!payments.publishableKey;
+
+      // ── Single page: a Payment Intent, confirmed by the browser ──────
+      //
+      // The card fields were already on screen while the shopper filled in
+      // their address. All that is left is to create the Intent for the
+      // amount the server just verified and hand back its client secret.
+      // The browser confirms it; the webhook decides whether it worked.
+      if (canRunStripeJs && payments.checkoutUi === "single_page") {
+        const intent = await createPaymentIntent({
+          secretKey: payments.secretKey,
+          orderId,
+          amountCents: Math.round(verifiedTotal * 100),
+          currency: "usd",
+          customerEmail: shipping.email,
+        });
+
+        if (!intent.ok) {
+          await markOrderPaymentFailed(orderId);
+          return { success: false, error: `Payment could not be started: ${intent.error}` };
+        }
+
+        await query(
+          `UPDATE orders SET payment_ref = $2, payment_intent = $3, payment_expires_at = $4
+             WHERE id = $1`,
+          [orderId, intent.id, intent.id,
+           new Date(Date.now() + SESSION_TTL_SECONDS * 1000)]);
+
+        return { success: true, orderId,
+                 clientSecret: intent.clientSecret,
+                 publishableKey: payments.publishableKey!,
+                 returnUrl: back };
+      }
 
       const session = await createCheckoutSession(
-        wantsEmbedded
+        canRunStripeJs
           ? { ...common, ui: "embedded", returnUrl: back }
           : { ...common, ui: "hosted", successUrl: back,
               cancelUrl: `${base}/checkout?cancelled=${orderId}` },

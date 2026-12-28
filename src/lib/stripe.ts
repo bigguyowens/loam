@@ -151,6 +151,81 @@ export async function createCheckoutSession(a: CreateSessionArgs): Promise<Creat
   }
 }
 
+/* ── Payment Intents, for the single-page card form ─────────────────────
+ *
+ * A Checkout Session draws an entire checkout UI, which is why it needs the
+ * line items up front and why it lands the shopper on a second screen. The
+ * single-page layout instead mounts Stripe's Payment Element - just the card
+ * fields - directly in Loam's own form, and that runs on a Payment Intent.
+ *
+ * Deferred creation: the browser mounts Elements knowing only the amount to
+ * display, and the Intent is not created until the form is submitted. That
+ * keeps the authoritative amount server-side. The browser never tells Stripe
+ * what to charge; it only renders fields and then confirms whatever the
+ * server created.
+ */
+
+export type CreateIntentArgs = {
+  secretKey: string;
+  orderId: number;
+  amountCents: number;
+  currency: string;
+  customerEmail?: string | null;
+};
+
+export type CreateIntentResult =
+  | { ok: true; id: string; clientSecret: string }
+  | { ok: false; error: string };
+
+export async function createPaymentIntent(a: CreateIntentArgs): Promise<CreateIntentResult> {
+  try {
+    const res = await fetch(`${API}/payment_intents`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${a.secretKey}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+        // Same reasoning as the session: a retried POST must not create a
+        // second Intent and bill the shopper twice.
+        "Idempotency-Key": `loam-intent-${a.orderId}`,
+      },
+      body: form({
+        amount: a.amountCents,
+        currency: a.currency.toLowerCase(),
+        // Lets Stripe offer whatever the account has enabled - cards, wallets,
+        // Link - without Loam hardcoding a list that goes stale.
+        "automatic_payment_methods[enabled]": "true",
+        // Where the webhook looks for the order. The Intent carries no
+        // client_reference_id field, so metadata is the only channel.
+        "metadata[order_id]": String(a.orderId),
+        receipt_email: a.customerEmail || undefined,
+      }),
+    });
+
+    const json = await res.json() as {
+      id?: string; client_secret?: string; error?: { message?: string } };
+
+    if (!res.ok || !json.id || !json.client_secret) {
+      return { ok: false, error: json.error?.message ?? `Stripe returned ${res.status}` };
+    }
+    return { ok: true, id: json.id, clientSecret: json.client_secret };
+  } catch (e) {
+    return { ok: false, error: (e as Error)?.message ?? "Could not reach Stripe" };
+  }
+}
+
+/** Releases an Intent whose order was abandoned, so it cannot be confirmed later. */
+export async function cancelPaymentIntent(secretKey: string, intentId: string): Promise<void> {
+  try {
+    await fetch(`${API}/payment_intents/${intentId}/cancel`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${secretKey}` },
+    });
+  } catch {
+    // An uncancelled Intent expires on Stripe's side; the order is already
+    // released locally, so this is tidy-up rather than correctness.
+  }
+}
+
 /** Best-effort tidy-up when the sweeper reclaims an abandoned order. */
 export async function expireCheckoutSession(secretKey: string, sessionId: string): Promise<void> {
   try {

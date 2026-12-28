@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { savePaymentSettings, type PaymentConfigPublic } from "@/app/actions/payment-settings";
+import type { CheckoutUi } from "@/lib/payments";
 
 const label: React.CSSProperties = {
   display: "block", fontSize: 11, fontWeight: 700, textTransform: "uppercase",
@@ -120,17 +121,34 @@ export function PaymentsForm({ initial }: { initial: PaymentConfigPublic }) {
 
         <div style={{ marginTop: 16 }}>
           <label style={label}>Checkout style</label>
-          <select value={checkoutUi} onChange={e => setCheckoutUi(e.target.value as "redirect" | "embedded")}
+          <select value={checkoutUi} onChange={e => setCheckoutUi(e.target.value as CheckoutUi)}
                   style={{ ...input, fontFamily: "inherit" }}>
-            <option value="redirect">Redirect to Stripe</option>
-            <option value="embedded">Embedded card form — stays on your site</option>
+            <option value="single_page">Single page — card fields on the checkout form</option>
+            <option value="embedded">Two steps — Stripe&apos;s checkout, inline, after the form</option>
+            <option value="redirect">Redirect — send the customer to Stripe&apos;s page</option>
           </select>
           <p style={note}>
-            Either way the card fields are an iframe served by Stripe, so card details never
-            touch your server and your PCI obligation stays at its lightest. Redirect sends the
-            customer to Stripe&apos;s own page. Embedded keeps them on your checkout and loads
-            Stripe&apos;s form inline, which needs a publishable key below — without one it
-            falls back to redirect rather than showing a form that cannot load.
+            In all three the card fields are an iframe served by Stripe, so card details never
+            touch your server and your PCI obligation stays at its lightest. What changes is
+            where the customer is standing.
+          </p>
+          <ul style={{ ...note, margin: "6px 0 0", paddingLeft: 18 }}>
+            <li style={{ marginBottom: 3 }}>
+              <b>Single page</b> puts the card fields in the payment box alongside the address,
+              with one button. Fewest steps, and the layout most people expect.
+            </li>
+            <li style={{ marginBottom: 3 }}>
+              <b>Two steps</b> creates the order first, then shows Stripe&apos;s own checkout
+              inline. Stripe handles more of the flow; the customer sees a second screen.
+            </li>
+            <li>
+              <b>Redirect</b> is the sturdiest and needs no publishable key, but the customer
+              leaves your site to pay.
+            </li>
+          </ul>
+          <p style={{ ...note, margin: "6px 0 0" }}>
+            The first two run Stripe.js in the browser and need a publishable key below.
+            Without one, Loam falls back to redirect rather than showing a form that cannot load.
           </p>
         </div>
       </Card>

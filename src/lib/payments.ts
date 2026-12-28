@@ -16,8 +16,29 @@
 import { query } from "@/lib/db";
 import { decryptSecret, maskSecret } from "@/lib/secrets";
 
-export type CheckoutUi = "redirect" | "embedded";
+/**
+ * How the card step is presented. Three genuinely different shapes, not
+ * three skins of one thing:
+ *
+ *   single_page  Stripe's Payment Element sits in Loam's own checkout form.
+ *                One page, one button. Runs on a Payment Intent.
+ *   embedded     Stripe's full checkout UI, inline, on a second screen after
+ *                the order exists. Runs on a Checkout Session.
+ *   redirect     Stripe's own hosted page, off-site. Checkout Session too.
+ *
+ * In all three the card fields are an iframe served by Stripe; the
+ * difference is where the shopper is standing, not who holds the card data.
+ */
+export type CheckoutUi = "redirect" | "embedded" | "single_page";
 export type PaymentMode = "test" | "live";
+
+/** Both inline layouts need a publishable key to run Stripe.js. */
+export const uiNeedsPublishableKey = (ui: CheckoutUi): boolean =>
+  ui === "embedded" || ui === "single_page";
+
+function coerceUi(value: string | null | undefined): CheckoutUi {
+  return value === "embedded" || value === "single_page" ? value : "redirect";
+}
 
 /**
  * Demo mode - the same DEMO_MODE flag that renders the demo bar.
@@ -140,7 +161,7 @@ export async function getPaymentConfig(): Promise<PaymentConfig> {
     // Demo mode is test mode by definition: a live key never survives above,
     // so reporting "live" here could only ever mislead.
     mode: (!demoMode && row?.mode === "live" ? "live" : "test"),
-    checkoutUi: (row?.checkout_ui === "embedded" ? "embedded" : "redirect"),
+    checkoutUi: coerceUi(row?.checkout_ui),
     publishableKey,
     secretKey,
     webhookSecret,
@@ -175,8 +196,9 @@ export async function getPaymentConfigPublic(): Promise<PaymentConfigPublic> {
     if (!cfg.secretKey && !cfg.liveKeyRefused) blockers.push("No secret key. Paste one below or set STRIPE_SECRET_KEY.");
     if (!cfg.webhookSecret) blockers.push(
       "No webhook signing secret. Without it Loam cannot confirm a payment, and orders will sit unpaid.");
-    if (!cfg.publishableKey && cfg.checkoutUi === "embedded") blockers.push(
-      "The embedded card form needs a publishable key.");
+    if (!cfg.publishableKey && uiNeedsPublishableKey(cfg.checkoutUi)) blockers.push(
+      "This checkout layout runs Stripe.js in the browser, which needs a publishable key. "
+      + "Without one Loam falls back to redirecting to Stripe.");
     if (storedSecretUnreadable) blockers.push(
       "A stored key exists but cannot be decrypted. JWT_SECRET has changed since it was saved; paste the key again.");
     if (cfg.mode === "live" && cfg.secretKey?.startsWith("sk_test_")) blockers.push(

@@ -272,16 +272,36 @@ Loam's exactly.
 webhook is an HMAC, so `src/lib/stripe.ts` does both with `fetch` and `node:crypto`. Swap
 that file for the official library if you'd rather; nothing else needs to change.
 
-**Two checkout UIs, operator's choice.** *Redirect* sends the shopper to a page Stripe
-hosts. *Embedded* keeps them on your checkout and mounts Stripe's card form inline. Both
-end at the same place and both rely on the same webhook. Embedded needs a publishable key;
-without one, Loam falls back to redirect rather than rendering a form that can't load.
+**Three checkout layouts, operator's choice.** Set it in the admin:
 
-Either way the card fields are an iframe served by Stripe, and Loam's JavaScript can't read
-them — that's the point, and it's what keeps you on the lightest PCI questionnaire. Embedded
-does mean the shopper's browser loads `js.stripe.com`, which is worth knowing if you care
-about third-party requests. It is loaded on demand: a store with payments switched off never
-contacts Stripe at all.
+| Layout | What the shopper sees | Runs on |
+|---|---|---|
+| **Single page** | Card fields in the payment box, one button | Payment Intent |
+| **Two steps** | Stripe's checkout inline, after the order is created | Checkout Session |
+| **Redirect** | Stripe's own hosted page, off-site | Checkout Session |
+
+Single page is the fewest steps and the layout most people expect. Two steps hands more of
+the flow to Stripe. Redirect is the sturdiest and the only one that needs no publishable
+key — the other two run Stripe.js in the browser, and without a publishable key Loam falls
+back to redirect rather than rendering a form that can't load.
+
+The layouts emit **different webhook events**. Subscribe to all seven and it doesn't matter
+which you pick, or when you switch:
+
+```
+checkout.session.completed                 payment_intent.succeeded
+checkout.session.expired                   payment_intent.payment_failed
+checkout.session.async_payment_succeeded   payment_intent.canceled
+checkout.session.async_payment_failed
+```
+
+A store missing one takes money and never records the order.
+
+In all three the card fields are an iframe served by Stripe, and Loam's JavaScript can't
+read them — that's the point, and it's what keeps you on the lightest PCI questionnaire.
+The two inline layouts do mean the shopper's browser loads `js.stripe.com`, which is worth
+knowing if you care about third-party requests. It's loaded on demand: a store with
+payments switched off never contacts Stripe at all.
 
 There's no npm package behind this either. `@stripe/stripe-js` is a wrapper around a script
 tag, so `src/lib/stripe-js.ts` is that wrapper in about forty lines. Stripe.js itself has to

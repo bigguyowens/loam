@@ -10,6 +10,7 @@ import { placeOrderAction } from "@/app/actions/orders";
 import { GeoPrefill } from "@/components/geo-prefill";
 import { CheckoutTracker } from "@/components/checkout-tracker";
 import { EmbeddedCheckoutForm } from "@/components/embedded-checkout";
+import { PaymentElementForm, type PaymentElementHandle } from "@/components/payment-element";
 import { shippingFor, amountToFreeShipping } from "@/lib/commerce-config";
 
 const DEFAULT_TAX_RATE = 0.07;
@@ -45,9 +46,11 @@ function Field({ label, name, placeholder, type = "text", required = true, colSp
  * server-side at order time, so a stale prop cannot cause a wrong charge.
  */
 export function CheckoutClient(
-  { paymentsEnabled, checkoutUi }: {
+  { paymentsEnabled, checkoutUi, publishableKey }: {
     paymentsEnabled: boolean;
-    checkoutUi: "redirect" | "embedded";
+    checkoutUi: "redirect" | "embedded" | "single_page";
+    /** Only sent for single_page, where the browser mounts Stripe.js itself. */
+    publishableKey: string | null;
   },
 ) {
   const { items, clearCart, promo, hydrated } = useCart();
@@ -67,6 +70,10 @@ export function CheckoutClient(
   // back to edit their address would orphan it.
   const [embedded, setEmbedded] =
     useState<{ clientSecret: string; publishableKey: string; orderId: number } | null>(null);
+
+  // Single-page layout: the card fields live on this page from the start.
+  const singlePage = paymentsEnabled && checkoutUi === "single_page" && !!publishableKey;
+  const cardRef = useRef<PaymentElementHandle>(null);
 
   const handleGeoReady = useCallback((data: { city: string; region: string; zip: string; country: string; taxRate: number }) => {
     setGeoCity(data.city);
@@ -109,7 +116,38 @@ export function CheckoutClient(
       price: i.price, quantity: i.quantity, sku: i.sku, brand: i.brand,
     }));
 
+    // Single page: validate the card fields BEFORE creating anything.
+    // Stripe requires elements.submit() ahead of the Intent, and doing it
+    // first means a mistyped card number does not leave an order sitting
+    // in the database holding stock for thirty minutes.
+    if (singlePage) {
+      const valid = await cardRef.current?.validate();
+      if (valid && !valid.ok) {
+        setError(valid.error);
+        setSubmitting(false);
+        return;
+      }
+    }
+
     const result = await placeOrderAction(orderItems, shipping, total, promo);
+
+    // Single page: the order and Intent now exist. Confirm in place.
+    if (result.success && result.clientSecret && result.returnUrl) {
+      const confirmed = await cardRef.current?.confirm(result.clientSecret, result.returnUrl);
+      if (confirmed && !confirmed.ok) {
+        // The order stays, unpaid, holding stock until the sweeper releases
+        // it. The shopper can correct the card and try again; a second
+        // attempt reuses the same Intent via its idempotency key.
+        setError(confirmed.error);
+        setSubmitting(false);
+        return;
+      }
+      // Success with a card normally navigates to return_url and never gets
+      // here. Methods that need no redirect do, so send them on ourselves.
+      clearCart();
+      router.push(`/order-confirmation/${result.orderId}?paid=1`);
+      return;
+    }
 
     if (result.success && result.clientSecret) {
       // Stay on this page and let Stripe render its card form here. The cart
@@ -248,18 +286,31 @@ export function CheckoutClient(
             {/* Payment */}
             <div style={{ background: "var(--paper)", borderRadius: "var(--radius)", border: "1px solid var(--color-border)", padding: 24 }}>
               <h2 style={{ fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 12 }}>Payment</h2>
-              <div style={{ background: "var(--paper-raised)", border: "1px solid var(--color-border)", borderRadius: "var(--radius)", padding: "14px 16px", color: "var(--color-muted)", fontSize: 13 }}>
-                {!paymentsEnabled ? (
-                  <>🧾 No card payment on this store. Your order is recorded and we&apos;ll be
-                     in touch about payment.</>
-                ) : checkoutUi === "embedded" ? (
-                  <>💳 Card details are entered on the next step, in a form served by Stripe.
-                     They never reach this server.</>
-                ) : (
-                  <>💳 You&apos;ll be taken to Stripe to pay. Card details never reach this
-                     server.</>
-                )}
-              </div>
+              {singlePage ? (
+                <>
+                  <PaymentElementForm
+                    ref={cardRef}
+                    publishableKey={publishableKey!}
+                    amountCents={Math.round(total * 100)}
+                  />
+                  <p style={{ fontSize: 11, color: "var(--color-muted)", margin: "10px 0 0" }}>
+                    Card details go straight to Stripe and never reach this server.
+                  </p>
+                </>
+              ) : (
+                <div style={{ background: "var(--paper-raised)", border: "1px solid var(--color-border)", borderRadius: "var(--radius)", padding: "14px 16px", color: "var(--color-muted)", fontSize: 13 }}>
+                  {!paymentsEnabled ? (
+                    <>🧾 No card payment on this store. Your order is recorded and we&apos;ll be
+                       in touch about payment.</>
+                  ) : checkoutUi === "embedded" ? (
+                    <>💳 Card details are entered on the next step, in a form served by Stripe.
+                       They never reach this server.</>
+                  ) : (
+                    <>💳 You&apos;ll be taken to Stripe to pay. Card details never reach this
+                       server.</>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -335,8 +386,10 @@ export function CheckoutClient(
                     final step, so a shopper who is about to be asked for a
                     card thinks the integration is missing. */}
                 {submitting
-                  ? (paymentsEnabled ? "Starting payment…" : "Placing Order…")
-                  : (paymentsEnabled ? "Continue to Payment →" : "Place Order →")}
+                  ? (paymentsEnabled ? "Processing payment…" : "Placing Order…")
+                  : singlePage      ? `Pay ${fmt(total)}`
+                  : paymentsEnabled ? "Continue to Payment →"
+                  :                   "Place Order →"}
               </button>
 
               <Link href="/cart" style={{ display: "block", textAlign: "center", fontSize: 12, color: "var(--color-muted)", textDecoration: "none" }}>

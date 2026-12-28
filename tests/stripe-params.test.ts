@@ -15,13 +15,15 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
-import { createCheckoutSession } from "@/lib/stripe";
+import { createCheckoutSession, createPaymentIntent } from "@/lib/stripe";
 
 const realFetch = globalThis.fetch;
 let lastBody: URLSearchParams;
+let lastUrl: string;
 
 beforeEach(() => {
-  globalThis.fetch = vi.fn(async (_url: unknown, init?: { body?: string }) => {
+  globalThis.fetch = vi.fn(async (url: unknown, init?: { body?: string }) => {
+    lastUrl = String(url);
     lastBody = new URLSearchParams(init?.body ?? "");
     return {
       ok: true,
@@ -116,5 +118,55 @@ describe("the money, whichever UI is used", () => {
       ui: "embedded", returnUrl: "https://x.test/back",
     });
     expect(lastBody.get("line_items[1][price_data][product_data][name]")).toBeNull();
+  });
+});
+
+/**
+ * The single-page layout runs on a Payment Intent, a different endpoint with
+ * a different shape. Two things matter most: the amount is whatever the
+ * server computed, and the order id travels in metadata - an Intent has no
+ * client_reference_id field, so metadata is the only channel the webhook has
+ * to find the order again.
+ */
+describe("payment intents, for the single-page layout", () => {
+  const intent = {
+    secretKey: "placeholder-not-a-real-key",
+    orderId: 77,
+    amountCents: 2867,
+    currency: "usd",
+    customerEmail: "probe@example.invalid",
+  };
+
+  it("posts to the payment_intents endpoint, not checkout sessions", async () => {
+    await createPaymentIntent(intent);
+    expect(lastUrl).toContain("/payment_intents");
+    expect(lastUrl).not.toContain("/checkout/sessions");
+  });
+
+  it("charges exactly the amount it was given", async () => {
+    await createPaymentIntent(intent);
+    expect(lastBody.get("amount")).toBe("2867");
+    expect(lastBody.get("currency")).toBe("usd");
+  });
+
+  it("carries the order id in metadata, the webhook's only route back", async () => {
+    await createPaymentIntent(intent);
+    expect(lastBody.get("metadata[order_id]")).toBe("77");
+  });
+
+  it("lets Stripe decide which payment methods to offer", async () => {
+    await createPaymentIntent(intent);
+    expect(lastBody.get("automatic_payment_methods[enabled]")).toBe("true");
+  });
+
+  it("returns the client secret the browser needs to confirm", async () => {
+    const r = await createPaymentIntent(intent);
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.clientSecret).toBe("cs_test_stub_secret");
+  });
+
+  it("sends no line items - the Intent is a total, not a basket", async () => {
+    await createPaymentIntent(intent);
+    expect(lastBody.get("line_items[0][price_data][unit_amount]")).toBeNull();
   });
 });

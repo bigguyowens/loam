@@ -3,7 +3,10 @@
 import { query } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { encryptSecret } from "@/lib/secrets";
-import { getPaymentConfigPublic, isLiveKey, type PaymentConfigPublic } from "@/lib/payments";
+import {
+  getPaymentConfigPublic, isLiveKey,
+  type PaymentConfigPublic, type CheckoutUi,
+} from "@/lib/payments";
 import { revalidatePath } from "next/cache";
 
 export type { PaymentConfigPublic };
@@ -17,7 +20,7 @@ export async function loadPaymentSettings(): Promise<PaymentConfigPublic | null>
 export type SavePaymentInput = {
   provider: "none" | "stripe";
   mode: "test" | "live";
-  checkoutUi: "redirect" | "embedded";
+  checkoutUi: CheckoutUi;
   publishableKey: string;
   /** Blank means "leave the stored one alone", not "clear it". */
   secretKey: string;
@@ -58,7 +61,11 @@ export async function savePaymentSettings(
   const params: unknown[] = [
     input.provider === "stripe" ? "stripe" : "none",
     input.mode === "live" ? "live" : "test",
-    input.checkoutUi === "embedded" ? "embedded" : "redirect",
+    // Whitelist rather than a two-way ternary: the old version collapsed
+    // anything that was not "embedded" to "redirect", which would have
+    // silently discarded single_page on every save.
+    (["redirect", "embedded", "single_page"] as const).includes(input.checkoutUi)
+      ? input.checkoutUi : "redirect",
     input.publishableKey.trim() || null,
   ];
 

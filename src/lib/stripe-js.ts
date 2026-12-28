@@ -22,11 +22,50 @@ export type EmbeddedCheckout = {
   destroy: () => void;
 };
 
+export type StripeElement = {
+  mount: (target: string | HTMLElement) => void;
+  unmount: () => void;
+  destroy: () => void;
+  on: (event: string, handler: (e: { complete?: boolean; error?: { message?: string } }) => void) => void;
+};
+
+/**
+ * An Elements group created in deferred mode: it knows the amount only so it
+ * can decide what to render, and carries no Intent until `confirmPayment`.
+ */
+export type StripeElements = {
+  create: (type: "payment", options?: Record<string, unknown>) => StripeElement;
+  getElement: (type: "payment") => StripeElement | null;
+  /** Validates the fields. Must be called before the Intent is created. */
+  submit: () => Promise<{ error?: { message?: string } }>;
+  update: (options: Record<string, unknown>) => void;
+};
+
 type StripeGlobal = {
   initEmbeddedCheckout: (opts: {
     clientSecret: string;
     onComplete?: () => void;
   }) => Promise<EmbeddedCheckout>;
+
+  elements: (opts: {
+    mode?: "payment";
+    amount?: number;
+    currency?: string;
+    clientSecret?: string;
+    appearance?: Record<string, unknown>;
+  }) => StripeElements;
+
+  /**
+   * Resolves only when the payment fails or needs no redirect. On success
+   * with a redirect-based method the browser leaves the page instead, so
+   * nothing after this call is guaranteed to run.
+   */
+  confirmPayment: (opts: {
+    elements: StripeElements;
+    clientSecret: string;
+    confirmParams?: { return_url?: string };
+    redirect?: "always" | "if_required";
+  }) => Promise<{ error?: { message?: string; type?: string } }>;
 };
 
 declare global {

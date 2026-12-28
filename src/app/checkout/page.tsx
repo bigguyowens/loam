@@ -13,20 +13,28 @@
  * the wording and nothing else.
  */
 
-import { getPaymentConfig } from "@/lib/payments";
+import { getPaymentConfig, uiNeedsPublishableKey } from "@/lib/payments";
 import { CheckoutClient } from "./checkout-client";
 
 export default async function CheckoutPage() {
   const cfg = await getPaymentConfig();
 
-  // Mirrors the decision placeOrderAction makes, so the copy matches what
-  // the shopper will actually get: embedded needs a publishable key to run
-  // Stripe.js, and falls back to redirect without one.
+  // Mirrors the decision placeOrderAction makes, so the page matches what
+  // the shopper will actually get: both inline layouts need a publishable
+  // key to run Stripe.js, and fall back to redirect without one.
   const paymentsEnabled = cfg.provider === "stripe";
-  const checkoutUi =
-    paymentsEnabled && cfg.checkoutUi === "embedded" && cfg.publishableKey
-      ? "embedded" as const
-      : "redirect" as const;
+  const canRunStripeJs =
+    paymentsEnabled && uiNeedsPublishableKey(cfg.checkoutUi) && !!cfg.publishableKey;
+  const checkoutUi = canRunStripeJs ? cfg.checkoutUi : "redirect" as const;
 
-  return <CheckoutClient paymentsEnabled={paymentsEnabled} checkoutUi={checkoutUi} />;
+  return (
+    <CheckoutClient
+      paymentsEnabled={paymentsEnabled}
+      checkoutUi={checkoutUi}
+      // Public by design - it ships in client-side JavaScript on every
+      // Stripe integration. Only sent when a layout actually mounts
+      // Stripe.js, so a redirect store puts nothing extra in its HTML.
+      publishableKey={checkoutUi === "single_page" ? cfg.publishableKey : null}
+    />
+  );
 }

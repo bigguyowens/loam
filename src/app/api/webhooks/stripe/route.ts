@@ -11,6 +11,17 @@
  *                   checkout.session.expired
  *                   checkout.session.async_payment_succeeded
  *                   checkout.session.async_payment_failed
+ *
+ * And for the single-page layout, which runs on a Payment Intent rather
+ * than a Checkout Session and therefore emits nothing above:
+ *                   payment_intent.succeeded
+ *                   payment_intent.payment_failed
+ *                   payment_intent.canceled
+ *
+ * Subscribing to all seven is correct regardless of layout: an operator can
+ * switch between them at any time, and a store that receives an event it
+ * has no use for simply ignores it. A store MISSING one takes money and
+ * never records it.
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -89,6 +100,25 @@ export async function POST(req: NextRequest) {
         await markOrderPaymentFailed(orderId);
         break;
       }
+
+      // ── Single-page layout ────────────────────────────────────────
+      //
+      // Payment Element confirms a Payment Intent, not a Checkout Session,
+      // so it emits an entirely different pair of events. Without these a
+      // single-page store takes the money and never marks the order paid.
+      //
+      // The object IS the intent here, so its own id is the payment_intent.
+      case "payment_intent.succeeded": {
+        const changed = await markOrderPaid(orderId, session.id ?? null);
+        if (changed) await sendPaidConfirmation(orderId);
+        break;
+      }
+      case "payment_intent.payment_failed":
+      case "payment_intent.canceled": {
+        await markOrderPaymentFailed(orderId);
+        break;
+      }
+
       default:
         break;   // verified but uninteresting
     }
