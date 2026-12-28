@@ -56,7 +56,9 @@ export function Header({ session, categories = [], chrome }: {
           gap: 16, paddingBlock: 8,
         }}>
           <span className="label">{chrome?.promo_bar?.text ?? ""}</span>
-          <nav style={{ display: "flex", gap: 20 }} className="hdr-util">
+          {/* alignItems matters now that one of these is a button rather
+              than a link: without it the baseline drifts. */}
+          <nav style={{ display: "flex", alignItems: "center", gap: 20 }} className="hdr-util">
             {session ? (
               <>
                 {/* A bare first name here reads as one more nav item -
@@ -70,10 +72,16 @@ export function Header({ session, categories = [], chrome }: {
                 </Link>
                 <Link href="/account/orders" style={utilLink}>Orders</Link>
                 <form action={logoutAction.bind(null, "/")} style={{ display: "contents" }}>
+                  {/* No `font: inherit` here. It is a shorthand, so it resets
+                      size, weight, family and line-height in one go - which
+                      undid everything utilLink had just set and rendered this
+                      at body size next to its neighbours. Set the two
+                      properties a button does not inherit, and nothing else. */}
                   <button type="submit" style={{
-                    ...utilLink, background: "none", border: "none", padding: 0,
-                    cursor: "pointer", font: "inherit",
-                    fontSize: "var(--step--2)", fontWeight: 700,
+                    ...utilLink,
+                    fontFamily: "inherit", lineHeight: "inherit",
+                    background: "none", border: "none", padding: 0, margin: 0,
+                    cursor: "pointer",
                   }}>
                     Sign out
                   </button>
