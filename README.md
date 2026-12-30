@@ -237,8 +237,9 @@ Stripe, or nothing at all. Both are supported deliberately.
 the order, reserves stock, emails a confirmation, and collects no money. For a store that
 invoices on account or takes payment on collection, that is the whole job.
 
-**With Stripe configured**, placing an order sends the customer to Stripe Checkout and the
-order waits at `awaiting_payment` until a webhook confirms it.
+**With Stripe configured**, the order is created first and waits at `awaiting_payment` while
+the customer pays — on your own checkout page, or on Stripe's, depending on the layout you
+pick below. It becomes a real order only once the payment is confirmed.
 
 ### Setting it up
 
@@ -246,8 +247,17 @@ order waits at `awaiting_payment` until a webhook confirms it.
    with AES-256-GCM. Or set `STRIPE_SECRET_KEY` and friends in the environment, which always
    wins over the database — the right answer for a serious deployment.
 2. In Stripe, add a webhook pointing at `https://your-store/api/webhooks/stripe`, subscribed
-   to `checkout.session.completed`, `checkout.session.expired`,
-   `checkout.session.async_payment_succeeded` and `checkout.session.async_payment_failed`.
+   to all seven events below. Subscribe to all of them whatever layout you chose — an
+   operator can switch layouts at any time, and the two layouts emit different events:
+
+   ```
+   checkout.session.completed                 payment_intent.succeeded
+   checkout.session.expired                   payment_intent.payment_failed
+   checkout.session.async_payment_succeeded   payment_intent.canceled
+   checkout.session.async_payment_failed
+   ```
+
+   An event Loam has no use for is ignored. A missing one is a payment it cannot record.
 3. Paste the signing secret (`whsec_…`) back into the admin.
 
 The admin page tells you what's still missing rather than failing quietly, including the
@@ -255,9 +265,26 @@ case where your key says `live` but the mode says `test`.
 
 ### Things worth knowing
 
-**The webhook is the only thing that marks an order paid.** The redirect back from Stripe is
-a convenience for the customer — it can be closed, lost, or simply typed into the address
-bar by anyone. Without a webhook secret, Loam takes payments it can never confirm.
+**Only Stripe decides that an order is paid — never the browser.** The redirect back from
+checkout is a convenience for the customer. It can be closed, lost, or simply typed into the
+address bar by anyone, so nothing it says is trusted. There are two ways the answer arrives,
+and a store wants both:
+
+- **The webhook**, signed and verified. It arrives even if the shopper closes the tab, which
+  makes it the only thing that can settle an order nobody is watching.
+- **A direct check at checkout.** Before Loam shows anyone a confirmation, the server asks
+  Stripe outright whether that payment succeeded. A webhook is a push, and a push can be
+  late — or missing entirely if an event was never subscribed. At the one moment it matters,
+  Loam pulls the answer instead of waiting for it.
+
+Both land on the same idempotent `markOrderPaid`, so whichever gets there first wins and the
+second changes nothing. **No confirmation page is shown for a payment that has not been
+verified.** If Stripe cannot be reached, the order is left honestly unconfirmed rather than
+guessed either way: claiming paid could ship goods for free, and claiming failed could reject
+money already taken.
+
+Without a webhook secret, Loam refuses to process webhooks at all — so configure one even
+though the direct check covers the common path.
 
 **Stock is held for 30 minutes.** It's reserved the moment the order is created, because
 that's the only way two people can't buy the last unit. Abandoned checkouts are swept and
